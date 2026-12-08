@@ -1235,6 +1235,7 @@ html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Disp
     <h2>Receba novidades por e-mail</h2>
     <p class="sub">Deixe seu e-mail (Gmail ou outro) e avisamos quando sair um áudio novo ou uma novidade no site.</p>
     <form id="newsForm" method="post" target="newsFrame" novalidate>
+      <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="pt"><input type="hidden" name="html_type" value="simple">
       <div class="newsrow"><input id="newsEmail" type="email" name="EMAIL" required placeholder="seuemail@gmail.com" autocomplete="email" aria-label="Seu e-mail"><button class="btn" type="submit">Quero receber</button></div>
       <label class="consent"><input id="newsOkbox" type="checkbox"> <span>Concordo em receber e-mails com novidades da Pretty Poison. Posso cancelar quando quiser.</span></label>
       <div class="ok" id="newsMsg" role="status"></div>
@@ -1711,7 +1712,7 @@ desenharCarrinho();
 
 // ===== novidades por e-mail =====
 // Cole abaixo o endereço do formulário do Brevo/MailerLite/Mailchimp (o "action" do formulário deles).
-var NEWS_ACTION = "COLE-AQUI-O-LINK-DO-FORMULARIO-DE-EMAIL";
+var NEWS_ACTION = "https://b76b3f57.sibforms.com/serve/MUIFAAeRUKJUYnpWeHu9cz6EjDrdL7nv8Gm4GbBGyI6FBPTTK0sUvy4cIVU8wQ9LmSFmb5eHMLeLW1_BDrlobp7XMCmQ74ySqMaZiIfKxrzT4RY0ffs-vvZDyDLweWjcEEZAsX_IWK-GlPyeMTlwuOY7AqBHPhbm7dMffaZbQ7CKAx-PnLj_A9F4lk1Kt_u1eYeIJ8VRoECZ8xcTDQ==";
 var NEWS_FIELD = "EMAIL"; // nome do campo de e-mail no serviço escolhido (EMAIL é o padrão do Brevo e Mailchimp)
 $("#newsEmail").name = NEWS_FIELD;
 $("#newsForm").action = NEWS_ACTION;
@@ -1720,7 +1721,7 @@ $("#newsForm").addEventListener("submit", function(e){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ e.preventDefault(); msg.textContent = "Digite um e-mail válido."; return; }
   if(!$("#newsOkbox").checked){ e.preventDefault(); msg.textContent = "Marque a caixinha para concordar em receber os e-mails."; return; }
   if(NEWS_ACTION.indexOf("COLE-AQUI") === 0){ e.preventDefault(); msg.textContent = "Em breve! Por enquanto, chame no WhatsApp."; return; }
-  msg.textContent = "Pronto! Se pedir confirmação, olhe seu e-mail (e a caixa de spam).";
+  msg.textContent = "Quase lá! ^_^ Enviamos um e-mail para você. Clique no link para confirmar sua inscrição";
   setTimeout(function(){ $("#newsForm").reset(); }, 400);
 });
 
