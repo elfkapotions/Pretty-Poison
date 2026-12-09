@@ -1343,6 +1343,9 @@ html body a.zapfab,html body .wrap .topbar .nav .btn.ctop{display:none}
   html body a.zapfab .zaplbl{font:600 .92rem/1.5 Poppins,sans-serif;letter-spacing:.02em;color:#b43f78;max-width:120px;overflow:hidden;padding-bottom:.08em;white-space:nowrap;opacity:1;transition:max-width .25s ease,opacity .2s ease}
   html body a.zapfab.mini{gap:0;padding:0 15px}
   html body a.zapfab.mini .zaplbl{max-width:0;opacity:0}
+  /* PC: ao passar o cursor (ou focar com o teclado), o botão mostra "Fale comigo" de novo */
+  html body a.zapfab.mini:hover,html body a.zapfab.mini:focus-visible{gap:9px;padding:0 20px 0 17px}
+  html body a.zapfab.mini:hover .zaplbl,html body a.zapfab.mini:focus-visible .zaplbl{max-width:120px;opacity:1}
 }
 </style>
 </head>
