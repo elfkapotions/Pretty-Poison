@@ -1252,13 +1252,74 @@ html body .wrap .burger span{left:15px}
 html body .wrap .burger .burger-lbl{display:block;padding:0 15px 0 40px;font:600 .85rem/36px Poppins,system-ui,sans-serif;color:var(--ink);letter-spacing:.01em;pointer-events:none}
 @media (max-width:420px){html body .wrap .burger span{left:12px}html body .wrap .burger .burger-lbl{padding:0 12px 0 34px;font-size:.8rem}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== Barra do topo: SOMENTE celular (até 720px) — ordem: Fale comigo · Pretty Poison · Compartilhar · Menu ===== */
+html body .wrap .nav .zap .wa-m{display:none}
+@media (max-width:720px){
+  html body .wrap .topbar .nav{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 9px}
+  html body .wrap .topbar .nav .navlinks,html body .wrap .topbar .nav .link{display:none!important}
+  html body .wrap .topbar .nav .links{display:contents}
+  /* botões em formato de pílula (vidro rosa) */
+  html body .wrap .topbar .nav .btn.share,html body .wrap .topbar .nav .burger{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;flex:none;height:36px;margin:0;padding:0 9px!important;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.4));box-shadow:inset 0 1.5px 0 #fff,0 6px 16px rgba(214,90,140,.2);font:600 .7rem/1 Poppins,system-ui,sans-serif!important;font-size:.7rem!important;color:#4d1f35;white-space:nowrap;text-decoration:none}
+  html body .wrap .topbar .nav .btn.share:hover{transform:none;filter:none}
+  /* 1 · Fale comigo (texto + ícone) */
+  html body .wrap .topbar .nav .btn.share.zap{order:1}
+  html body .wrap .topbar .nav .zap svg:not(.wa-m){display:none!important}
+  html body .wrap .topbar .nav .zap svg.wa-m{display:block!important;flex:none;width:14px!important;height:14px!important;fill:none;stroke:#d03a78;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  /* 2 · Pretty Poison (nome no meio, sem o símbolo) */
+  html body .wrap .topbar .nav .logo{order:2;flex:1 1 auto;min-width:0;justify-content:center;margin:0;padding:0!important;line-height:1.2!important}
+  html body .wrap .topbar .nav .logo .mark.mini{display:none!important}
+  html body .wrap .topbar .nav .logo .logo-name{display:block!important;margin:0!important;padding:0 .12em .12em 0;font:italic 600 1.05rem/1.2 "Cormorant Garamond",Georgia,serif!important;white-space:nowrap;text-align:center;background:linear-gradient(180deg,#e56a9f,#b43f78);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#c9457f}
+  /* 3 · Compartilhar (só ícone) */
+  html body .wrap .topbar .nav .btn.share#share{order:3;width:36px;padding:0!important}
+  html body .wrap .topbar .nav .btn.share#share .lbl{display:none!important}
+  html body .wrap .topbar .nav .btn.share#share svg{display:block!important;width:14px!important;height:14px!important;fill:none;stroke:#4d1f35;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  /* 4 · Menu (três linhas + texto) */
+  html body .wrap .topbar .nav .burger{order:4;position:relative;display:block!important;width:auto;min-width:0;padding:0!important}
+  html body .wrap .topbar .nav .burger span{left:9px;width:13px;height:2px}
+  html body .wrap .topbar .nav .burger span:nth-child(1){top:11px}
+  html body .wrap .topbar .nav .burger span:nth-child(2){top:16px}
+  html body .wrap .topbar .nav .burger span:nth-child(3){top:21px}
+  html body .wrap .topbar .nav .burger[aria-expanded="true"] span:nth-child(1){top:16px}
+  html body .wrap .topbar .nav .burger[aria-expanded="true"] span:nth-child(3){top:16px}
+  html body .wrap .topbar .nav .burger .burger-lbl{display:block;padding:0 9px 0 27px;font:600 .7rem/34px Poppins,system-ui,sans-serif;color:#4d1f35;letter-spacing:0}
+}
+@media (max-width:360px){
+  html body .wrap .topbar .nav{padding:8px 7px;gap:3px}
+  html body .wrap .topbar .nav .btn.share,html body .wrap .topbar .nav .burger{height:34px}
+  html body .wrap .topbar .nav .btn.share:not(#share){padding:0 7px!important;font-size:.64rem!important;gap:4px}
+  html body .wrap .topbar .nav .btn.share#share{width:34px}
+  html body .wrap .topbar .nav .burger .burger-lbl{padding:0 7px 0 24px;font-size:.64rem;line-height:32px}
+  html body .wrap .topbar .nav .burger span{left:7px}
+  html body .wrap .topbar .nav .burger span:nth-child(1){top:10px}
+  html body .wrap .topbar .nav .burger span:nth-child(2){top:15px}
+  html body .wrap .topbar .nav .burger span:nth-child(3){top:20px}
+  html body .wrap .topbar .nav .burger[aria-expanded="true"] span:nth-child(1),html body .wrap .topbar .nav .burger[aria-expanded="true"] span:nth-child(3){top:15px}
+  html body .wrap .topbar .nav .logo .logo-name{font-size:.95rem!important}
+}
+@media (max-width:340px){
+  html body .wrap .topbar .nav{padding:7px 6px;gap:2px}
+  html body .wrap .topbar .nav .btn.share:not(#share){padding:0 6px!important;font-size:.58rem!important;gap:3px}
+  html body .wrap .topbar .nav .zap svg.wa-m{width:12px!important;height:12px!important}
+  html body .wrap .topbar .nav .btn.share#share{width:32px}
+  html body .wrap .topbar .nav .btn.share,html body .wrap .topbar .nav .burger{height:32px}
+  html body .wrap .topbar .nav .burger .burger-lbl{padding:0 6px 0 21px;font-size:.58rem;line-height:30px}
+  html body .wrap .topbar .nav .burger span{left:6px;width:11px}
+  html body .wrap .topbar .nav .burger span:nth-child(1){top:9px}
+  html body .wrap .topbar .nav .burger span:nth-child(2){top:14px}
+  html body .wrap .topbar .nav .burger span:nth-child(3){top:19px}
+  html body .wrap .topbar .nav .burger[aria-expanded="true"] span:nth-child(1),html body .wrap .topbar .nav .burger[aria-expanded="true"] span:nth-child(3){top:14px}
+  html body .wrap .topbar .nav .logo .logo-name{font-size:.85rem!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
   <span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span>
   <header class="topbar"><nav class="nav glass">
     <a class="logo" href="#inicio" aria-label="Pretty Poison"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="navlinks" id="navlinks" role="navigation" aria-label="Seções do site"><a class="nl" href="#catalogo">Áudios</a><a class="nl" href="#combos">Combos</a><a class="nl" href="#formula">Fórmula</a><a class="nl" href="#carbon">Carbon Copy</a><a class="nl" href="#arquetipos">Arquétipos</a><a class="nl" href="#feedbacks">Feedbacks</a><a class="nl" href="#sobre">Quem está por trás?</a><a class="nl" href="#kirsche">Kirsche</a></div>
-    <div class="links"><a class="link" href="#catalogo">Ver áudios</a><a class="link" href="#combos">Combos</a><a class="link" href="#formula">Fórmula e métodos</a><a class="link" href="#carbon">Carbon Copy</a><a class="link" href="#arquetipos">Arquétipos</a><a class="link" href="#feedbacks">Feedbacks</a><a class="link" href="#sobre">Quem está por trás?</a><button class="btn glassbtn share" id="share" type="button" aria-label="Compartilhar o site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Compartilhar</span></button><a class="btn glassbtn share zap" id="falar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.84 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.66-1.7A13 13 0 0 0 16.02 29C23.2 29 29 23.17 29 16S23.2 3 16.02 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.95 1.01 1.05-3.85-.26-.4A10.56 10.56 0 0 1 5.4 16c0-5.84 4.77-10.6 10.62-10.6S26.6 10.16 26.6 16s-4.74 10.6-10.58 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.4 5.38 4.77.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>Fale comigo</a><button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><b class="burger-lbl">Menu</b></button></div>
+    <div class="links"><a class="link" href="#catalogo">Ver áudios</a><a class="link" href="#combos">Combos</a><a class="link" href="#formula">Fórmula e métodos</a><a class="link" href="#carbon">Carbon Copy</a><a class="link" href="#arquetipos">Arquétipos</a><a class="link" href="#feedbacks">Feedbacks</a><a class="link" href="#sobre">Quem está por trás?</a><button class="btn glassbtn share" id="share" type="button" aria-label="Compartilhar o site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Compartilhar</span></button><a class="btn glassbtn share zap" id="falar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.84 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.66-1.7A13 13 0 0 0 16.02 29C23.2 29 29 23.17 29 16S23.2 3 16.02 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.95 1.01 1.05-3.85-.26-.4A10.56 10.56 0 0 1 5.4 16c0-5.84 4.77-10.6 10.62-10.6S26.6 10.16 26.6 16s-4.74 10.6-10.58 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.4 5.38 4.77.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg><svg class="wa-m" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.2 3.3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2z"/></svg>Fale comigo</a><button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><b class="burger-lbl">Menu</b></button></div>
   </nav>
   <div class="menu glass" id="menu"><a href="#inicio">Início</a><a href="#como-comprar">Como comprar</a><a href="#catalogo">Ver áudios</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Todos']">Todos</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Paixão']">Paixão</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Prosperidade']">Prosperidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Glamour']">Glamour</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Mentalidade']">Mentalidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Beleza']">Beleza</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Outros']">Outros</a><a href="#combos">Combos</a><a class="sub-i" href="#m-temptation">Sweet Poison</a><a class="sub-i" href="#m-venomous">Venomous X</a><a class="sub-i" href="#m-hypnotic">Fatal Alchemy</a><a class="sub-i" href="#m-poderoso">Por que é tão poderoso?</a><a class="sub-i" href="#m-incluso">Incluído em todos</a><a href="#formula">Fórmula e métodos</a><a href="#carbon">Carbon Copy</a><a class="sub-i" href="#m-cc">Rosto ou corpo</a><a class="sub-i" href="#m-completo">Completo</a><a href="#arquetipos">Arquétipos</a><a class="sub-i" href="#m-arq1">1 arquétipo</a><a class="sub-i" href="#m-arq2">2 arquétipos</a><a href="#feedbacks">Feedbacks</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='all']">Todos</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='cc']">Carbon Copy</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='combo']">Combos personalizados</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='sorte']">Outros</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='yt']">YouTube</a><a href="#sobre">Quem está por trás?</a><a href="#kirsche">Kirsche</a><a class="sub-i" href="#kirsche" data-go="#kt-sobre">Sobre a loja</a><a class="sub-i" href="#kirsche" data-go="#kt-aval">Avaliações</a><a class="sub-i" href="https://br.shp.ee/RGaGZ185" target="_blank" rel="noopener">Loja na Shopee</a><a href="#novidades">Novidades por e-mail</a><hr><button type="button" data-go="#cartBtn">Carrinho</button><button type="button" data-go="#falar">Fale comigo (WhatsApp)</button><a href="https://instagram.com/elfkapotions" target="_blank" rel="noopener">Instagram @elfkapotions</a><button type="button" data-go="#share">Compartilhar o site</button><a href="#termos">Termos legais</a></div><nav class="secbar glass" id="secbar" aria-label="Seções do site"><a class="chip" href="#catalogo">Áudios</a><a class="chip" href="#combos">Combos</a><a class="chip" href="#formula">Fórmula</a><a class="chip" href="#carbon">Carbon Copy</a><a class="chip" href="#arquetipos">Arquétipos</a><a class="chip" href="#feedbacks">Feedbacks</a><a class="chip" href="#sobre">Quem está por trás?</a><a class="chip" href="#kirsche">Kirsche</a></nav></header>
 <script>
