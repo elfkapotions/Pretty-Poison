@@ -1165,6 +1165,27 @@ body.fv #homeView{display:none}
 #formulaView[hidden]{display:none}
 html body .wrap #formulaView{padding-bottom:24px}
 </style>
+<style id="nav-rapida">
+/* ===== Navegação rápida ===== */
+/* barra de seções visível desde o primeiro desenho (celular e computador) */
+html body .wrap .topbar{margin-bottom:56px}
+html body .wrap .topbar .nav{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+html body .wrap .topbar .secbar{display:flex!important;justify-content:flex-start;gap:2px;padding:4px;background:rgba(255,244,249,.94);-webkit-backdrop-filter:none;backdrop-filter:none;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+html body .wrap .topbar .secbar.hide{opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none}
+html body .wrap .topbar .secbar .chip{display:inline-flex;align-items:center;min-height:34px;padding:6px 14px;font-size:.84rem;font-weight:500}
+html body .wrap .topbar .secbar .chip:first-child{margin-left:auto}
+html body .wrap .topbar .secbar .chip:last-child{margin-right:auto}
+@media (min-width:721px){html body .wrap .topbar .secbar.hide{opacity:1;transform:none;visibility:visible;pointer-events:auto}}
+/* menu: sem desfoque pesado, abre rápido e mostra mais itens de uma vez */
+html body .wrap .topbar .menu{-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .wrap .topbar .menu.open{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);animation:menuIn .15s ease-out}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html body #menu a.cur{background:rgba(214,90,140,.14);color:var(--rose)}
+html body #menu a.sub-i{padding-top:10px;padding-bottom:10px}
+/* pulo direto ao tocar numa seção (sem rolagem lenta pela página inteira) */
+html.jump{scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){html body .wrap .topbar .menu.open{animation:none}html body .wrap .topbar .secbar{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1173,7 +1194,107 @@ html body .wrap #formulaView{padding-bottom:24px}
     <a class="logo" href="#inicio" aria-label="Pretty Poison"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a>
     <div class="links"><a class="link" href="#catalogo">Ver áudios</a><a class="link" href="#combos">Combos</a><a class="link" href="#formula">Fórmula e métodos</a><a class="link" href="#carbon">Carbon Copy</a><a class="link" href="#arquetipos">Arquétipos</a><a class="link" href="#feedbacks">Feedbacks</a><a class="link" href="#sobre">Quem está por trás?</a><button class="btn glassbtn share" id="share" type="button" aria-label="Compartilhar o site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Compartilhar</span></button><a class="btn glassbtn share zap" id="falar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.84 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.66-1.7A13 13 0 0 0 16.02 29C23.2 29 29 23.17 29 16S23.2 3 16.02 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.95 1.01 1.05-3.85-.26-.4A10.56 10.56 0 0 1 5.4 16c0-5.84 4.77-10.6 10.62-10.6S26.6 10.16 26.6 16s-4.74 10.6-10.58 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.4 5.38 4.77.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>Fale comigo</a><button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
   </nav>
-  <div class="menu glass" id="menu"><a href="#inicio">Início</a><a href="#como-comprar">Como comprar</a><a href="#catalogo">Ver áudios</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Todos']">Todos</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Paixão']">Paixão</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Prosperidade']">Prosperidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Glamour']">Glamour</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Equilíbrio']">Equilíbrio</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Mistérios']">Mistérios</a><a href="#combos">Combos</a><a class="sub-i" href="#m-temptation">Temptation</a><a class="sub-i" href="#m-venomous">Venomous X</a><a class="sub-i" href="#m-hypnotic">Hypnotic Alchemy</a><a class="sub-i" href="#m-poderoso">Por que é tão poderoso?</a><a class="sub-i" href="#m-incluso">Incluído em todos</a><a href="#formula">Fórmula e métodos</a><a href="#carbon">Carbon Copy</a><a class="sub-i" href="#m-cc">Rosto ou corpo</a><a class="sub-i" href="#m-completo">Completo</a><a href="#arquetipos">Arquétipos</a><a class="sub-i" href="#m-arq1">1 arquétipo</a><a class="sub-i" href="#m-arq2">2 arquétipos</a><a href="#feedbacks">Feedbacks</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='all']">Todos</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='cc']">Carbon Copy</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='combo']">Combos personalizados</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='sorte']">Outros</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='yt']">YouTube</a><a href="#sobre">Quem está por trás?</a><a href="#kirsche">Kirsche</a><a class="sub-i" href="#kirsche" data-go="#kt-sobre">Sobre a loja</a><a class="sub-i" href="#kirsche" data-go="#kt-aval">Avaliações</a><a class="sub-i" href="https://br.shp.ee/RGaGZ185" target="_blank" rel="noopener">Loja na Shopee</a><a href="#novidades">Novidades por e-mail</a><hr><button type="button" data-go="#cartBtn">Carrinho</button><button type="button" data-go="#falar">Fale comigo (WhatsApp)</button><a href="https://instagram.com/elfkapotions" target="_blank" rel="noopener">Instagram @elfkapotions</a><button type="button" data-go="#share">Compartilhar o site</button><a href="#termos">Termos legais</a></div><nav class="secbar glass hide" id="secbar" aria-label="Seções do site"><a class="chip" href="#catalogo">Áudios</a><a class="chip" href="#combos">Combos</a><a class="chip" href="#formula">Fórmula</a><a class="chip" href="#carbon">Carbon Copy</a><a class="chip" href="#arquetipos">Arquétipos</a><a class="chip" href="#feedbacks">Feedbacks</a><a class="chip" href="#sobre">Quem está por trás?</a><a class="chip" href="#kirsche">Kirsche</a></nav></header>
+  <div class="menu glass" id="menu"><a href="#inicio">Início</a><a href="#como-comprar">Como comprar</a><a href="#catalogo">Ver áudios</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Todos']">Todos</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Paixão']">Paixão</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Prosperidade']">Prosperidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Glamour']">Glamour</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Mentalidade']">Mentalidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Beleza']">Beleza</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Outros']">Outros</a><a href="#combos">Combos</a><a class="sub-i" href="#m-temptation">Temptation</a><a class="sub-i" href="#m-venomous">Venomous X</a><a class="sub-i" href="#m-hypnotic">Hypnotic Alchemy</a><a class="sub-i" href="#m-poderoso">Por que é tão poderoso?</a><a class="sub-i" href="#m-incluso">Incluído em todos</a><a href="#formula">Fórmula e métodos</a><a href="#carbon">Carbon Copy</a><a class="sub-i" href="#m-cc">Rosto ou corpo</a><a class="sub-i" href="#m-completo">Completo</a><a href="#arquetipos">Arquétipos</a><a class="sub-i" href="#m-arq1">1 arquétipo</a><a class="sub-i" href="#m-arq2">2 arquétipos</a><a href="#feedbacks">Feedbacks</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='all']">Todos</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='cc']">Carbon Copy</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='combo']">Combos personalizados</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='sorte']">Outros</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='yt']">YouTube</a><a href="#sobre">Quem está por trás?</a><a href="#kirsche">Kirsche</a><a class="sub-i" href="#kirsche" data-go="#kt-sobre">Sobre a loja</a><a class="sub-i" href="#kirsche" data-go="#kt-aval">Avaliações</a><a class="sub-i" href="https://br.shp.ee/RGaGZ185" target="_blank" rel="noopener">Loja na Shopee</a><a href="#novidades">Novidades por e-mail</a><hr><button type="button" data-go="#cartBtn">Carrinho</button><button type="button" data-go="#falar">Fale comigo (WhatsApp)</button><a href="https://instagram.com/elfkapotions" target="_blank" rel="noopener">Instagram @elfkapotions</a><button type="button" data-go="#share">Compartilhar o site</button><a href="#termos">Termos legais</a></div><nav class="secbar glass" id="secbar" aria-label="Seções do site"><a class="chip" href="#catalogo">Áudios</a><a class="chip" href="#combos">Combos</a><a class="chip" href="#formula">Fórmula</a><a class="chip" href="#carbon">Carbon Copy</a><a class="chip" href="#arquetipos">Arquétipos</a><a class="chip" href="#feedbacks">Feedbacks</a><a class="chip" href="#sobre">Quem está por trás?</a><a class="chip" href="#kirsche">Kirsche</a></nav></header>
+<script>
+/* Navegação: liga logo depois do cabeçalho, sem esperar a página inteira carregar */
+(function(){
+var burger=document.getElementById('burger'),menu=document.getElementById('menu'),bar=document.getElementById('secbar');
+if(!burger||!menu||!bar)return;
+var root=document.documentElement;
+
+/* 1) menu: subitens abrem pela setinha */
+[].slice.call(menu.querySelectorAll(':scope > a:not(.sub-i)')).forEach(function(a){
+  var subs=[],n=a.nextElementSibling;
+  while(n&&n.classList.contains('sub-i')){subs.push(n);n=n.nextElementSibling}
+  if(!subs.length)return;
+  var row=document.createElement('div'),box=document.createElement('div'),seta=document.createElement('button');
+  row.className='g-row';box.className='g-sub';box.hidden=true;
+  seta.type='button';seta.textContent='\u25BE';
+  seta.setAttribute('aria-expanded','false');seta.setAttribute('aria-label','Abrir '+a.textContent);
+  a.before(row);row.append(a,seta);row.after(box);subs.forEach(function(s){box.append(s)});
+  seta.addEventListener('click',function(e){e.stopPropagation();box.hidden=!box.hidden;seta.setAttribute('aria-expanded',String(!box.hidden))});
+});
+
+/* 2) abrir e fechar o menu */
+function pulo(){root.classList.add('jump');setTimeout(function(){root.classList.remove('jump')},700)}
+function marcaAtual(){
+  [].forEach.call(menu.querySelectorAll('a.cur'),function(x){x.classList.remove('cur')});
+  var on=bar.querySelector('a.on'),h=on&&on.getAttribute('href');
+  if(document.body.classList.contains('fv'))h='#formula';
+  if(!h)return;
+  var a=menu.querySelector('a[href="'+h+'"]:not(.sub-i)');
+  if(!a)return;
+  a.classList.add('cur');
+  var row=a.parentNode;
+  if(row.classList&&row.classList.contains('g-row')){
+    var box=row.nextElementSibling,seta=row.querySelector('button');
+    if(box&&box.hidden){box.hidden=false;if(seta)seta.setAttribute('aria-expanded','true')}
+  }
+  a.scrollIntoView({block:'nearest'});
+}
+function setOpen(o){
+  menu.classList.toggle('open',o);
+  burger.setAttribute('aria-expanded',String(o));
+  burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');
+  if(o)marcaAtual();
+}
+window.fechaMenu=function(){setOpen(false)};
+burger.onclick=function(e){e.stopPropagation();setOpen(!menu.classList.contains('open'))};
+menu.addEventListener('click',function(e){
+  var it=e.target.closest('a,button');if(!it)return;
+  e.stopPropagation();setOpen(false);
+  var h=it.getAttribute('href');if(h&&h.charAt(0)==='#')pulo();
+  if(it.dataset.go){var t=document.querySelector(it.dataset.go);if(t)t.click()}
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.topbar'))setOpen(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+
+/* 3) barra de seções: aparece de cara, destaca onde você está */
+var chips=[].slice.call(bar.querySelectorAll('a[href^="#"]')),secs=null,cur=-2,last=window.pageYOffset,tick=false;
+var larga=window.matchMedia('(min-width:721px)');
+function alvos(){
+  if(secs)return secs;
+  var s=chips.map(function(a){var h=a.getAttribute('href');return h==='#formula'?null:document.querySelector(h)});
+  if(document.readyState!=='loading')secs=s;
+  return s;
+}
+function marca(i){
+  if(i===cur)return;cur=i;
+  chips.forEach(function(c,k){
+    var on=k===i;c.classList.toggle('on',on);
+    if(on)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current');
+  });
+  if(i>=0){var c=chips[i];bar.scrollTo({left:c.offsetLeft-(bar.clientWidth-c.offsetWidth)/2,behavior:'smooth'})}
+}
+function upd(){
+  if(document.body.classList.contains('fv')){
+    for(var k=0;k<chips.length;k++)if(chips[k].getAttribute('href')==='#formula'){marca(k);return}
+  }
+  var y=window.innerHeight*0.35,c=-1,s=alvos();
+  for(var i=0;i<s.length;i++)if(s[i]&&s[i].getClientRects().length&&s[i].getBoundingClientRect().top<=y)c=i;
+  marca(c);
+}
+function vis(){
+  var y=window.pageYOffset,d=y-last;
+  if(larga.matches||document.body.classList.contains('fv')||y<120){bar.classList.remove('hide');last=y;return}
+  if(d<-4){bar.classList.remove('hide');last=y}
+  else if(d>4){bar.classList.add('hide');last=y}
+}
+window.addEventListener('scroll',function(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){tick=false;vis();upd()});
+},{passive:true});
+bar.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  pulo();marca(chips.indexOf(a));
+});
+window.secbarSync=function(){vis();upd()};
+larga.addEventListener?larga.addEventListener('change',vis):larga.addListener(vis);
+document.addEventListener('DOMContentLoaded',window.secbarSync);
+window.addEventListener('load',window.secbarSync);
+})();
+</script>
+
 <div id="homeView">
 
   <section class="hero" id="inicio">
@@ -1205,7 +1326,7 @@ html body .wrap #formulaView{padding-bottom:24px}
   </section>
 
   <div class="divline sep"></div>
-  <section class="combos-sec" id="combos"><header class="sec-head" data-tab="combos"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span><h2 class="onca-title">Combos</h2><p class="sec-lead">Escolha o pacote e conte o seu objetivo: eu escrevo as afirmações sob medida para você.</p><ul class="sec-facts"><li>A partir de R$ 14,90</li><li>Entrega em 2 a 7 dias</li><li>Áudio M4A pronto para baixar</li></ul></header><div class="divline"></div><div class="combos"><article class="combo2"><span class="pilltag">Combo essencial</span><h3 id="m-temptation">Temptation</h3><p class="pkg">Essential package</p><p class="desc">A porta de entrada perfeita: simples, direto e feito para o seu objetivo.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>5 benefícios</b></span></li><li><i>✓</i><span><b>25 afirmações</b> por benefício (125 afirmações)</span></li><li><i>✓</i><span>Metodologia padrão simples</span></li><li><i>✓</i><span>Sons de chuva/água</span></li><li><i>✓</i><span>Entrega em até <b>7 dias</b></span></li><li><i>✓</i><span>Áudio M4A de alta qualidade, pronto para baixar</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 14,90</div></div><a class="btn block combo-btn" data-combo="essencial" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo avançado</span><h3 id="m-venomous">Venomous X</h3><p class="pkg">Advanced package</p><p class="desc">Mais benefícios, mais afirmações e o Venomous Booster, com brinde gratuito.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>10 benefícios</b></span></li><li><i>✓</i><span><b>30 afirmações</b> por benefício (300 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia padrão simples</span></li><li><i>✓</i><span>Venomous Booster (acelerador)</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Entrega em até <b>4 dias</b></span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito a <b>1 brinde</b> gratuito</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 24,90</div></div><a class="btn block combo-btn" data-combo="avancado" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo supremo</span><h3 id="m-hypnotic">Hypnotic Alchemy</h3><p class="pkg">Ultimate package</p><p class="desc">A experiência completa: os melhores métodos e prioridade total.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>20 benefícios</b></span></li><li><i>✓</i><span><b>35 afirmações</b> por benefício (700 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia super avançada com os melhores métodos</span></li><li><i>✓</i><span>Fórmula DRAC-888 + Venomous Booster</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Entrega em até <b>2 dias</b></span></li><li><i>✓</i><span>Prioridade na produção</span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito de escolher <b>2 entre 4 brindes</b> gratuitos</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 39,90</div></div><a class="btn block combo-btn" data-combo="supremo" href="#" target="_blank" rel="noopener">Quero este combo</a></article></div><div class="addnote"><i>i</i><span>Você pode adicionar benefícios extras além do limite do combo. Cada benefício adicional tem o valor de <b>R$ 1,50</b>.</span></div><div class="formula-cta"><span class="fc-kicker">Fórmula exclusiva</span><h3 id="m-poderoso">Por que o seu áudio é tão poderoso?</h3><p>Conheça a Fórmula DRAC-888 e as técnicas secretas que fazem cada áudio trabalhar por você.</p><a class="fbtn" id="abreFormula" href="#formula">Conheça a Fórmula</a></div><div class="todos"><span class="pilltag">Todos os áudios possuem</span><h3 id="m-incluso">Incluído em todos</h3><p class="lead2">Seja qual for o combo escolhido, o seu áudio sempre conta com:</p><div class="todos-grid"><div class="item"><i class="hc">✓</i><div><h4>Afirmações detalhadas</h4><p>Afirmações detalhadas e positivas para alcançar o seu objetivo com urgência.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Aformações</h4><p>Aformação é a técnica de desenvolvimento pessoal e reprogramação mental de Noah St. John, que consiste em fazer perguntas sobre algo desejado.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Frequência Hz</h4><p>Frequência Hz desejada ou escolhida por mim.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>CCOS (conversa com o subconsciente)</h4><p>É como se você estivesse conversando com o seu próprio subconsciente, agindo como quem já tem o que deseja e, além disso, confirmando para si mesmo a eficácia das afirmações subliminares.</p></div></div></div><div class="addnote"><i>✓</i><span>Tudo isso foi combinado de forma estratégica para atingir os seus resultados.</span></div></div></section>
+  <section class="combos-sec" id="combos"><header class="sec-head" data-tab="combos"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span><h2 class="onca-title">Combos</h2><p class="sec-lead">Escolha o pacote e conte o seu objetivo: eu escrevo as afirmações sob medida para você.</p><ul class="sec-facts"><li>A partir de R$ 14,90</li><li>Entrega em 2 a 7 dias</li><li>Áudio M4A pronto para baixar</li></ul></header><div class="divline"></div><div class="combos"><article class="combo2"><span class="pilltag">Combo essencial</span><h3 id="m-temptation">Temptation</h3><p class="pkg">Essential package</p><p class="desc">A porta de entrada perfeita: simples, direto e feito para o seu objetivo.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>5 benefícios</b></span></li><li><i>✓</i><span><b>25 afirmações</b> por benefício (125 afirmações)</span></li><li><i>✓</i><span>Metodologia padrão</span></li><li><i>✓</i><span>Sons de chuva/água</span></li><li><i>✓</i><span>Entrega em até <b>7 dias</b></span></li><li><i>✓</i><span>Áudio M4A de alta qualidade, pronto para baixar</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 14,90</div></div><a class="btn block combo-btn" data-combo="essencial" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo avançado</span><h3 id="m-venomous">Venomous X</h3><p class="pkg">Advanced package</p><p class="desc">Mais benefícios, mais afirmações e o Venomous Booster, com brinde gratuito.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>10 benefícios</b></span></li><li><i>✓</i><span><b>30 afirmações</b> por benefício (300 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia padrão</span></li><li><i>✓</i><span>Venomous Booster (acelerador)</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Entrega em até <b>4 dias</b></span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito a <b>1 brinde</b> gratuito</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 24,90</div></div><a class="btn block combo-btn" data-combo="avancado" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo supremo</span><h3 id="m-hypnotic">Hypnotic Alchemy</h3><p class="pkg">Ultimate package</p><p class="desc">A experiência completa: os melhores métodos e prioridade total.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>20 benefícios</b></span></li><li><i>✓</i><span><b>35 afirmações</b> por benefício (700 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia super avançada com os melhores métodos</span></li><li><i>✓</i><span>Fórmula DRAC-888 + Venomous Booster</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Entrega em até <b>2 dias</b></span></li><li><i>✓</i><span>Prioridade na produção</span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito de escolher <b>2 entre 4 brindes</b> gratuitos</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 39,90</div></div><a class="btn block combo-btn" data-combo="supremo" href="#" target="_blank" rel="noopener">Quero este combo</a></article></div><div class="addnote"><i>i</i><span>Você pode adicionar benefícios extras além do limite do combo. Cada benefício adicional tem o valor de <b>R$ 1,50</b>.</span></div><div class="formula-cta"><span class="fc-kicker">Fórmula exclusiva</span><h3 id="m-poderoso">Por que o seu áudio é tão poderoso?</h3><p>Conheça a Fórmula DRAC-888 e as técnicas secretas que fazem cada áudio trabalhar por você.</p><a class="fbtn" id="abreFormula" href="#formula">Conheça a Fórmula</a></div><div class="todos"><span class="pilltag">Todos os áudios possuem</span><h3 id="m-incluso">Incluído em todos</h3><p class="lead2">Seja qual for o combo escolhido, o seu áudio sempre conta com:</p><div class="todos-grid"><div class="item"><i class="hc">✓</i><div><h4>Afirmações detalhadas</h4><p>Afirmações detalhadas e positivas para alcançar o seu objetivo com urgência.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Aformações</h4><p>Aformação é a técnica de desenvolvimento pessoal e reprogramação mental de Noah St. John, que consiste em fazer perguntas sobre algo desejado.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Frequência Hz</h4><p>Frequência Hz desejada ou escolhida por mim.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>CCOS (conversa com o subconsciente)</h4><p>É como se você estivesse conversando com o seu próprio subconsciente, agindo como quem já tem o que deseja e, além disso, confirmando para si mesmo a eficácia das afirmações subliminares.</p></div></div></div><div class="addnote"><i>✓</i><span>Tudo isso foi combinado de forma estratégica para atingir os seus resultados. E o combo <b>Hypnotic Alchemy</b> conta com a <b>melhor fórmula</b>: a <b>Fórmula DRAC-888</b>, exclusiva dele.</span></div></div></section>
 
   <div class="divline sep"></div>
   <section class="cc-sec" id="carbon"><header class="sec-head" data-tab="carbon"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><h2 class="onca-title">Carbon Copy</h2><p class="sec-lead">Envie a sua inspiração e receba um áudio para ter o rosto, o corpo ou os dois idênticos a ela.</p><ul class="sec-facts"><li>Rosto ou corpo: R$ 20</li><li>Rosto e corpo: R$ 35</li><li>Afirmações detalhadas por parte</li></ul></header><div class="divline"></div>
@@ -1426,15 +1547,15 @@ var WHATSAPP = "5511932716435"; // troque pelo seu número, com 55 + DDD
 // capa: coloque aqui a imagem da capa (formato 16:9). Vazio = mostra o espaço reservado.
 var P = [
  {n:"{nome aqui}",p:29.9,t:"45 min",cat:"Paixão",capa:""},{n:"{nome aqui}",p:34.9,t:"60 min",cat:"Prosperidade",capa:""},
- {n:"{nome aqui}",p:29.9,t:"50 min",cat:"Glamour",capa:""},{n:"{nome aqui}",p:27.9,t:"40 min",cat:"Equilíbrio",capa:""},
- {n:"{nome aqui}",p:24.9,t:"30 min",cat:"Mistérios",capa:""},{n:"{nome aqui}",p:32.9,t:"55 min",cat:"Paixão",capa:""}
+ {n:"{nome aqui}",p:29.9,t:"50 min",cat:"Glamour",capa:""},{n:"{nome aqui}",p:27.9,t:"40 min",cat:"Mentalidade",capa:""},
+ {n:"{nome aqui}",p:24.9,t:"30 min",cat:"Outros",capa:""},{n:"{nome aqui}",p:32.9,t:"55 min",cat:"Paixão",capa:""}
 ];
 var $ = function(s){return document.querySelector(s)};
 var brl = function(v){return "R$ " + v.toFixed(2).replace(".", ",")};
 function capa(x){
   return x.capa ? '<img src="'+x.capa+'" alt="Capa do áudio '+x.n+'">' : '<span>Espaço da capa<br>(16:9)</span>';
 }
-var CATS = ["Todos","Paixão","Prosperidade","Glamour","Equilíbrio","Mistérios"];
+var CATS = ["Todos","Paixão","Prosperidade","Glamour","Mentalidade","Beleza","Outros"];
 var filtro = "Todos";
 function contar(c){ return c === "Todos" ? P.length : P.filter(function(x){ return x.cat === c }).length; }
 $("#cats").innerHTML = CATS.map(function(c){
@@ -1836,17 +1957,8 @@ $("#newsForm").addEventListener("submit", function(e){
   setTimeout(function(){ $("#newsForm").reset(); }, 400);
 });
 
-// menu do cabeçalho
-var burger = $("#burger"), menu = $("#menu");
-function fechaMenu(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.setAttribute("aria-label","Abrir menu"); }
-burger.onclick = function(e){ e.stopPropagation(); var o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fechar menu" : "Abrir menu"); };
-menu.addEventListener("click", function(e){
-  var item = e.target.closest("a,button"); if(!item) return;
-  e.stopPropagation(); fechaMenu();
-  if(item.dataset.go) $(item.dataset.go).click(); // abre a categoria, aba ou botão escolhido
-});
-document.addEventListener("click", function(e){ if(!e.target.closest(".topbar")) fechaMenu(); });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape") fechaMenu(); });
+// menu do cabeçalho: agora vive no script logo após o cabeçalho (abre antes da página terminar de carregar)
+var burger = $("#burger"), menu = $("#menu"), fechaMenu = window.fechaMenu || function(){};
 
 </script>
 <script>
@@ -1931,31 +2043,5 @@ html body #menu .g-row>button[aria-expanded="true"]{transform:rotate(180deg)}
 html body #menu .g-sub{display:flex;flex-direction:column}
 html body #menu .g-sub[hidden]{display:none}
 </style>
-<script>
-/* menu: subitens abrem pela setinha */
-document.querySelectorAll("#menu > a:not(.sub-i)").forEach(function(a){
-  var subs = [], n = a.nextElementSibling;
-  while(n && n.classList.contains("sub-i")){ subs.push(n); n = n.nextElementSibling; }
-  if(!subs.length) return;
-  var row = document.createElement("div"), box = document.createElement("div"), seta = document.createElement("button");
-  row.className = "g-row"; box.className = "g-sub"; box.hidden = true;
-  seta.type = "button"; seta.textContent = "\u25BE";
-  seta.setAttribute("aria-expanded","false"); seta.setAttribute("aria-label","Abrir " + a.textContent);
-  a.before(row); row.append(a, seta); row.after(box); subs.forEach(function(s){ box.append(s); });
-  seta.addEventListener("click", function(e){
-    e.stopPropagation(); box.hidden = !box.hidden; seta.setAttribute("aria-expanded", String(!box.hidden));
-  });
-});
-</script>
-<script>
-(function(){var bar=document.getElementById('secbar');if(!bar)return;
-var chips=[].slice.call(bar.querySelectorAll('a[href^="#"]')),secs=chips.map(function(a){var h=a.getAttribute('href');return h==='#formula'?null:document.querySelector(h)});
-function upd(){if(document.body.classList.contains('fv')){chips.forEach(function(c){var on=c.getAttribute('href')==='#formula';c.classList.toggle('on',on);if(on)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current')});return}var y=window.innerHeight*0.35,cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)cur=i});
-chips.forEach(function(c,i){var on=i===cur;c.classList.toggle('on',on);if(on){c.setAttribute('aria-current','true');var l=c.offsetLeft-(bar.clientWidth-c.offsetWidth)/2;bar.scrollTo({left:l,behavior:'smooth'})}else c.removeAttribute('aria-current')})}
-var hero=document.getElementById('inicio'),last=window.scrollY;
-function vis(){var y=window.scrollY,lim=document.body.classList.contains('fv')?160:(hero?hero.offsetHeight*0.7:400);
-if(y<lim)bar.classList.add('hide');else if(y<last-4)bar.classList.remove('hide');else if(y>last+4)bar.classList.add('hide');last=y}
-var t;window.addEventListener('scroll',function(){vis();clearTimeout(t);t=setTimeout(upd,60)},{passive:true});window.secbarSync=function(){upd();vis()};upd();vis()})();
-</script>
 </body>
 </html>
