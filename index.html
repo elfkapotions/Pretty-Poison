@@ -2989,7 +2989,10 @@ Audios subliminales para enfoque, confianza, sueño y bienestar. Elige, paga con
 var AT=['aria-label','alt','title','placeholder','content'],origA=[];
 // Preços em dólar no modo inglês: cotação usada e margem (15%) para cobrir câmbio e tarifas. Ajuste aqui quando quiser.
 var RATE=5.68,MARGIN=1.15;
-function cv(t){return lang!=='en'?t:t.replace(/R\$ ?(\d+(?:[.,]\d{1,2})?)/g,function(_,n){return 'US$ '+Math.ceil(parseFloat(n.replace(',','.'))*MARGIN/RATE)})}
+// Espanhol em euro: R$ por 1 €. Ajuste aqui quando quiser.
+var RATE_EUR=6.20;
+var FIX={es:{'20':'3,85 €','34':'6,00 €','35':'6,10 €'},en:{'20':'US$ 4.00','34':'US$ 6.40','35':'US$ 6.55'}};
+function cv(t){if(FIX[lang])t=t.replace(/R\$ ?(20|34|35)(?![\d]|[.,]\d)/g,function(_,n){return FIX[lang][n]});if(lang==='es')return t.replace(/R\$ ?(\d+(?:[.,]\d{1,2})?)/g,function(_,n){return Math.ceil(parseFloat(n.replace(',','.'))*MARGIN/RATE_EUR)+' €'});return lang!=='en'?t:t.replace(/R\$ ?(\d+(?:[.,]\d{1,2})?)/g,function(_,n){return 'US$ '+Math.ceil(parseFloat(n.replace(',','.'))*MARGIN/RATE)})}
 function look(t){var k=t.replace(/\s+/g,' ').trim(),es=lang==='es',v=(es?ME:M)[k],m;
  if(!v&&(m=k.match(/^(\d+) (benefícios|afirmações|dias)$/)))v=m[1]+' '+(es?{'benefícios':'beneficios','afirmações':'afirmaciones','dias':'días'}:{'benefícios':'benefits','afirmações':'affirmations','dias':'days'})[m[2]];
  if(!v&&(m=k.match(/^Comprar por (R\$ [\d,.]+)$/)))v=(es?'Comprar por ':'Buy for ')+m[1];
@@ -3011,7 +3014,7 @@ function watch(){var o={childList:true,subtree:true,characterData:true};obs.obse
 var note=document.createElement('p');
 var WA_I='https://wa.me/5511932716435',IG_I='https://instagram.com/elfkapotions',LK=' target="_blank" rel="noopener" style="color:#a83770;font-weight:600"';
 var NOTE_EN='🌍 <b>Outside Brazil?</b> Prices are shown in US dollars (US$). <b>Before paying</b>, message me on <a href="'+WA_I+'"'+LK+'>WhatsApp</a> or <a href="'+IG_I+'"'+LK+'>Instagram</a> and I’ll send you the international payment details.';
-var NOTE_ES='🌍 <b>¿Fuera de Brasil?</b> Los combos están en dólares (US$); el resto de los precios del sitio está en reales (R$). <b>Antes de pagar</b>, escríbeme por <a href="'+WA_I+'"'+LK+'>WhatsApp</a> o <a href="'+IG_I+'"'+LK+'>Instagram</a> y te envío los datos del pago internacional.';
+var NOTE_ES='🌍 <b>¿Fuera de Brasil?</b> Los precios se muestran en euros (€). <b>Antes de pagar</b>, escríbeme por <a href="'+WA_I+'"'+LK+'>WhatsApp</a> o <a href="'+IG_I+'"'+LK+'>Instagram</a> y te envío los datos del pago internacional.';
 var hs=document.createElement('style');hs.textContent='html[lang=en] .pix,html[lang=en] .selo,html[lang=en] .qr{display:none!important}html:not([lang=en]):not([lang=es]) .intl-only{display:none!important}';document.head.appendChild(hs);
 document.querySelectorAll('.smodal:not(#cart) a.btn.block[href^="https://wa.me/"],#zap').forEach(function(a){var b=document.createElement('a');b.className='btn glassbtn block intl-only';b.href='https://instagram.com/elfkapotions';b.target='_blank';b.rel='noopener';b.textContent='Message me on Instagram';b.style.marginTop='8px';a.parentNode.insertBefore(b,a.nextSibling)});
 note.style.cssText='max-width:640px;margin:12px auto;padding:12px 18px;border-radius:16px;background:#fff0f6;border:1px solid #e79bbb;color:#a83770;text-align:center;font-size:.85rem';
@@ -3022,11 +3025,12 @@ function apply(){obs.disconnect();orig.forEach(function(v,n){n.nodeValue=v});ori
  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;flex:none;margin:0;fill:none;stroke:currentColor;stroke-width:1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 5-6 13 0 18M12 3c6 5 6 13 0 18"/></svg><span style="font:600 .56rem/1 Poppins,sans-serif">'+({pt:'EN',en:'ES',es:'PT'})[lang]+'</span>';
  if(!document.getElementById('langcss')){var st=document.createElement('style');st.id='langcss';st.textContent='html body .wrap .topbar .nav .btn.share#share{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:1px!important;padding-left:0!important;padding-right:0!important}@media (min-width:721px){html body .wrap .topbar .nav .btn.share#share{min-width:40px!important}}';document.head.appendChild(st)}
  btn.setAttribute('aria-label',({pt:'Switch to English',en:'Cambiar a español',es:'Mudar para português'})[lang]);watch()}
-M['A partir de R$ 14,90']='From US$ 2.90';ME['A partir de R$ 14,90']='Desde US$ 2,90';
-M['R$ 3,00']='US$ 0.75';ME['R$ 3,00']='US$ 0,75';
+M['A partir de R$ 14,90']='From US$ 2.90';ME['A partir de R$ 14,90']='Desde 2,66 €';
+M['R$ 3,00']='US$ 0.75';ME['R$ 3,00']='0,69 €';
 M['Pague no Pix']='Message me to pay';ME['Pague no Pix']='Escríbeme para pagar';
 M['Enviar comprovante no WhatsApp']='Order on WhatsApp';ME['Enviar comprovante no WhatsApp']='Pedir por WhatsApp';
-var PX={'R$ 14,90':2.9,'R$ 24,90':4.9,'R$ 39,90':8};
+var PX={'R$ 14,90':2.9,'R$ 24,90':4.9,'R$ 39,90':7.9};
+var PXE={'R$ 14,90':2.66,'R$ 24,90':4.4,'R$ 39,90':7.25};
 document.querySelectorAll('#combos .price').forEach(function(e){if(!e.dataset.brl)e.dataset.brl=e.textContent.trim()});
 var BR_PIX=window.PIX;
 // Versões internacionais (EN/ES): sem chave Pix, sem código copia e cola e sem QR Code. Só o português mantém o Pix.
@@ -3038,13 +3042,13 @@ function pixGuard(){var intlMode=lang!=='pt';window.PIX=intlMode?'':BR_PIX;
 var ist=document.createElement('style');ist.textContent='.intl{display:none;margin:12px 0;padding:14px 16px;border-radius:16px;background:#fff0f6;border:1px solid #e79bbb;color:#a83770;font-size:.9rem;line-height:1.5;text-align:center}.intl a{color:#a83770;font-weight:600}html[lang=en] .intl,html[lang=es] .intl{display:block}html[lang=en] :is(.smodal,#modal) :is(.pix,.selo,.qr,.aviso),html[lang=es] :is(.smodal,#modal) :is(.pix,.selo,.qr,.aviso),html[lang=en] :is(.smodal,#modal) .panel>ol,html[lang=es] :is(.smodal,#modal) .panel>ol{display:none!important}';document.head.appendChild(ist);
 document.querySelectorAll('.smodal .selo,#modal .selo').forEach(function(e){var d=document.createElement('div');d.className='intl';e.parentNode.insertBefore(d,e)});
 function intl(){var es=lang==='es',wa='https://wa.me/5511932716435',ig='https://instagram.com/elfkapotions';
- document.querySelectorAll('.intl').forEach(function(d){d.innerHTML=es?'🌍 <b>Antes de pagar</b>, escríbeme por <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a> o <a href="'+ig+'" target="_blank" rel="noopener">Instagram</a> y te envío los datos para el pago internacional en dólares (US$).':'🌍 <b>Before paying</b>, message me on <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a> or <a href="'+ig+'" target="_blank" rel="noopener">Instagram</a> and I’ll send you the details for international payment in US dollars (US$).'});
- document.querySelectorAll('#combos .price').forEach(function(e){if(!e.dataset.brl)e.dataset.brl=e.textContent.trim();var u=PX[e.dataset.brl];e.textContent=(lang==='pt'||!u)?e.dataset.brl:'US$ '+(es?u.toFixed(2).replace('.',','):u.toFixed(2))});pixGuard()}
+ document.querySelectorAll('.intl').forEach(function(d){d.innerHTML=es?'🌍 <b>Antes de pagar</b>, escríbeme por <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a> o <a href="'+ig+'" target="_blank" rel="noopener">Instagram</a> y te envío los datos para el pago internacional en euros (€).':'🌍 <b>Before paying</b>, message me on <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a> or <a href="'+ig+'" target="_blank" rel="noopener">Instagram</a> and I’ll send you the details for international payment in US dollars (US$).'});
+ document.querySelectorAll('#combos .price').forEach(function(e){if(!e.dataset.brl)e.dataset.brl=e.textContent.trim();var u=(es?PXE:PX)[e.dataset.brl];e.textContent=(lang==='pt'||!u)?e.dataset.brl:(es?u.toFixed(2).replace('.',',')+' €':'US$ '+u.toFixed(2))});pixGuard()}
 if(btn){btn.onclick=function(){lang=({pt:'en',en:'es',es:'pt'})[lang]||'pt';try{localStorage.setItem('pp_lang',lang)}catch(e){}apply()};
  var s=document.querySelector('[data-go="#share"]');if(s)s.remove();apply()}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');
  if(!a)return;var u=new URL(a.href),old=a.href;
- if(lang!=='pt'){u.searchParams.set('text',(lang==='es'?'¡Hola! Vengo del sitio de Pretty Poison (pedido internacional). ':'Hi! I came from the Pretty Poison website (international order). ')+(u.searchParams.get('text')||''));a.href=u.href;setTimeout(function(){a.href=old},500)}},true);
+ if(lang!=='pt'){var q=u.searchParams.get('text')||'';if(/Sweet Poison|Venomous X|Fatal Alchemy/.test(q))q=q.replace(/R\$ ?(14,90|24,90|39,90)/g,function(m,n){var k='R$ '+n;return lang==='es'?PXE[k].toFixed(2).replace('.',',')+' €':'US$ '+PX[k].toFixed(2)});q=cv(q);u.searchParams.set('text',(lang==='es'?'¡Hola! Vengo del sitio de Pretty Poison (pedido internacional). ':'Hi! I came from the Pretty Poison website (international order). ')+q);a.href=u.href;setTimeout(function(){a.href=old},500)}},true);
 })();
 </script>
 </body>
