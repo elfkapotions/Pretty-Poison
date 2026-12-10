@@ -3010,7 +3010,7 @@ var btn=document.getElementById('share'),obs=new MutationObserver(function(rs){i
 function watch(){var o={childList:true,subtree:true,characterData:true};obs.observe(document.body,o);var t=document.querySelector('title');if(t)obs.observe(t,o)}
 var note=document.createElement('p');
 var WA_I='https://wa.me/5511932716435',IG_I='https://instagram.com/elfkapotions',LK=' target="_blank" rel="noopener" style="color:#a83770;font-weight:600"';
-var NOTE_EN='🌍 <b>Outside Brazil?</b> Combos are priced in US dollars (US$); the other prices on the site are in Brazilian reais (R$). <b>Before paying</b>, message me on <a href="'+WA_I+'"'+LK+'>WhatsApp</a> or <a href="'+IG_I+'"'+LK+'>Instagram</a> and I’ll send you the international payment details.';
+var NOTE_EN='🌍 <b>Outside Brazil?</b> Prices are shown in US dollars (US$). <b>Before paying</b>, message me on <a href="'+WA_I+'"'+LK+'>WhatsApp</a> or <a href="'+IG_I+'"'+LK+'>Instagram</a> and I’ll send you the international payment details.';
 var NOTE_ES='🌍 <b>¿Fuera de Brasil?</b> Los combos están en dólares (US$); el resto de los precios del sitio está en reales (R$). <b>Antes de pagar</b>, escríbeme por <a href="'+WA_I+'"'+LK+'>WhatsApp</a> o <a href="'+IG_I+'"'+LK+'>Instagram</a> y te envío los datos del pago internacional.';
 var hs=document.createElement('style');hs.textContent='html[lang=en] .pix,html[lang=en] .selo,html[lang=en] .qr{display:none!important}html:not([lang=en]):not([lang=es]) .intl-only{display:none!important}';document.head.appendChild(hs);
 document.querySelectorAll('.smodal:not(#cart) a.btn.block[href^="https://wa.me/"],#zap').forEach(function(a){var b=document.createElement('a');b.className='btn glassbtn block intl-only';b.href='https://instagram.com/elfkapotions';b.target='_blank';b.rel='noopener';b.textContent='Message me on Instagram';b.style.marginTop='8px';a.parentNode.insertBefore(b,a.nextSibling)});
@@ -3023,6 +3023,7 @@ function apply(){obs.disconnect();orig.forEach(function(v,n){n.nodeValue=v});ori
  if(!document.getElementById('langcss')){var st=document.createElement('style');st.id='langcss';st.textContent='html body .wrap .topbar .nav .btn.share#share{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:1px!important;padding-left:0!important;padding-right:0!important}@media (min-width:721px){html body .wrap .topbar .nav .btn.share#share{min-width:40px!important}}';document.head.appendChild(st)}
  btn.setAttribute('aria-label',({pt:'Switch to English',en:'Cambiar a español',es:'Mudar para português'})[lang]);watch()}
 M['A partir de R$ 14,90']='From US$ 2.90';ME['A partir de R$ 14,90']='Desde US$ 2,90';
+M['R$ 3,00']='US$ 0.75';ME['R$ 3,00']='US$ 0,75';
 M['Pague no Pix']='Message me to pay';ME['Pague no Pix']='Escríbeme para pagar';
 M['Enviar comprovante no WhatsApp']='Order on WhatsApp';ME['Enviar comprovante no WhatsApp']='Pedir por WhatsApp';
 var PX={'R$ 14,90':2.9,'R$ 24,90':4.9,'R$ 39,90':8};
