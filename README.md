@@ -14,7 +14,11 @@ Mercado Pago nesta etapa.
   ativos do servidor, pede nome/e-mail/WhatsApp opcional, mostra Pix copia e
   cola/QR, consulta o status e mostra os downloads após aprovação.
 - `public/admin.html` — área administrativa protegida por senha para cadastrar
-  produto pronto com nome, descrição, preço, ativo/inativo e arquivo.
+  produto pronto com nome, descrição, benefícios, como ouvir, preço,
+  ativo/inativo e arquivo.
+- `colecao.html` — **Minha coleção**: conta da cliente com e-mail e senha,
+  histórico de compras pagas de pronta entrega e download permanente para a
+  dona da compra (URL privada curta gerada a cada clique).
 - `api/` — Vercel Functions (Node.js):
   - `GET /api/products`
   - `POST /api/checkout`
@@ -24,6 +28,9 @@ Mercado Pago nesta etapa.
   - `POST /api/webhooks/mercado-pago`
   - `POST /api/admin/login`, `GET|POST /api/admin/products`,
     `POST /api/admin/upload`
+  - `POST /api/account/register`, `POST /api/account/login`,
+    `POST /api/account/logout`, `GET /api/account/me`,
+    `GET /api/account/collection`, `POST /api/account/download`
 - `lib/domain.js` — regras: preço sempre do catálogo do servidor, recusa de
   item `kind != "ready"` ou inativo, pedido, idempotência de status, grants de
   download com expiração e limite.
@@ -174,6 +181,23 @@ erro de configuração. Não usar **Revoke Token** agora.
   exigiria desenho adicional.
 - Admin usa uma senha única + cookie de sessão assinado (12h, HttpOnly).
   Usar senha forte; não há usuários múltiplos nem 2FA nesta base.
+
+## Minha coleção e limitação de e-mail
+
+- Senhas de clientes usam scrypt com salt aleatório; nunca são guardadas em
+  texto puro. A sessão usa cookie assinado `HttpOnly`, `SameSite=Lax` e
+  `Secure` fora de desenvolvimento, com rate limit e erros genéricos.
+- Compras são ligadas ao e-mail normalizado. Se a cliente estiver logada ao
+  comprar, o servidor usa o e-mail da conta. Compras pagas anteriores com o
+  mesmo e-mail aparecem depois do cadastro/login.
+- Na coleção logada, baixar é permanente: não usa o grant de 72h/5 downloads
+  do link pós-compra, que continua funcionando separadamente. Reembolso ou
+  chargeback bloqueia os dois caminhos.
+- **Limitação antes de produção:** ainda não há verificação de posse do
+  e-mail nem recuperação de senha. Portanto, alguém poderia tentar criar uma
+  conta com o e-mail de outra pessoa e reivindicar compras ligadas a ele.
+  Antes de vender de verdade, configurar verificação de e-mail e recuperação
+  de senha; não tratar o cadastro atual como prova de posse do e-mail.
 
 ## Referências oficiais
 

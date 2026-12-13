@@ -54,7 +54,7 @@ img.qr{width:240px;height:240px;object-fit:contain;display:block;margin:8px auto
 <div class="wrap">
   <header class="nav glass">
     <a class="logo" href="/">Pretty Poison</a>
-    <a class="link" href="/">Voltar</a>
+    <span><a class="link" href="/colecao.html">Minha coleção</a> &nbsp; <a class="link" href="/">Voltar</a></span>
   </header>
   <div class="hero">
     <p class="eyebrow">Áudios subliminares</p>
@@ -211,6 +211,12 @@ $('copy').addEventListener('click', async () => {
 });
 
 loadProducts().catch(() => { $('products').textContent = 'Não consegui carregar os produtos.'; });
+api('/api/account/me').then(({ account }) => {
+  if (!account) return;
+  if (account.name && !$('name').value) $('name').value = account.name;
+  $('email').value = account.email;
+  $('email').readOnly = true;
+}).catch(() => {});
 if (orderId && accessToken) {
   refresh().catch(() => {});
   pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 15000);
