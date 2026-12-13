@@ -152,7 +152,7 @@ async function showDownloads() {
   for (const d of downloads) {
     const box = document.createElement('div'); box.className = 'item-baixar';
     const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = d.name;
-    const a = document.createElement('a'); a.className = 'btn baixar'; a.href = d.url; a.textContent = '↓ Baixar meu áudio';
+    const a = document.createElement('a'); a.className = 'btn baixar'; a.href = d.url; a.download = ''; a.textContent = '↓ Baixar meu áudio';
     const dados = document.createElement('div'); dados.className = 'dados';
     for (const [titulo, valor] of [
       ['Válido até', new Date(d.expiresAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })],

@@ -60,7 +60,11 @@ test('produto público expõe benefícios e como ouvir sem pathname', async () =
 });
 
 test('admin aceita benefícios um por linha e modo de uso', async () => {
-  const store = new MemoryStore();
+  const store = new MemoryStore({
+    __files: {
+      'products/novo-audio.mp3': { bytes: Buffer.alloc(123), contentType: 'audio/mpeg' },
+    },
+  });
   const product = await upsertProduct({
     store,
     config,
@@ -129,7 +133,8 @@ test('conta reivindica compra paga anterior e baixa sempre', async () => {
       productId: 'arquivo-teste',
       now: Date.now() + 365 * 24 * 3600_000,
     });
-    assert.match(download.url, /^https:\/\/downloads\.invalid\//);
+    assert.match(download.url, /^\/api\/download\?token=/);
+    assert.equal(download.filename, 'Arquivo de teste.mov');
   }
 
   await applyProviderStatus({

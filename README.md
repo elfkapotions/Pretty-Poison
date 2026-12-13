@@ -18,13 +18,14 @@ Mercado Pago nesta etapa.
   ativo/inativo e arquivo.
 - `colecao.html` — **Minha coleção**: conta da cliente com e-mail e senha,
   histórico de compras pagas de pronta entrega e download permanente para a
-  dona da compra (URL privada curta gerada a cada clique).
+  dona da compra (download como anexo pela rota do próprio site).
 - `api/` — Vercel Functions (Node.js):
   - `GET /api/products`
   - `POST /api/checkout`
   - `GET|POST /api/orders/:id` (POST consulta o Mercado Pago)
   - `POST /api/orders/:id/downloads`
-  - `GET /api/download?token=...` (redireciona para URL assinada curta)
+  - `GET|HEAD /api/download?token=...` (entrega o arquivo como anexo,
+    com Range/retomada; a URL assinada do Blob fica só no servidor)
   - `POST /api/webhooks/mercado-pago`
   - `POST /api/admin/login`, `GET|POST /api/admin/products`,
     `POST /api/admin/upload`
@@ -47,8 +48,11 @@ Mercado Pago nesta etapa.
   (`pretty-poison-audios`): arquivos em `products/...`, catálogo em
   `system/catalog.json`, um JSON por pedido em `system/orders/...`, um JSON
   por grant em `system/grants/...` e índice pagamento→pedido. Leituras JSON
-  usam `useCache: false` para não ler estado velho. Download usa
-  `issueSignedToken` + `presignUrl` (URL curta, um pathname, operação `get`).
+  usam `useCache: false` para não ler estado velho. Como a URL assinada do
+  Blob não aceita `Content-Disposition: attachment`, o download usa
+  `issueSignedToken` + `presignUrl` só no servidor e entrega em streaming
+  pela rota `/api/download`, com nome amigável, tipo/tamanho e Range. Isso
+  faz o iPhone salvar o arquivo em vez de abrir o reprodutor.
   Upload do admin é direto do navegador para o Blob privado via URL
   pré-assinada (`uploadPresigned` + `handleUploadPresigned`), sem passar o
   arquivo pela Function e sem upload público.
@@ -186,8 +190,8 @@ erro de configuração. Não usar **Revoke Token** agora.
   esse ponto com a Pretty: se exigir plano pago, parar e reavaliar — a
   instrução dela é não assinar nada.
 - Link de download pode ser compartilhado por quem comprou até expirar/atingir
-  o limite; a URL assinada final é curta (15 min), mas o token do pedido dura
-  30 dias. Não há DRM.
+  o limite; a sessão de retomada/Range é curta (15 min por padrão), mas o
+  token do pedido dura 30 dias. Não há DRM.
 - E-mail automático não está ativo sem provedor/domínio; a cliente precisa
   guardar o link da tela de confirmação. Recuperação por e-mail/WhatsApp
   exigiria desenho adicional.
@@ -212,8 +216,10 @@ erro de configuração. Não usar **Revoke Token** agora.
   depois da confirmação. Contas antigas de teste sem confirmação seguem
   esse caminho: entram e reenviam a confirmação pela Minha coleção.
 - Na coleção logada, baixar é permanente: não usa o grant de 48h/2 downloads
-  do link pós-compra, que continua funcionando separadamente. Reembolso ou
-  chargeback bloqueia os dois caminhos.
+  do link pós-compra, que continua funcionando separadamente. Nos dois
+  caminhos, o arquivo é entregue como anexo pela rota do site; Range e
+  retomada da mesma sessão não consomem outro download do grant. Reembolso
+  ou chargeback bloqueia os dois caminhos.
 - **Limitação antes de produção:** ainda não há recuperação de senha.
   Configurar antes de vender de verdade.
 

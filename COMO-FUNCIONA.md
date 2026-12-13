@@ -68,8 +68,10 @@ código.
    confirmação com link para baixar e para a Minha coleção.
    **Não precisa enviar comprovante** para os áudios de pronta entrega.
 6. O link de download dessa tela vale por 48 horas e até 2 downloads por
-   áudio. Cada download gera um link privado curtinho (15 minutos) para o
-   arquivo guardado no Blob privado — o arquivo nunca fica público.
+   áudio. Ao tocar em baixar, o próprio site entrega o arquivo como anexo
+   para o aparelho salvar (no iPhone, em vez de abrir o reprodutor). Se a
+   conexão cair e o aparelho retomar o mesmo download, isso não conta como
+   outro download. O arquivo continua no Blob privado e nunca fica público.
 
 Combos, Carbon Copy e Arquétipos são encomendas e **não** entram nesse
 sistema: continuam pelo formulário/WhatsApp, como sempre foi.
@@ -87,7 +89,8 @@ sistema: continuam pelo formulário/WhatsApp, como sempre foi.
   criar a conta, usando o mesmo e-mail, os áudios aparecem na coleção
   depois que ela confirma o e-mail.
 - Logada e confirmada, ela pode **baixar sempre**, sem prazo e sem limite
-  de downloads.
+  de downloads. Também aí o arquivo é entregue como anexo para salvar no
+  aparelho, não para abrir no reprodutor.
 - A senha não fica guardada de um jeito que dê para ler: fica só uma
   versão protegida dela, no armazenamento privado da Vercel.
 - Antes de vender de verdade, ainda falta ligar a **recuperação de senha**.
