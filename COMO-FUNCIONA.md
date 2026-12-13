@@ -67,7 +67,7 @@ código.
    Brevo estiver configurado, a cliente também recebe um e-mail de
    confirmação com link para baixar e para a Minha coleção.
    **Não precisa enviar comprovante** para os áudios de pronta entrega.
-6. O link de download dessa tela vale por 72 horas e até 5 downloads por
+6. O link de download dessa tela vale por 48 horas e até 2 downloads por
    áudio. Cada download gera um link privado curtinho (15 minutos) para o
    arquivo guardado no Blob privado — o arquivo nunca fica público.
 

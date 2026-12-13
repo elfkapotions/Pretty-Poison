@@ -1411,3 +1411,30 @@ html body .wrap main textarea[readonly]{word-break:break-all}
 [hidden]{display:none!important}
 html body .wrap .topbar .links .btn{display:inline-flex;align-items:center}
 html body .wrap .topbar .nav .logo{order:-1;margin-right:auto}
+
+/* card de entrar / criar conta */
+#loginBox{width:min(430px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:28px 22px 24px;border:1px solid #fff;border-radius:34px;color:var(--ink);
+background:linear-gradient(160deg,#fffbfd,#fde3ec);box-shadow:inset 0 1.5px 0 #fff,0 24px 60px rgba(120,35,75,.35)}
+#loginBox::backdrop{background:rgba(77,31,53,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#loginBox .kicker{margin:0 44px 4px 0;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--deep)}
+html body #loginBox h2{margin:0 0 18px;font-size:2.2rem;text-align:left}
+#loginBox .fechar{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:1.7rem;cursor:pointer}
+#loginBox .abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin-bottom:18px;border-radius:99px;background:#f9d5e3}
+#loginBox .abas button{padding:11px;border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+#loginBox .abas button[aria-pressed="true"]{background:#fff;color:var(--deep);font-weight:600;box-shadow:0 3px 10px rgba(211,106,149,.25)}
+#loginBox label{display:block;margin-bottom:14px;color:var(--muted)}
+#loginBox label[hidden]{display:none}
+#loginBox input{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:14px 18px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:22px}
+#loginBox .btn{width:100%;margin-top:6px}
+#loginError{min-height:1.2em;margin:10px 0 0;text-align:center;font-size:.9rem}
+html body #loginBox h2{text-align:center}
+#loginBox .kicker{margin:30px 0 4px;text-align:center}
+#loginBox .fechar{top:12px;right:12px;outline:0}
+#loginBox .fechar:focus-visible{outline:2px solid var(--deep)}
+html body #loginBox form .btn{min-height:54px;font-size:1rem;border-radius:99px}
+html body #loginBox h2:focus{outline:0}
+#loginBox .campo{display:block;position:relative;margin-top:6px}
+html body #loginBox .campo input{margin:0;padding-right:54px}
+#loginBox .olho{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--deep);cursor:pointer}
+#loginBox .olho svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#loginBox .olho[aria-pressed="true"] .risco{display:none}

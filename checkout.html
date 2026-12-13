@@ -9,7 +9,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/tema.css">
-</head>
+<style>
+body.pago #accountCard,body.pago #catalogCard,body.pago #buyerCard,body.pago #pixCard,body.pago .hero{display:none!important}
+.obrigada{position:relative;margin:28px 0;padding:34px 20px 26px;text-align:center;border-radius:34px;border:1px solid rgba(255,255,255,.95);
+background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.28) 48%,rgba(255,214,231,.55));
+-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+box-shadow:inset 0 1.5px 0 #fff,inset 0 -10px 24px rgba(255,255,255,.35),0 18px 44px rgba(214,90,140,.28)}
+.obrigada .selo{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 14px;border-radius:50%;font-size:1.7rem;color:#fff;background:linear-gradient(180deg,#e58ab0,#cc5187);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 18px rgba(204,81,135,.35)}
+html body .wrap main .obrigada h2{font-size:1.75rem;line-height:1.2;margin:0 0 10px;text-align:center}
+.obrigada p{margin:0 0 18px}
+.obrigada .item-baixar{margin:18px 0}
+.obrigada .nome{display:block;font-weight:600;margin-bottom:8px}
+html body .wrap main .obrigada .baixar{display:block;width:100%;padding:18px;font-size:1.1rem;text-align:center;text-decoration:none}
+.obrigada small,.obrigada .nota{display:block;font-size:.78rem;color:var(--muted);margin-top:8px}
+.obrigada .voltar{display:inline-block;margin-top:4px;color:var(--deep);font-weight:600}
+html body .wrap main .obrigada .baixar{background:#0d0b0c;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-weight:700;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 12px 26px rgba(0,0,0,.35)}
+.obrigada .aviso{margin:18px 0;padding:14px 16px;border-radius:22px;border:1px solid #fff;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(214,90,140,.16);font-size:.92rem;line-height:1.45}
+.obrigada .aviso strong{display:block;color:var(--deep);font-size:1.05rem}
+html body .wrap main .obrigada{display:flex;flex-direction:column;gap:16px;padding:32px 20px 24px;text-align:center;text-wrap:balance}
+html body .wrap main .obrigada :is(h2,p,.selo,.btn,.item-baixar,.nome,small,.voltar){margin:0}
+html body .wrap main .obrigada .selo{align-self:center}
+html body .wrap main .obrigada #downloads{display:grid;gap:24px}
+.obrigada .item-baixar{display:grid;gap:12px}
+.obrigada .dados{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body .wrap main .obrigada .dados small{display:flex;flex-direction:column;justify-content:center;padding:12px 8px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid #fff;font-size:.75rem}
+.obrigada .dados strong{font-size:.95rem;color:var(--ink)}
+html body .wrap main .obrigada :is(.baixar,#copyLink){box-sizing:border-box;width:100%;min-height:56px;border-radius:99px}
+</style></head>
 <body>
 <div class="wrap">
   <header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/colecao.html">Coleção</a><a class="btn glassbtn" href="/">Voltar</a></div></nav></header>
@@ -20,7 +46,14 @@
     <div id="products">Carregando…</div>
   </section>
 
-  <section class="card" id="buyerCard">
+  <section class="card" id="accountCard" hidden>
+    <h2>Primeiro, sua conta</h2>
+    <p>Crie sua conta para comprar. Seus áudios ficam guardados em <strong>Minha coleção</strong>.</p>
+    <button class="btn block" id="goRegister" type="button">Criar conta</button>
+    <button class="btn glassbtn block" id="goLogin" type="button">Já tenho conta</button>
+  </section>
+
+  <section class="card" id="buyerCard" hidden>
     <h2>Seus dados</h2>
     <label>Nome <input id="name" type="text" autocomplete="name" required></label>
     <label>E-mail <input id="email" type="email" autocomplete="email" required></label>
@@ -37,13 +70,35 @@
     <p class="muted" id="status">Aguardando confirmação do pagamento…</p>
   </section>
 
-  <section class="card" id="downloadCard" hidden>
-    <h2>Pagamento confirmado</h2>
+  <section class="obrigada" id="downloadCard" hidden aria-live="polite">
+    <span class="selo" aria-hidden="true">♥</span>
+    <h2>Obrigada pela sua compra!</h2>
+    <p>Seu pagamento foi confirmado.<br>Seu áudio já está prontinho para você.</p>
     <div id="downloads"></div>
-    <p class="muted">Guarde o link desta página.</p>
+    <p class="aviso"><strong>Disponível por apenas 48h</strong>Baixe agora e salve o áudio no seu aparelho.</p>
+    <button class="btn glassbtn block" id="copyLink" type="button">Copiar link desta página</button>
+    <p class="nota">Guarde esse link para voltar aqui e não compartilhe com ninguém.</p>
+    <a class="voltar" href="/">Voltar para a loja</a>
   </section>
   </main><footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p></footer>
 </div>
+<dialog id="loginBox" aria-labelledby="loginTitle">
+  <button class="fechar" id="loginClose" type="button" aria-label="Fechar">×</button>
+  <p class="kicker">Sua coleção particular</p>
+  <h2 id="loginTitle" tabindex="-1" autofocus>Criar conta</h2>
+  <div class="abas">
+    <button id="abaEntrar" type="button">Entrar</button>
+    <button id="abaCriar" type="button">Criar conta</button>
+  </div>
+  <form id="loginForm">
+    <label id="regNameLabel">Nome <input id="regName" type="text" autocomplete="name"></label>
+    <label>E-mail <input id="loginEmail" type="email" autocomplete="email" required></label>
+    <label>Senha (mínimo 8 caracteres) <input id="loginPassword" type="password" minlength="8" required></label>
+    <label id="confirmLabel" hidden>Confirmar senha <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"></label>
+    <button class="btn block" id="loginSubmit" type="submit">Criar conta</button>
+    <p id="loginError" role="alert"></p>
+  </form>
+</dialog>
 <script>
 const $ = (id) => document.getElementById(id);
 const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -93,13 +148,23 @@ async function showDownloads() {
   });
   $('pixCard').hidden = true;
   $('downloadCard').hidden = false;
+  if (!document.body.classList.contains('pago')) { document.body.classList.add('pago'); window.scrollTo(0, 0); }
   $('downloads').innerHTML = '';
   for (const d of downloads) {
-    const p = document.createElement('p');
-    const a = document.createElement('a');
-    a.href = d.url; a.textContent = `Baixar ${d.name}`;
-    p.append(a, document.createTextNode(` — válido até ${new Date(d.expiresAt).toLocaleString('pt-BR')}, ${d.remainingDownloads ?? d.maxDownloads} de ${d.maxDownloads} downloads restantes.`));
-    $('downloads').append(p);
+    const box = document.createElement('div'); box.className = 'item-baixar';
+    const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = d.name;
+    const a = document.createElement('a'); a.className = 'btn baixar'; a.href = d.url; a.textContent = '↓ Baixar meu áudio';
+    const dados = document.createElement('div'); dados.className = 'dados';
+    for (const [titulo, valor] of [
+      ['Válido até', new Date(d.expiresAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })],
+      ['Downloads restantes', `${d.remainingDownloads ?? d.maxDownloads} de ${d.maxDownloads}`],
+    ]) {
+      const quadro = document.createElement('small');
+      const forte = document.createElement('strong'); forte.textContent = valor;
+      quadro.append(titulo, forte); dados.append(quadro);
+    }
+    box.append(nome, a, dados);
+    $('downloads').append(box);
   }
 }
 
@@ -150,6 +215,7 @@ $('pay').addEventListener('click', async () => {
     localStorage.setItem('pp_order_tokens', JSON.stringify(tokens));
     history.replaceState(null, '', `?order=${encodeURIComponent(orderId)}&token=${encodeURIComponent(accessToken)}`);
     showPix(data.order);
+    $('pixCard').scrollIntoView({ behavior: 'smooth' });
     pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 15000);
   } catch (error) {
     $('error').textContent = `Não consegui gerar o Pix (${error.message}). Confira os dados e tente de novo.`;
@@ -163,16 +229,116 @@ $('copy').addEventListener('click', async () => {
   $('copy').textContent = 'Código copiado';
 });
 
+$('copyLink').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copiado ♥'; }
+  catch { $('copyLink').textContent = 'Copie o endereço na barra do navegador'; }
+});
+
 loadProducts().catch(() => { $('products').textContent = 'Não consegui carregar os produtos.'; });
-api('/api/account?action=me').then(({ account }) => {
-  if (!account) return;
+let loginMode = 'register';
+function setLoginMode(mode) {
+  loginMode = mode;
+  const register = mode === 'register';
+  $('confirmLabel').hidden = !register;
+  $('confirmPassword').required = register;
+  $('confirmPassword').value = '';
+  $('loginTitle').textContent = register ? 'Criar conta' : 'Entrar';
+  $('loginSubmit').textContent = `${$('loginTitle').textContent}`;
+  $('regNameLabel').hidden = !register;
+  $('regName').required = register;
+  $('loginPassword').autocomplete = register ? 'new-password' : 'current-password';
+  $('abaEntrar').setAttribute('aria-pressed', !register);
+  $('abaCriar').setAttribute('aria-pressed', register);
+  $('loginError').textContent = '';
+}
+function openLogin(mode) {
+  setLoginMode(mode);
+  if (!$('loginBox').open) $('loginBox').showModal();
+}
+function askAccount() {
+  $('buyerCard').hidden = true;
+  $('accountCard').hidden = false;
+  openLogin('register');
+}
+function showBuyer(account) {
+  $('accountCard').hidden = true;
+  $('buyerCard').hidden = false;
   if (account.name && !$('name').value) $('name').value = account.name;
   $('email').value = account.email;
   $('email').readOnly = true;
-}).catch(() => {});
+}
+$('goRegister').addEventListener('click', () => openLogin('register'));
+$('goLogin').addEventListener('click', () => openLogin('login'));
+$('abaEntrar').addEventListener('click', () => setLoginMode('login'));
+$('abaCriar').addEventListener('click', () => setLoginMode('register'));
+$('loginClose').addEventListener('click', () => $('loginBox').close());
+$('loginForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (loginMode === 'register' && $('loginPassword').value !== $('confirmPassword').value) {
+    $('loginError').textContent = 'As senhas não são iguais. Digite novamente.';
+    $('confirmPassword').focus();
+    return;
+  }
+  $('loginSubmit').disabled = true;
+  $('loginError').textContent = '';
+  try {
+    const { account } = await api(`/api/account?action=${loginMode}`, {
+      method: 'POST',
+      body: JSON.stringify({ name: $('regName').value, email: $('loginEmail').value, password: $('loginPassword').value }),
+    });
+    $('loginPassword').value = '';
+    $('confirmPassword').value = '';
+    $('loginBox').close();
+    showBuyer(account);
+    if (loginMode === 'register' && account && !account.emailVerified) {
+      $('error').textContent = 'Conta criada! Enviamos um e-mail para você confirmar. Você já pode comprar agora; seus áudios ficam guardados na coleção depois da confirmação.';
+    }
+    $('buyerCard').scrollIntoView({ behavior: 'smooth' });
+  } catch {
+    $('loginError').textContent = loginMode === 'register'
+      ? 'Não foi possível criar a conta. Confira os dados ou toque em Entrar, se já tiver uma.'
+      : 'E-mail ou senha incorretos.';
+  } finally {
+    $('loginSubmit').disabled = false;
+  }
+});
+// Guarda os áudios marcados no endereço, para não se perderem ao criar a conta.
+$('products').addEventListener('change', () => {
+  if (orderId) return;
+  const ids = [...document.querySelectorAll('#products input:checked')].map((i) => i.value);
+  history.replaceState(null, '', ids.length ? `?produtos=${ids.map(encodeURIComponent).join(',')}` : location.pathname);
+});
+api('/api/account?action=me').then(({ account }) => {
+  if (account) {
+    showBuyer(account);
+    if (!account.emailVerified && !orderId) {
+      $('error').textContent = 'Confirme seu e-mail pelo link que enviamos para liberar a sua coleção. Você já pode comprar agora.';
+    }
+  }
+  else if (!orderId) askAccount();
+}).catch(() => { if (!orderId) askAccount(); });
 if (orderId && accessToken) {
   refresh().catch(() => {});
   pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 15000);
+}
+// Olhinho: mostra ou esconde cada senha.
+for (const input of document.querySelectorAll('#loginBox input[type=password]')) {
+  const campo = document.createElement('span');
+  campo.className = 'campo';
+  const olho = document.createElement('button');
+  olho.type = 'button';
+  olho.className = 'olho';
+  olho.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 20 20 4"/></svg>';
+  const trocar = (mostrar) => {
+    input.type = mostrar ? 'text' : 'password';
+    olho.setAttribute('aria-pressed', mostrar);
+    olho.setAttribute('aria-label', mostrar ? 'Esconder senha' : 'Mostrar senha');
+  };
+  olho.addEventListener('click', () => trocar(input.type === 'password'));
+  input.form.addEventListener('submit', () => trocar(false));
+  input.before(campo);
+  campo.append(input, olho);
+  trocar(false);
 }
 </script>
 </body>

@@ -116,8 +116,8 @@ Obrigatórias para funcionar de verdade:
 - `ADMIN_PASSWORD` — senha forte e única da área administrativa.
 
 Ajustes: `SEED_TEST_PRODUCT` (`true` só em teste), `MERCADO_PAGO_TEST_APRO`
-(`true` só no teste sandbox Pix), `DOWNLOAD_TTL_HOURS` (padrão 72),
-`MAX_DOWNLOADS_PER_PRODUCT` (padrão 5), `SIGNED_URL_TTL_MINUTES` (padrão 15),
+(`true` só no teste sandbox Pix), `DOWNLOAD_TTL_HOURS` (padrão 48),
+`MAX_DOWNLOADS_PER_PRODUCT` (padrão 2), `SIGNED_URL_TTL_MINUTES` (padrão 15),
 `MAX_FILE_MB` (padrão 250).
 
 Opcionais de e-mail via Brevo: `BREVO_API_KEY` (gerar em Brevo → Settings →
@@ -211,7 +211,7 @@ erro de configuração. Não usar **Revoke Token** agora.
   o e-mail da conta. Compras pagas anteriores com o mesmo e-mail aparecem
   depois da confirmação. Contas antigas de teste sem confirmação seguem
   esse caminho: entram e reenviam a confirmação pela Minha coleção.
-- Na coleção logada, baixar é permanente: não usa o grant de 72h/5 downloads
+- Na coleção logada, baixar é permanente: não usa o grant de 48h/2 downloads
   do link pós-compra, que continua funcionando separadamente. Reembolso ou
   chargeback bloqueia os dois caminhos.
 - **Limitação antes de produção:** ainda não há recuperação de senha.
