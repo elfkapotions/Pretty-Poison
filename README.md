@@ -28,9 +28,9 @@ Mercado Pago nesta etapa.
   - `POST /api/webhooks/mercado-pago`
   - `POST /api/admin/login`, `GET|POST /api/admin/products`,
     `POST /api/admin/upload`
-  - `POST /api/account/register`, `POST /api/account/login`,
-    `POST /api/account/logout`, `GET /api/account/me`,
-    `GET /api/account/collection`, `POST /api/account/download`
+  - `POST /api/account?action=register`, `POST /api/account?action=login`,
+    `POST /api/account?action=logout`, `GET /api/account?action=me`,
+    `GET /api/account?action=collection`, `POST /api/account?action=download`
 - `lib/domain.js` — regras: preço sempre do catálogo do servidor, recusa de
   item `kind != "ready"` ou inativo, pedido, idempotência de status, grants de
   download com expiração e limite.

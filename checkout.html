@@ -211,7 +211,7 @@ $('copy').addEventListener('click', async () => {
 });
 
 loadProducts().catch(() => { $('products').textContent = 'Não consegui carregar os produtos.'; });
-api('/api/account/me').then(({ account }) => {
+api('/api/account?action=me').then(({ account }) => {
   if (!account) return;
   if (account.name && !$('name').value) $('name').value = account.name;
   $('email').value = account.email;

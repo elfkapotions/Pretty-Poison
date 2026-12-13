@@ -117,7 +117,7 @@ function setMode(next) {
 }
 
 async function loadCollection() {
-  const data = await api('/api/account/collection');
+  const data = await api('/api/account?action=collection');
   $('authCard').hidden = true;
   $('collectionCard').hidden = false;
   $('accountEmail').textContent = data.account.email;
@@ -140,7 +140,7 @@ async function loadCollection() {
       button.disabled = true;
       $('collectionError').textContent = '';
       try {
-        const download = await api('/api/account/download', {
+        const download = await api('/api/account?action=download', {
           method: 'POST',
           body: JSON.stringify({ orderId: item.orderId, productId: item.productId }),
         });
@@ -163,7 +163,7 @@ $('authForm').addEventListener('submit', async (event) => {
   $('authSubmit').disabled = true;
   $('error').textContent = '';
   try {
-    await api(mode === 'register' ? '/api/account/register' : '/api/account/login', {
+    await api(mode === 'register' ? '/api/account?action=register' : '/api/account?action=login', {
       method: 'POST',
       body: JSON.stringify({
         name: $('name').value,
@@ -182,7 +182,7 @@ $('authForm').addEventListener('submit', async (event) => {
   }
 });
 $('logout').addEventListener('click', async () => {
-  await api('/api/account/logout', { method: 'POST', body: '{}' }).catch(() => {});
+  await api('/api/account?action=logout', { method: 'POST', body: '{}' }).catch(() => {});
   $('collectionCard').hidden = true;
   $('authCard').hidden = false;
   setMode('login');
