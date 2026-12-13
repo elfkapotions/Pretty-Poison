@@ -29,6 +29,8 @@ Mercado Pago nesta etapa.
   - `POST /api/admin/login`, `GET|POST /api/admin/products`,
     `POST /api/admin/upload`
   - `POST /api/account?action=register`, `POST /api/account?action=login`,
+    `POST /api/account?action=confirm-email`,
+    `POST /api/account?action=resend-confirmation`,
     `POST /api/account?action=logout`, `GET /api/account?action=me`,
     `GET /api/account?action=collection`, `POST /api/account?action=download`
 - `lib/domain.js` — regras: preço sempre do catálogo do servidor, recusa de
@@ -50,13 +52,14 @@ Mercado Pago nesta etapa.
   Upload do admin é direto do navegador para o Blob privado via URL
   pré-assinada (`uploadPresigned` + `handleUploadPresigned`), sem passar o
   arquivo pela Function e sem upload público.
-- `lib/email.js` — confirmação automática opcional via **Brevo**, desligada
-  por padrão. Se `BREVO_API_KEY` e `EMAIL_FROM` estiverem configurados, o
-  e-mail é enviado uma vez na transição para pago (webhook ou consulta), com
-  nomes dos áudios, link seguro de recuperação/download e link para Minha
-  coleção; defina `PUBLIC_BASE_URL` para os links não dependerem do header
-  Host. Falha ou ausência do Brevo não bloqueia pagamento nem download. Não
-  há WhatsApp automático.
+- `lib/email.js` — e-mails automáticos opcionais via **Brevo**, desligados
+  por padrão, na estética rosa/pastel da loja. Se `BREVO_API_KEY` e
+  `EMAIL_FROM` estiverem configurados: cadastro envia **Confirmar meu
+  e-mail**, a confirmação envia boas-vindas uma única vez e o Pix pago envia
+  a confirmação de compra uma vez (webhook ou consulta). Defina
+  `PUBLIC_BASE_URL` para os links não dependerem do header Host. Falha ou
+  ausência do Brevo não apaga conta nem bloqueia pagamento/download; a
+  confirmação pode ser reenviada. Não há WhatsApp automático.
 
 ### Por que Blob JSON e não banco novo agora?
 
@@ -125,7 +128,9 @@ e-mail). Cole os valores somente na Vercel. Um Gmail pode ser verificado
 como remetente para teste, mas domínios gratuitos não podem ser autenticados
 e o Brevo pode trocar o domínio exibido por `@brevosend.com`; para vender,
 prefira domínio próprio autenticado no Brevo. Sem essas variáveis, o e-mail
-fica desligado e a compra/download continuam funcionando.
+fica desligado e cadastro/compra/download continuam funcionando, mas a
+coleção só libera compras depois que o e-mail for confirmado com o Brevo
+configurado e um reenvio, se necessário.
 
 A conexão do Blob injeta as variáveis de OIDC automaticamente
 (`BLOB_STORE_ID`/`VERCEL_OIDC_TOKEN`/`BLOB_WEBHOOK_PUBLIC_KEY`); não é preciso
@@ -189,22 +194,28 @@ erro de configuração. Não usar **Revoke Token** agora.
 - Admin usa uma senha única + cookie de sessão assinado (12h, HttpOnly).
   Usar senha forte; não há usuários múltiplos nem 2FA nesta base.
 
-## Minha coleção e limitação de e-mail
+## Minha coleção e confirmação de e-mail
 
 - Senhas de clientes usam scrypt com salt aleatório; nunca são guardadas em
   texto puro. A sessão usa cookie assinado `HttpOnly`, `SameSite=Lax` e
   `Secure` fora de desenvolvimento, com rate limit e erros genéricos.
-- Compras são ligadas ao e-mail normalizado. Se a cliente estiver logada ao
-  comprar, o servidor usa o e-mail da conta. Compras pagas anteriores com o
-  mesmo e-mail aparecem depois do cadastro/login.
+- Ao criar conta, o servidor guarda só o hash de um token aleatório de
+  confirmação, válido por 24 horas e de uso único. O link abre
+  `colecao.html` e só confirma ao tocar em **Confirmar meu e-mail** (evita
+  consumo por scanner de e-mail). Depois da confirmação, sai um e-mail de
+  boas-vindas uma única vez. Reenvio tem espera mínima e limite, invalida o
+  link anterior e responde sempre igual, sem revelar se a conta existe.
+- Login é liberado antes de confirmar, mas conta não confirmada não lista
+  nem baixa compras, nem reivindica compras anteriores. Compras são ligadas
+  ao e-mail normalizado; logada **e confirmada** ao comprar, o servidor usa
+  o e-mail da conta. Compras pagas anteriores com o mesmo e-mail aparecem
+  depois da confirmação. Contas antigas de teste sem confirmação seguem
+  esse caminho: entram e reenviam a confirmação pela Minha coleção.
 - Na coleção logada, baixar é permanente: não usa o grant de 72h/5 downloads
   do link pós-compra, que continua funcionando separadamente. Reembolso ou
   chargeback bloqueia os dois caminhos.
-- **Limitação antes de produção:** ainda não há verificação de posse do
-  e-mail nem recuperação de senha. Portanto, alguém poderia tentar criar uma
-  conta com o e-mail de outra pessoa e reivindicar compras ligadas a ele.
-  Antes de vender de verdade, configurar verificação de e-mail e recuperação
-  de senha; não tratar o cadastro atual como prova de posse do e-mail.
+- **Limitação antes de produção:** ainda não há recuperação de senha.
+  Configurar antes de vender de verdade.
 
 ## Referências oficiais
 

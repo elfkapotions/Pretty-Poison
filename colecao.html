@@ -29,9 +29,26 @@
       </form>
     </section>
 
+    <section class="card" id="confirmCard" hidden>
+      <h2 id="confirmTitle">Confirme seu e-mail</h2>
+      <p class="muted" id="confirmText">Toque no botão para liberar sua Minha coleção.</p>
+      <button class="btn block" id="confirmButton" type="button">Confirmar meu e-mail</button>
+      <div id="confirmResend" hidden>
+        <label>E-mail <input id="confirmEmail" type="email" autocomplete="email"></label>
+        <button class="btn glassbtn block" id="confirmResendButton" type="button">Reenviar confirmação</button>
+      </div>
+      <a class="btn block" id="confirmCollectionLink" href="/colecao.html" hidden>Abrir minha coleção</a>
+      <p id="confirmError" role="alert"></p>
+    </section>
+
     <section class="card" id="collectionCard" hidden>
       <h2>Meus áudios</h2>
       <p class="muted" id="accountEmail"></p>
+      <div id="verifyNotice" hidden>
+        <p>Confirme seu e-mail para ver seus áudios aqui.</p>
+        <button class="btn glassbtn block" id="resendButton" type="button">Reenviar confirmação</button>
+        <p class="muted" id="resendMessage" role="status"></p>
+      </div>
       <div id="items">Carregando…</div>
       <button class="btn glassbtn block" id="logout" type="button">Sair</button>
       <p id="collectionError" role="alert"></p>
@@ -64,13 +81,26 @@ function setMode(next) {
   $('error').textContent = '';
 }
 
+async function resendConfirmation(email, messageElement) {
+  await api('/api/account?action=resend-confirmation', {
+    method: 'POST',
+    body: JSON.stringify({ email: email || '' }),
+  });
+  if (messageElement) {
+    messageElement.textContent = 'Se este e-mail tiver uma conta aguardando confirmação, o link foi reenviado.';
+  }
+}
+
 async function loadCollection() {
   const data = await api('/api/account?action=collection');
   $('authCard').hidden = true;
+  $('confirmCard').hidden = true;
   $('collectionCard').hidden = false;
   $('accountEmail').textContent = data.account.email;
+  $('verifyNotice').hidden = Boolean(data.account.emailVerified);
   const box = $('items');
-  box.innerHTML = data.items.length ? '' : 'Nenhum áudio comprado ainda.';
+  box.innerHTML = data.items.length ? ''
+    : (data.account.emailVerified ? 'Nenhum áudio comprado ainda.' : '');
   for (const item of data.items) {
     const row = document.createElement('div');
     row.className = 'item';
@@ -129,6 +159,16 @@ $('authForm').addEventListener('submit', async (event) => {
     $('authSubmit').disabled = false;
   }
 });
+$('resendButton').addEventListener('click', async () => {
+  $('resendButton').disabled = true;
+  try {
+    await resendConfirmation('', $('resendMessage'));
+  } catch {
+    $('resendMessage').textContent = 'Não consegui reenviar agora. Tente de novo em alguns minutos.';
+  } finally {
+    $('resendButton').disabled = false;
+  }
+});
 $('logout').addEventListener('click', async () => {
   await api('/api/account?action=logout', { method: 'POST', body: '{}' }).catch(() => {});
   $('collectionCard').hidden = true;
@@ -136,13 +176,58 @@ $('logout').addEventListener('click', async () => {
   setMode('login');
 });
 
-const requestedMode = new URLSearchParams(location.search).get('mode');
+const params = new URLSearchParams(location.search);
+const requestedMode = params.get('mode');
 if (requestedMode === 'register' || requestedMode === 'login') setMode(requestedMode);
 
-loadCollection().catch(() => {
+const confirmationToken = params.get('confirm') || '';
+if (confirmationToken) {
+  $('authCard').hidden = true;
   $('collectionCard').hidden = true;
-  $('authCard').hidden = false;
-});
+  $('confirmCard').hidden = false;
+  $('confirmButton').addEventListener('click', async () => {
+    $('confirmButton').disabled = true;
+    $('confirmError').textContent = '';
+    try {
+      const data = await api('/api/account?action=confirm-email', {
+        method: 'POST',
+        body: JSON.stringify({ token: confirmationToken }),
+      });
+      history.replaceState(null, '', '/colecao.html');
+      $('confirmButton').hidden = true;
+      $('confirmResend').hidden = true;
+      $('confirmCollectionLink').hidden = false;
+      if (data.status === 'already_confirmed') {
+        $('confirmTitle').textContent = 'E-mail já confirmado';
+        $('confirmText').textContent = 'Sua Minha coleção já está liberada.';
+      } else {
+        $('confirmTitle').textContent = 'E-mail confirmado ♡';
+        $('confirmText').textContent = 'Bem-vinda! Enviamos um e-mail de boas-vindas para você.';
+      }
+    } catch {
+      $('confirmTitle').textContent = 'Link expirado ou já usado';
+      $('confirmText').textContent = 'Peça um novo link de confirmação.';
+      $('confirmButton').hidden = true;
+      $('confirmResend').hidden = false;
+    }
+  });
+  $('confirmResendButton').addEventListener('click', async () => {
+    $('confirmResendButton').disabled = true;
+    $('confirmError').textContent = '';
+    try {
+      await resendConfirmation($('confirmEmail').value, $('confirmError'));
+    } catch {
+      $('confirmError').textContent = 'Não consegui reenviar agora. Tente de novo em alguns minutos.';
+    } finally {
+      $('confirmResendButton').disabled = false;
+    }
+  });
+} else {
+  loadCollection().catch(() => {
+    $('collectionCard').hidden = true;
+    $('authCard').hidden = false;
+  });
+}
 </script>
 </body>
 </html>

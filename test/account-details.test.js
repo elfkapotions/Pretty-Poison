@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  applyProviderStatus, createCheckout, createCollectionDownload,
-  getAccountFromSession, listCustomerCollection, listPublicProducts,
-  loginAccount, registerAccount, upsertProduct,
+  applyProviderStatus, confirmEmailVerification, createCheckout,
+  createCollectionDownload, getAccountFromSession, listCustomerCollection,
+  listPublicProducts, loginAccount, registerAccount, upsertProduct,
 } from '../lib/domain.js';
 import { MemoryStore } from '../lib/store.js';
 import { accountLoginHandler, checkoutHandler } from '../lib/handlers.js';
@@ -101,16 +101,18 @@ test('conta reivindica compra paga anterior e baixa sempre', async () => {
     providerStatusDetail: 'accredited',
   });
 
-  const { account, sessionToken } = await registerAccount({
+  const { account: unverified, sessionToken, verificationToken } = await registerAccount({
     store,
     config,
     name: 'Cliente',
     email: 'cliente@exemplo.com',
     password: 'senha-segura',
   });
-  assert.equal(account.passwordHash.includes('senha-segura'), false);
-  assert.match(account.passwordHash, /^scrypt\$/);
+  assert.equal(unverified.passwordHash.includes('senha-segura'), false);
+  assert.match(unverified.passwordHash, /^scrypt\$/);
+  assert.deepEqual(await listCustomerCollection({ store, account: unverified }), []);
 
+  const { account } = await confirmEmailVerification({ store, token: verificationToken });
   const sessionAccount = await getAccountFromSession({ store, config, sessionToken });
   assert.equal(sessionAccount.id, account.id);
 
@@ -179,15 +181,23 @@ function mockResponse() {
 test('compra logada usa e-mail da conta e cookie é seguro', async () => {
   const store = new MemoryStore();
   await seedProduct(store);
+  let confirmationUrl = '';
   const ctx = {
-    env: { NODE_ENV: 'production' },
+    env: { NODE_ENV: 'production', PUBLIC_BASE_URL: 'https://loja.exemplo' },
     config,
     store,
     payment,
-    email: { enabled: false },
+    email: {
+      enabled: true,
+      async sendAccountConfirmation({ confirmationUrl: url }) {
+        confirmationUrl = url;
+        return { sent: true };
+      },
+      async sendWelcome() { return { sent: true }; },
+    },
   };
   const registerRes = mockResponse();
-  const { accountRegisterHandler } = await import('../lib/handlers.js');
+  const { accountConfirmEmailHandler, accountRegisterHandler } = await import('../lib/handlers.js');
   await accountRegisterHandler({
     method: 'POST',
     headers: { host: 'loja.exemplo', origin: 'https://loja.exemplo' },
@@ -198,6 +208,17 @@ test('compra logada usa e-mail da conta e cookie é seguro', async () => {
   assert.match(registerRes.headers['set-cookie'], /HttpOnly/);
   assert.match(registerRes.headers['set-cookie'], /SameSite=Lax/);
   assert.match(registerRes.headers['set-cookie'], /Secure/);
+  assert.equal(JSON.parse(registerRes.body).account.emailVerified, false);
+
+  const confirmRes = mockResponse();
+  await accountConfirmEmailHandler({
+    method: 'POST',
+    headers: { host: 'loja.exemplo', origin: 'https://loja.exemplo' },
+    body: { token: new URL(confirmationUrl).searchParams.get('confirm') },
+    socket: { remoteAddress: '127.0.0.1' },
+  }, confirmRes, ctx);
+  assert.equal(confirmRes.statusCode, 200);
+  assert.equal(JSON.parse(confirmRes.body).account.emailVerified, true);
 
   const checkoutRes = mockResponse();
   await checkoutHandler({

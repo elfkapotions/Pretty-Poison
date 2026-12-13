@@ -77,16 +77,20 @@ sistema: continuam pelo formulário/WhatsApp, como sempre foi.
 ## Login e Minha coleção
 
 - A cliente cria conta com **e-mail e senha** em `colecao.html` (ou pelo
-  botão **Entrar** no topo da loja).
+  botão **Entrar** no topo da loja) e recebe pelo Brevo um e-mail na
+  estética da loja com o botão **Confirmar meu e-mail**, válido por
+  24 horas. Logo depois de confirmar, recebe o e-mail de **boas-vindas**.
+- Ela pode entrar antes de confirmar, mas só vê e baixa os áudios depois
+  da confirmação. Se o link expirar ou o e-mail não chegar, ela pode
+  reenviar a confirmação pela Minha coleção.
 - As compras pagas ficam ligadas ao e-mail dela. Se ela comprou antes de
   criar a conta, usando o mesmo e-mail, os áudios aparecem na coleção
-  depois que ela se cadastra.
-- Logada, ela pode **baixar sempre**, sem prazo e sem limite de downloads.
+  depois que ela confirma o e-mail.
+- Logada e confirmada, ela pode **baixar sempre**, sem prazo e sem limite
+  de downloads.
 - A senha não fica guardada de um jeito que dê para ler: fica só uma
   versão protegida dela, no armazenamento privado da Vercel.
-- Antes de vender de verdade, ainda falta ligar a **confirmação do e-mail**
-  e a **recuperação de senha**, para ninguém criar conta com o e-mail de
-  outra pessoa e pegar as compras dela.
+- Antes de vender de verdade, ainda falta ligar a **recuperação de senha**.
 
 ## Configurações necessárias (só os nomes)
 
@@ -103,7 +107,7 @@ GitHub. Os nomes são:
   `SIGNED_URL_TTL_MINUTES`, `MAX_FILE_MB` — ajustes opcionais de prazo,
   limite de downloads e tamanho de arquivo.
 - `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME`, `PUBLIC_BASE_URL` —
-  confirmação automática de compra pelo Brevo. Para ligar no teste:
+  confirmação de conta, boas-vindas e confirmação de compra pelo Brevo. Para ligar no teste:
   1. No Brevo, em **Settings → Senders, Domains, IPs → Senders**, adicione e
      verifique o remetente que vai aparecer para a cliente.
   2. Em **Settings → SMTP & API → API Keys**, gere uma chave API.
@@ -112,7 +116,8 @@ GitHub. Os nomes são:
   Um Gmail pode ser verificado para testar, mas não pode ser autenticado e
   o Brevo pode mostrar `@brevosend.com` no lugar do Gmail. Para vender,
   prefira um domínio próprio autenticado. Sem essas configurações, a compra
-  e o download continuam funcionando; só não sai o e-mail.
+  cadastro, compra e download continuam funcionando; só não saem os
+  e-mails, e a coleção aguarda a confirmação quando o Brevo for ligado.
 - `BLOB_STORE_ID`, `BLOB_WEBHOOK_PUBLIC_KEY`, `VERCEL_OIDC_TOKEN` — a
   Vercel coloca sozinha ao conectar o Blob; não preencher na mão.
 
@@ -126,6 +131,6 @@ GitHub. Os nomes são:
   `admin.html`.
 - Antes de vender de verdade: trocar as chaves de teste pelas de produção,
   desligar `SEED_TEST_PRODUCT` e `MERCADO_PAGO_TEST_APRO`, ligar a
-  confirmação de e-mail/recuperação de senha e decidir a questão do plano
+  recuperação de senha e decidir a questão do plano
   Hobby da Vercel (que é para uso pessoal/não comercial) — sem assinar nada
   sem a Pretty decidir.
