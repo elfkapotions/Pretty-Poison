@@ -1513,7 +1513,7 @@ window.addEventListener('load',window.secbarSync);
   <div class="divline sep"></div>
   <section id="catalogo" class="sec"><span class="pilltag">Catálogo</span>
     <h2 class="onca-title">Meus áudios</h2>
-    <p class="sub">Toque em <b>Ver detalhes</b> para conhecer os benefícios, ou em <b>Comprar</b> para ir direto ao pagamento.</p>
+    <p class="sub">Toque em <b>Ver detalhes</b> para conhecer os benefícios, ou em <b>+ Carrinho</b> para separar o seu.</p>
     <div id="readyProducts" hidden><div class="grid" id="readyGrid"></div></div>
     <div class="chips" id="cats" role="tablist" aria-label="Categorias"></div>
     <div class="grid" id="grid"><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">45 min · MP3</span><span class="price">R$ 29,90</span></div><div class="btns"><a class="btn glassbtn" href="#a0">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">60 min · MP3</span><span class="price">R$ 34,90</span></div><div class="btns"><a class="btn glassbtn" href="#a1">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">50 min · MP3</span><span class="price">R$ 29,90</span></div><div class="btns"><a class="btn glassbtn" href="#a2">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">40 min · MP3</span><span class="price">R$ 27,90</span></div><div class="btns"><a class="btn glassbtn" href="#a3">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">30 min · MP3</span><span class="price">R$ 24,90</span></div><div class="btns"><a class="btn glassbtn" href="#a4">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">55 min · MP3</span><span class="price">R$ 32,90</span></div><div class="btns"><a class="btn glassbtn" href="#a5">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article></div>
@@ -1752,7 +1752,7 @@ $("#grid").innerHTML = P.map(function(x,i){
   if(filtro !== "Todos" && x.cat !== filtro) return "";
   return '<article class="card glass"><div class="cover'+(x.capa?' has':'')+'">'+capa(x)+'</div>'+
   '<div class="info"><h3>'+x.n+'</h3><span class="meta">'+x.t+' · MP3</span><span class="price">'+brl(x.p)+'</span></div>'+
-  '<div class="btns"><button class="btn glassbtn" data-open="'+i+'" data-tab="d">Ver detalhes</button>'+(x.id?'<a class="btn" href="/checkout.html?produtos='+encodeURIComponent(x.id)+'">Comprar</a><button class="btn glassbtn" data-add="'+i+'">+ Carrinho</button>':'<button class="btn glassbtn" type="button" data-soon="1">Em breve</button>')+'</div></article>';
+  '<div class="btns"><button class="btn glassbtn" data-open="'+i+'" data-tab="d">Ver detalhes</button>'+(x.id?'<button class="btn" data-add="'+i+'">+ Carrinho</button>':'<button class="btn glassbtn" type="button" data-soon="1">Em breve</button>')+'</div></article>';
 }).join("");
 
 if(!$("#grid").innerHTML.trim()){ $("#grid").innerHTML = '<p class="vazio">Ainda não há áudios nesta categoria. Volte em breve.</p>'; }
@@ -1958,8 +1958,7 @@ desenharCarrinho();
       return '<article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div>' +
         '<div class="info"><h3>'+esc(p.name)+'</h3><span class="price">'+brl(preco)+'</span></div>' +
         '<div class="btns"><button class="btn glassbtn" type="button" data-open-ready="'+esc(p.id)+'" data-tab="d">Ver detalhes</button>' +
-        '<a class="btn" href="/checkout.html?produtos='+encodeURIComponent(p.id)+'">Comprar</a>' +
-        '<button class="btn glassbtn" type="button" data-add-id="'+esc(p.id)+'">+ Carrinho</button></div></article>';
+        '<button class="btn" type="button" data-add-id="'+esc(p.id)+'">+ Carrinho</button></div></article>';
     }).join("");
     box.hidden = false;
     desenharCarrinho();
