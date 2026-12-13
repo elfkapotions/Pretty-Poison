@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Pretty Poison</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#fff7fa;color:#2b1220}
+  main{max-width:760px;margin:auto;padding:24px}
+  .card{background:#fff;border:1px solid #f3c6d8;border-radius:18px;padding:20px;margin:16px 0}
+  label{display:block;margin:12px 0} input,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8a7bc;border-radius:10px}
+  button{background:#b8326b;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+  .muted{color:#7a5a6a}
+</style>
+</head>
+<body>
+<main>
+  <h1>Admin Pretty Poison</h1>
+  <p class="muted">Somente áudios/vídeos de pronta entrega. O arquivo sobe direto para o armazenamento privado.</p>
+
+  <section class="card" id="loginCard">
+    <h2>Entrar</h2>
+    <label>Senha de admin <input id="password" type="password" autocomplete="current-password"></label>
+    <button id="login">Entrar</button>
+    <p id="loginError" role="alert"></p>
+  </section>
+
+  <section class="card" id="productCard" hidden>
+    <h2>Cadastrar / editar produto pronto</h2>
+    <label>ID (opcional; deixe vazio para criar) <input id="productId" placeholder="ex.: emagrecimento"></label>
+    <label>Nome <input id="name"></label>
+    <label>Descrição <textarea id="description" rows="3"></textarea></label>
+    <label>Preço em reais <input id="price" inputmode="decimal" placeholder="29,90"></label>
+    <label>Arquivo MP4/MOV/MP3/M4A/WAV <input id="file" type="file" accept="video/mp4,video/quicktime,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,.mp4,.mov,.mp3,.m4a,.wav"></label>
+    <label><input id="active" type="checkbox" style="width:auto"> Ativo no catálogo</label>
+    <button id="save">Enviar arquivo e salvar</button>
+    <p id="saveStatus" role="status"></p>
+    <h3>Produtos cadastrados</h3>
+    <div id="products"></div>
+  </section>
+</main>
+<script type="module">
+import { uploadPresigned } from 'https://esm.sh/@vercel/blob@2.9.0/client';
+const $ = (id) => document.getElementById(id);
+const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' }, ...options,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'erro');
+  return data;
+}
+
+async function loadProducts() {
+  const { products } = await api('/api/admin/products');
+  $('products').innerHTML = products.length ? '' : 'Nenhum produto cadastrado.';
+  for (const p of products) {
+    const div = document.createElement('div');
+    div.textContent = `${p.name} — ${money(p.priceCents)} — ${p.active ? 'ativo' : 'inativo'} — ${p.id}`;
+    $('products').append(div);
+  }
+}
+
+$('login').addEventListener('click', async () => {
+  try {
+    await api('/api/admin/login', {
+      method: 'POST', body: JSON.stringify({ password: $('password').value }),
+    });
+    $('loginCard').hidden = true;
+    $('productCard').hidden = false;
+    await loadProducts();
+  } catch {
+    $('loginError').textContent = 'Senha incorreta ou admin não configurado.';
+  }
+});
+
+$('save').addEventListener('click', async () => {
+  const file = $('file').files[0];
+  if (!file) { $('saveStatus').textContent = 'Escolha o arquivo primeiro.'; return; }
+  $('save').disabled = true;
+  try {
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    const typeByExtension = {
+      mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg',
+      m4a: 'audio/x-m4a', wav: 'audio/wav',
+    };
+    const contentType = file.type || typeByExtension[extension];
+    if (!contentType) throw new Error('tipo_de_arquivo_nao_suportado');
+    const priceText = $('price').value.trim().replace(/\./g, '').replace(',', '.');
+    const priceCents = Math.round(Number(priceText) * 100);
+    if (!Number.isInteger(priceCents) || priceCents <= 0) throw new Error('preco_invalido');
+    if (!$('name').value.trim()) throw new Error('nome_obrigatorio');
+    const safeName = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9._-]+/g, '-').toLowerCase();
+    const pathname = `products/${Date.now()}-${safeName}`;
+    $('saveStatus').textContent = 'Enviando arquivo para o armazenamento privado…';
+    const blob = await uploadPresigned(pathname, file, {
+      access: 'private',
+      handleUploadUrl: '/api/admin/upload',
+      contentType,
+      multipart: file.size > 50 * 1024 * 1024,
+      onUploadProgress: ({ percentage }) => {
+        $('saveStatus').textContent = `Enviando… ${Math.round(percentage)}%`;
+      },
+    });
+    await api('/api/admin/products', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: $('productId').value.trim() || undefined,
+        name: $('name').value,
+        description: $('description').value,
+        priceCents,
+        active: $('active').checked,
+        file: { pathname: blob.pathname, contentType, sizeBytes: file.size },
+      }),
+    });
+    $('saveStatus').textContent = 'Produto salvo.';
+    await loadProducts();
+  } catch (error) {
+    $('saveStatus').textContent = `Não consegui salvar (${error.message}).`;
+  } finally {
+    $('save').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

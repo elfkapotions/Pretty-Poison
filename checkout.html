@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Pretty Poison</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#fff7fa;color:#2b1220}
+  main{max-width:720px;margin:auto;padding:24px}
+  .card{background:#fff;border:1px solid #f3c6d8;border-radius:18px;padding:20px;margin:16px 0}
+  label{display:block;margin:12px 0} input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8a7bc;border-radius:10px}
+  button{background:#b8326b;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.5} .muted{color:#7a5a6a} textarea{width:100%;box-sizing:border-box}
+  img.qr{width:240px;height:240px;object-fit:contain;display:block;margin:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pretty Poison</h1>
+  <p class="muted">Checkout somente dos áudios de pronta entrega. Combos e encomendas continuam pelo atendimento atual.</p>
+
+  <section class="card" id="catalogCard">
+    <h2>Escolha seus áudios</h2>
+    <div id="products">Carregando…</div>
+  </section>
+
+  <section class="card" id="buyerCard">
+    <h2>Seus dados</h2>
+    <label>Nome <input id="name" autocomplete="name" required></label>
+    <label>E-mail <input id="email" type="email" autocomplete="email" required></label>
+    <label>WhatsApp (opcional) <input id="whatsapp" autocomplete="tel"></label>
+    <button id="pay">Gerar Pix</button>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <section class="card" id="pixCard" hidden>
+    <h2>Pague com Pix</h2>
+    <img class="qr" id="qrImg" alt="QR Code Pix" hidden>
+    <label>Pix copia e cola <textarea id="qrCode" rows="4" readonly></textarea></label>
+    <button id="copy">Copiar código Pix</button>
+    <p class="muted" id="status">Aguardando confirmação do pagamento…</p>
+  </section>
+
+  <section class="card" id="downloadCard" hidden>
+    <h2>Pagamento confirmado</h2>
+    <p>Seus downloads estão liberados:</p>
+    <div id="downloads"></div>
+    <p class="muted">Guarde o link desta página para voltar aos downloads dentro do prazo e do limite exibidos.</p>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+let orderId = new URLSearchParams(location.search).get('order');
+let accessToken = new URLSearchParams(location.search).get('token')
+  || (orderId ? JSON.parse(localStorage.getItem('pp_order_tokens') || '{}')[orderId] : null);
+let pollTimer;
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    headers: { 'content-type': 'application/json' }, ...options,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'erro');
+  return data;
+}
+
+async function loadProducts() {
+  const { products } = await api('/api/products');
+  $('products').innerHTML = products.length ? '' : 'Nenhum áudio de pronta entrega ativo no momento.';
+  for (const p of products) {
+    const label = document.createElement('label');
+    label.innerHTML = `<input type="checkbox" value=""> <strong></strong> — <span></span><br><small class="muted"></small>`;
+    label.querySelector('input').value = p.id;
+    label.querySelector('strong').textContent = p.name;
+    label.querySelector('span').textContent = money(p.priceCents);
+    label.querySelector('small').textContent = p.description || '';
+    $('products').append(label);
+  }
+}
+
+function showPix(order) {
+  $('pixCard').hidden = false;
+  if (order.pix?.qrCodeBase64) {
+    $('qrImg').src = `data:image/png;base64,${order.pix.qrCodeBase64}`;
+    $('qrImg').hidden = false;
+  }
+  $('qrCode').value = order.pix?.qrCode || '';
+}
+
+async function showDownloads() {
+  const { downloads } = await api(`/api/orders/${encodeURIComponent(orderId)}/downloads`, {
+    method: 'POST', body: JSON.stringify({ accessToken }),
+  });
+  $('pixCard').hidden = true;
+  $('downloadCard').hidden = false;
+  $('downloads').innerHTML = '';
+  for (const d of downloads) {
+    const p = document.createElement('p');
+    const a = document.createElement('a');
+    a.href = d.url; a.textContent = `Baixar ${d.name}`;
+    p.append(a, document.createTextNode(` — válido até ${new Date(d.expiresAt).toLocaleString('pt-BR')}, ${d.remainingDownloads ?? d.maxDownloads} de ${d.maxDownloads} downloads restantes.`));
+    $('downloads').append(p);
+  }
+}
+
+async function refresh() {
+  if (!orderId || !accessToken) return;
+  const { order } = await api(`/api/orders/${encodeURIComponent(orderId)}`, {
+    method: 'POST', body: JSON.stringify({ accessToken }),
+  });
+  if (order.status === 'paid') {
+    clearInterval(pollTimer);
+    await showDownloads();
+  } else if (order.status === 'pending') {
+    showPix(order);
+    $('status').textContent = 'Aguardando confirmação do pagamento…';
+    if (order.pix?.expiresAt && Date.now() > Date.parse(order.pix.expiresAt)) {
+      clearInterval(pollTimer);
+      $('status').textContent = 'O prazo exibido deste Pix passou. Se você já pagou, recarregue a página; senão, gere um novo pedido.';
+    }
+  } else {
+    clearInterval(pollTimer);
+    $('status').textContent = 'Este Pix não foi confirmado. Gere um novo pedido para tentar novamente.';
+  }
+}
+
+$('pay').addEventListener('click', async () => {
+  $('error').textContent = '';
+  $('pay').disabled = true;
+  try {
+    const itemIds = [...document.querySelectorAll('#products input:checked')].map((i) => i.value);
+    let idempotencyKey = sessionStorage.getItem('pp_checkout_key');
+    if (!idempotencyKey) {
+      idempotencyKey = crypto.randomUUID();
+      sessionStorage.setItem('pp_checkout_key', idempotencyKey);
+    }
+    const data = await api('/api/checkout', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'idempotency-key': idempotencyKey },
+      body: JSON.stringify({
+        itemIds,
+        customer: { name: $('name').value, email: $('email').value, whatsapp: $('whatsapp').value },
+      }),
+    });
+    sessionStorage.removeItem('pp_checkout_key');
+    orderId = data.order.id;
+    accessToken = data.accessToken;
+    const tokens = JSON.parse(localStorage.getItem('pp_order_tokens') || '{}');
+    tokens[orderId] = accessToken;
+    localStorage.setItem('pp_order_tokens', JSON.stringify(tokens));
+    history.replaceState(null, '', `?order=${encodeURIComponent(orderId)}&token=${encodeURIComponent(accessToken)}`);
+    showPix(data.order);
+    pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 15000);
+  } catch (error) {
+    $('error').textContent = `Não consegui gerar o Pix (${error.message}). Confira os dados e tente de novo.`;
+  } finally {
+    $('pay').disabled = false;
+  }
+});
+
+$('copy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText($('qrCode').value);
+  $('copy').textContent = 'Código copiado';
+});
+
+loadProducts().catch(() => { $('products').textContent = 'Não consegui carregar os produtos.'; });
+if (orderId && accessToken) {
+  refresh().catch(() => {});
+  pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 15000);
+}
+</script>
+</body>
+</html>
