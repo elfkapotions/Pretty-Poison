@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import logoHandler from '../api/logo.png.js';
 import { createEmailAdapter } from '../lib/email.js';
 import { mercadoPagoWebhookHandler } from '../lib/handlers.js';
 import { MemoryStore } from '../lib/store.js';
@@ -50,6 +51,7 @@ test('Brevo recebe headers e corpo corretos sem expor pathname', async () => {
     BREVO_API_KEY: 'chave-de-teste',
     EMAIL_FROM: 'loja@exemplo.com',
     EMAIL_FROM_NAME: 'Pretty Poison',
+    PUBLIC_BASE_URL: 'https://loja.exemplo',
   }, async (url, options) => {
     request = { url, options, body: JSON.parse(options.body) };
     return { ok: true, status: 201 };
@@ -71,7 +73,15 @@ test('Brevo recebe headers e corpo corretos sem expor pathname', async () => {
   assert.deepEqual(request.body.to, [{ email: 'cliente@exemplo.com', name: 'Cliente <b>Teste</b>' }]);
   assert.match(request.body.subject, /Pagamento confirmado/);
   assert.match(request.body.htmlContent, /Baixar meu áudio/);
+  assert.match(request.body.htmlContent, /Seu Pix foi confirmado e seu acesso já está liberado!/);
+  assert.match(request.body.htmlContent, /Muito obrigada pela sua compra/);
+  assert.match(request.body.htmlContent, /<meta name="color-scheme" content="light only">/);
+  assert.match(request.body.htmlContent, /<meta name="supported-color-schemes" content="light only">/);
+  assert.match(request.body.htmlContent, /<img src="https:\/\/loja\.exemplo\/api\/logo\.png" width="84" height="80" alt="Pretty Poison"/);
+  assert.match(request.body.htmlContent, /PRETTY POISON/);
+  assert.match(request.body.htmlContent, /ÁUDIOS SUBLIMINARES/);
   assert.match(request.body.htmlContent, /Minha coleção/);
+  assert.doesNotMatch(`${request.body.subject} ${request.body.htmlContent} ${request.body.textContent}`, /sua Minha coleção/i);
   assert.match(request.body.htmlContent, /&lt;script&gt;/);
   assert.doesNotMatch(request.body.htmlContent, /<script>/);
   assert.doesNotMatch(JSON.stringify(request.body), /segredo-nao-expor/);
@@ -184,4 +194,15 @@ test('falha de e-mail não bloqueia pagamento nem download', async () => {
   const stored = await store.getJson(`system/orders/${order.id}.json`);
   assert.equal(stored.status, 'paid');
   assert.equal(stored.emailSentAt, undefined);
+});
+
+test('rota pública da logo entrega PNG leve com cache', () => {
+  const res = mockResponse();
+  logoHandler({ method: 'GET' }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['content-type'], 'image/png');
+  assert.match(res.headers['cache-control'], /immutable/);
+  assert.ok(Buffer.isBuffer(res.body));
+  assert.deepEqual([...res.body.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  assert.ok(res.body.length < 10_000);
 });

@@ -218,6 +218,7 @@ test('e-mails de confirmação e boas-vindas têm estética da loja e escapam da
     BREVO_API_KEY: 'chave-de-teste',
     EMAIL_FROM: 'loja@exemplo.com',
     EMAIL_FROM_NAME: 'Pretty Poison',
+    PUBLIC_BASE_URL: 'https://loja.exemplo/',
   }, async (url, options) => {
     requests.push({ url, body: JSON.parse(options.body) });
     return { ok: true, status: 201 };
@@ -235,15 +236,24 @@ test('e-mails de confirmação e boas-vindas têm estética da loja e escapam da
 
   assert.equal(requests.length, 2);
   assert.match(requests[0].body.subject, /Confirme seu e-mail/);
-  assert.match(requests[0].body.htmlContent, /Confirmar meu e-mail/);
+  assert.match(requests[0].body.htmlContent, /CONFIRMAR MEU E-MAIL|Confirmar meu e-mail/);
+  assert.match(requests[0].body.htmlContent, /Recebemos seu cadastro e estamos quase lá!/);
   assert.match(requests[0].body.htmlContent, /confirm=abc&amp;x=1/);
   assert.match(requests[1].body.subject, /Bem-vinda/);
-  assert.match(requests[1].body.htmlContent, /Abrir minha coleção/);
+  assert.match(requests[1].body.htmlContent, /ABRIR MINHA COLEÇÃO|Abrir minha coleção/);
+  assert.match(requests[1].body.htmlContent, /Seu e-mail foi confirmado\. Bem-vinda à Pretty Poison!/);
   for (const { body } of requests) {
-    assert.match(body.htmlContent, /#fff0f5/);
-    assert.match(body.htmlContent, /border:1px dashed #e8a7bf/);
-    assert.match(body.htmlContent, /Pretty Poison/);
+    assert.match(body.htmlContent, /<meta name="color-scheme" content="light only">/);
+    assert.match(body.htmlContent, /<meta name="supported-color-schemes" content="light only">/);
+    assert.match(body.htmlContent, /:root \{ color-scheme: light only;/);
+    assert.match(body.htmlContent, /bgcolor="#fff1f6"/);
+    assert.match(body.htmlContent, /linear-gradient\(#fff1f6,#fff1f6\)/);
+    assert.match(body.htmlContent, /<img src="https:\/\/loja\.exemplo\/api\/logo\.png" width="84" height="80" alt="Pretty Poison"/);
+    assert.match(body.htmlContent, /PRETTY POISON/);
     assert.match(body.htmlContent, /By Elfka/);
+    assert.match(body.htmlContent, /ÁUDIOS SUBLIMINARES/);
+    assert.match(body.textContent, /PRETTY POISON/);
+    assert.match(body.textContent, /ÁUDIOS SUBLIMINARES/);
     assert.match(body.htmlContent, /Cliente &lt;b&gt;Teste&lt;\/b&gt;/);
     assert.doesNotMatch(body.htmlContent, /<b>Teste<\/b>/);
     assert.doesNotMatch(`${body.subject} ${body.htmlContent} ${body.textContent}`, /checkout/i);
