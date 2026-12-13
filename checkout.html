@@ -57,7 +57,6 @@ html body .wrap main .obrigada :is(.baixar,#copyLink){box-sizing:border-box;widt
     <h2>Seus dados</h2>
     <label>Nome <input id="name" type="text" autocomplete="name" required></label>
     <label>E-mail <input id="email" type="email" autocomplete="email" required></label>
-    <label>WhatsApp (opcional) <input id="whatsapp" type="tel" autocomplete="tel"></label>
     <button class="btn block" id="pay">Gerar Pix</button>
     <p id="error" role="alert"></p>
   </section>
@@ -204,7 +203,7 @@ $('pay').addEventListener('click', async () => {
       headers: { 'content-type': 'application/json', 'idempotency-key': idempotencyKey },
       body: JSON.stringify({
         itemIds,
-        customer: { name: $('name').value, email: $('email').value, whatsapp: $('whatsapp').value },
+        customer: { name: $('name').value, email: $('email').value },
       }),
     });
     sessionStorage.removeItem('pp_checkout_key');

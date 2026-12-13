@@ -22,6 +22,13 @@ test('páginas do ZIP original preservam agradecimento e tela de conta', () => {
   assert.match(colecao, /action=resend-confirmation/);
 });
 
+test('áudios prontos ficam depois das categorias e compra não pede WhatsApp', () => {
+  const index = page('index.html');
+  assert.ok(index.indexOf('id="cats"') < index.indexOf('id="readyProducts"'));
+  const checkout = page('checkout.html');
+  assert.doesNotMatch(checkout, /id="whatsapp"|whatsapp\s*:/i);
+});
+
 test('prazo do link pós-compra alinhado ao texto da loja: 48h e 2 downloads', () => {
   const config = configFromEnv({});
   assert.equal(config.downloadTtlMs, 48 * 3600_000);
