@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/tema.css">
 <style>
-body.pago #accountCard,body.pago #catalogCard,body.pago #buyerCard,body.pago #pixCard,body.pago .hero{display:none!important}
+body.pago #accountCard,body.pago #catalogCard,body.pago #buyerCard,body.pago #pixCard,body.pago #stripeCard,body.pago .hero{display:none!important}
 .obrigada{position:relative;margin:28px 0;padding:34px 20px 26px;text-align:center;border-radius:34px;border:1px solid rgba(255,255,255,.95);
 background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.28) 48%,rgba(255,214,231,.55));
 -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
@@ -58,6 +58,10 @@ html body .wrap main .obrigada :is(.baixar,#copyLink){box-sizing:border-box;widt
     <label>Nome <input id="name" type="text" autocomplete="name" required></label>
     <label>E-mail <input id="email" type="email" autocomplete="email" required></label>
     <button class="btn block" id="pay">Gerar Pix</button>
+    <div id="stripeOption" hidden>
+      <button class="btn glassbtn block" id="payStripe" type="button">Pay by card · Outside Brazil</button>
+      <p class="muted">International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.</p>
+    </div>
     <p id="error" role="alert"></p>
   </section>
 
@@ -67,6 +71,12 @@ html body .wrap main .obrigada :is(.baixar,#copyLink){box-sizing:border-box;widt
     <label>Pix copia e cola <textarea id="qrCode" rows="4" readonly></textarea></label>
     <button class="btn glassbtn block" id="copy">Copiar código Pix</button>
     <p class="muted" id="status">Aguardando confirmação do pagamento…</p>
+  </section>
+
+  <section class="card" id="stripeCard" hidden>
+    <h2>Payment</h2>
+    <p class="muted" id="stripeStatus">Waiting for payment confirmation…</p>
+    <a class="btn glassbtn block" id="stripeRetry" href="#" hidden>Try again</a>
   </section>
 
   <section class="obrigada" id="downloadCard" hidden aria-live="polite">
@@ -118,7 +128,8 @@ async function api(path, options = {}) {
 }
 
 async function loadProducts() {
-  const { products } = await api('/api/products');
+  const { products, stripeEnabled } = await api('/api/products');
+  $('stripeOption').hidden = !stripeEnabled;
   $('products').innerHTML = products.length ? '' : 'Nenhum áudio disponível no momento.';
   for (const p of products) {
     const label = document.createElement('label');
@@ -141,11 +152,35 @@ function showPix(order) {
   $('qrCode').value = order.pix?.qrCode || '';
 }
 
+function showStripe(order) {
+  $('pixCard').hidden = true;
+  $('stripeCard').hidden = false;
+  const retry = $('stripeRetry');
+  if (order.status === 'pending' && order.payment?.redirectUrl) {
+    retry.href = order.payment.redirectUrl;
+    retry.hidden = false;
+  } else {
+    retry.hidden = true;
+  }
+  if (order.status === 'pending') {
+    $('stripeStatus').textContent = params.get('stripe') === 'cancelled'
+      ? 'Payment not completed. You can try again.'
+      : 'Waiting for payment confirmation…';
+  } else if (order.status === 'disputed') {
+    $('stripeStatus').textContent = 'This payment is under review. Please contact us.';
+  } else if (order.status === 'refunded') {
+    $('stripeStatus').textContent = 'This payment was refunded or charged back.';
+  } else {
+    $('stripeStatus').textContent = 'This payment was not confirmed. Please start a new order.';
+  }
+}
+
 async function showDownloads() {
   const { downloads } = await api(`/api/orders/${encodeURIComponent(orderId)}/downloads`, {
     method: 'POST', body: JSON.stringify({ accessToken }),
   });
   $('pixCard').hidden = true;
+  $('stripeCard').hidden = true;
   $('downloadCard').hidden = false;
   if (!document.body.classList.contains('pago')) { document.body.classList.add('pago'); window.scrollTo(0, 0); }
   $('downloads').innerHTML = '';
@@ -175,6 +210,9 @@ async function refresh() {
   if (order.status === 'paid') {
     clearInterval(pollTimer);
     await showDownloads();
+  } else if (order.payment?.provider === 'stripe') {
+    showStripe(order);
+    if (order.status !== 'pending') clearInterval(pollTimer);
   } else if (order.status === 'pending') {
     showPix(order);
     $('status').textContent = 'Aguardando confirmação do pagamento…';
@@ -188,41 +226,55 @@ async function refresh() {
   }
 }
 
-$('pay').addEventListener('click', async () => {
+async function createOrder(paymentMethod) {
   $('error').textContent = '';
   $('pay').disabled = true;
+  $('payStripe').disabled = true;
   try {
     const itemIds = [...document.querySelectorAll('#products input:checked')].map((i) => i.value);
-    let idempotencyKey = sessionStorage.getItem('pp_checkout_key');
+    const storageKey = `pp_order_key_${paymentMethod}`;
+    let idempotencyKey = sessionStorage.getItem(storageKey);
     if (!idempotencyKey) {
       idempotencyKey = crypto.randomUUID();
-      sessionStorage.setItem('pp_checkout_key', idempotencyKey);
+      sessionStorage.setItem(storageKey, idempotencyKey);
     }
     const data = await api('/api/checkout', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'idempotency-key': idempotencyKey },
       body: JSON.stringify({
         itemIds,
+        paymentMethod,
         customer: { name: $('name').value, email: $('email').value },
       }),
     });
-    sessionStorage.removeItem('pp_checkout_key');
+    sessionStorage.removeItem(storageKey);
     orderId = data.order.id;
     accessToken = data.accessToken;
     const tokens = JSON.parse(localStorage.getItem('pp_order_tokens') || '{}');
     tokens[orderId] = accessToken;
     localStorage.setItem('pp_order_tokens', JSON.stringify(tokens));
     history.replaceState(null, '', `?order=${encodeURIComponent(orderId)}&token=${encodeURIComponent(accessToken)}`);
+    if (paymentMethod === 'stripe') {
+      const redirectUrl = data.order.payment?.redirectUrl;
+      if (!redirectUrl) throw new Error('stripe_not_configured');
+      location.assign(redirectUrl);
+      return;
+    }
     showPix(data.order);
     $('pixCard').scrollIntoView({ behavior: 'smooth' });
     pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 15000);
   } catch (error) {
-    $('error').textContent = `Não consegui gerar o Pix (${error.message}). Confira os dados e tente de novo.`;
+    $('error').textContent = paymentMethod === 'stripe'
+      ? `Could not start card payment (${error.message}). Please check your details and try again.`
+      : `Não consegui gerar o Pix (${error.message}). Confira os dados e tente de novo.`;
   } finally {
     $('pay').disabled = false;
+    $('payStripe').disabled = false;
   }
-});
+}
 
+$('pay').addEventListener('click', () => createOrder('pix'));
+$('payStripe').addEventListener('click', () => createOrder('stripe'));
 $('copy').addEventListener('click', async () => {
   await navigator.clipboard.writeText($('qrCode').value);
   $('copy').textContent = 'Código copiado';

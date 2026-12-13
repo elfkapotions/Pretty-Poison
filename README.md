@@ -1,8 +1,9 @@
 # Pretty Poison — base de liberação automática (pronta entrega)
 
 Base local, **ainda não publicada**, para vender somente áudios/vídeos de
-pronta entrega com Pix do Mercado Pago e download privado temporário após a
-confirmação do pagamento. Combos, Carbon Copy, Arquétipos e encomendas ficam
+pronta entrega com Pix do Mercado Pago para brasileiras, cartão
+internacional via Stripe para clientes de fora e download privado
+temporário após a confirmação do pagamento. Combos, Carbon Copy, Arquétipos e encomendas ficam
 fora deste sistema e continuam no fluxo atual do site.
 
 Nada aqui foi enviado ao GitHub, publicado na Vercel ou configurado no
@@ -11,8 +12,9 @@ Mercado Pago nesta etapa.
 ## Arquitetura
 
 - `public/checkout.html` — checkout dos produtos prontos: lista produtos
-  ativos do servidor, pede nome/e-mail/WhatsApp opcional, mostra Pix copia e
-  cola/QR, consulta o status e mostra os downloads após aprovação.
+  ativos do servidor, pede nome/e-mail (sem WhatsApp), mostra Pix copia e
+  cola/QR ou redireciona para a página hospedada da Stripe, consulta o
+  status e mostra os downloads após aprovação.
 - `public/admin.html` — área administrativa protegida por senha para cadastrar
   produto pronto com nome, descrição, benefícios, como ouvir, preço,
   ativo/inativo e arquivo.
@@ -27,6 +29,7 @@ Mercado Pago nesta etapa.
   - `GET|HEAD /api/download?token=...` (entrega o arquivo como anexo,
     com Range/retomada; a URL assinada do Blob fica só no servidor)
   - `POST /api/webhooks/mercado-pago`
+  - `POST /api/webhooks/stripe`
   - `POST /api/admin/login`, `GET|POST /api/admin/products`,
     `POST /api/admin/upload`
   - `POST /api/account?action=register`, `POST /api/account?action=login`,
@@ -44,6 +47,24 @@ Mercado Pago nesta etapa.
   validação HMAC-SHA256 do webhook (`x-signature`/`x-request-id`).
   Só libera com `status: "processed"` + `status_detail: "accredited"`,
   conferindo referência e valor na consulta ao provedor.
+- `lib/stripe.js` — Checkout hospedado/pré-construído da Stripe sem SDK novo:
+  sessão criada no servidor com `mode: "payment"`, itens dinâmicos
+  `price_data` em BRL a partir do catálogo/admin, `client_reference_id` e
+  metadata com o ID do pedido, `allowed_payment_method_types: ["card"]`
+  (cartão e, quando aparelho/Dashboard permitem, Apple Pay/Google Pay) e
+  `adaptive_pricing.enabled: true`. Adaptive Pricing só apresenta moeda
+  local se a conta for elegível e estiver ligado nas configurações de
+  pagamentos do Dashboard; se não for, a Stripe apresenta o BRL original.
+  Não há conversão própria nem produto/preço cadastrado manualmente na
+  Stripe. Retorno `success_url` não libera nada sozinho: webhook assinado
+  (corpo bruto + HMAC + tolerância de 5 min) e/ou reconsulta server-side da
+  sessão/PaymentIntent/cobrança conferem pedido, valor BRL e moeda antes de
+  liberar. Eventos duplicados são ignorados por ID e pelas transições
+  idempotentes; expiração/cancelamento/falha não liberam; reembolso total
+  bloqueia; disputa aberta bloqueia e disputa ganha restaura se não houver
+  reembolso total. Sem `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET`, a opção
+  de cartão fica indisponível e Pix/coleção/download continuam funcionando.
+  Em Preview só chave de teste é aceita; em Production só chave live.
 - `lib/store.js` — persistência no **Vercel Blob privado** já criado
   (`pretty-poison-audios`): arquivos em `products/...`, catálogo em
   `system/catalog.json`, um JSON por pedido em `system/orders/...`, um JSON
@@ -63,7 +84,8 @@ Mercado Pago nesta etapa.
   a confirmação de compra uma vez (webhook ou consulta). Defina
   `PUBLIC_BASE_URL` para os links não dependerem do header Host. Falha ou
   ausência do Brevo não apaga conta nem bloqueia pagamento/download; a
-  confirmação pode ser reenviada. Não há WhatsApp automático.
+  confirmação pode ser reenviada. Compra Stripe usa o mesmo e-mail/coleção;
+o texto de confirmação não diz Pix. Não há WhatsApp automático.
 
 ### Por que Blob JSON e não banco novo agora?
 
@@ -102,7 +124,11 @@ Testes automatizados (`node --test`) cobrem: catálogo público sem pathname
 privado, preço do servidor, recusa de combo/inativo, download antes/depois do
 pagamento, status não aprovado, idempotência, conferência de
 referência/valor, expiração/limite de download, admin sem autenticação,
-criação da order Pix, assinatura do webhook e fluxo HTTP local completo.
+criação da order Pix, assinatura do webhook, sessão Stripe BRL com itens
+dinâmicos, ausência de configuração Stripe, webhook Stripe
+válido/inválido/duplicado, retorno sem confirmação, expiração/cancelamento,
+reembolso/disputa, e-mail/coleção/download reutilizados e ausência de
+“checkout” visível/WhatsApp na página Comprar.
 
 ## Variáveis de ambiente (só nomes)
 
@@ -115,6 +141,18 @@ Obrigatórias para funcionar de verdade:
   (teste primeiro; produção depois). Fica só no servidor.
 - `MERCADO_PAGO_WEBHOOK_SECRET` — assinatura secreta gerada ao cadastrar o
   webhook no painel do Mercado Pago.
+- `STRIPE_SECRET_KEY` — chave **restrita** da Stripe colada pela Pretty
+  diretamente na Vercel. Na versão de teste: `rk_test_...`, somente em
+  **Preview**. Muse não entra na conta Stripe, não vê senha/saldo e nunca
+  recebe a chave no chat, foto, GitHub ou log; só o servidor da versão de
+  teste na Vercel usa a chave. Permissões mínimas: **Checkout Sessions:
+  Write**, **Payment Intents: Read**, **Charges and Refunds: Read** e
+  **Disputes: Read**; todo o resto **None**. Não conceder Payouts, Balance,
+  Customers, Products/Prices, Billing, Tax, reembolso/disputa Write nem
+  Webhooks Write. A chave não cria reembolso nem responde disputa.
+- `STRIPE_WEBHOOK_SECRET` — segredo de assinatura (`whsec_...`) do endpoint
+  de webhook criado na mesma área restrita/sandbox, colado pela Pretty
+  diretamente na Vercel somente em **Preview**.
 - `TOKEN_SECRET` — segredo longo e aleatório para tokens de
   pedido/download/sessão admin.
 - `ADMIN_PASSWORD` — senha forte e única da área administrativa.
@@ -122,7 +160,8 @@ Obrigatórias para funcionar de verdade:
 Ajustes: `SEED_TEST_PRODUCT` (`true` só em teste), `MERCADO_PAGO_TEST_APRO`
 (`true` só no teste sandbox Pix), `DOWNLOAD_TTL_HOURS` (padrão 48),
 `MAX_DOWNLOADS_PER_PRODUCT` (padrão 2), `SIGNED_URL_TTL_MINUTES` (padrão 15),
-`MAX_FILE_MB` (padrão 250).
+`MAX_FILE_MB` (padrão 250) e
+`STRIPE_EXPIRATION_MINUTES` (padrão 60).
 
 Opcionais de e-mail via Brevo: `BREVO_API_KEY` (gerar em Brevo → Settings →
 SMTP & API → API Keys), `EMAIL_FROM` (remetente verificado em Brevo →
@@ -141,6 +180,71 @@ A conexão do Blob injeta as variáveis de OIDC automaticamente
 colar token do Blob se a conexão estiver em OIDC. Confirmar no Preview que
 `BLOB_WEBHOOK_PUBLIC_KEY` foi injetada — sem ela o upload do admin retorna
 erro de configuração. Não usar **Revoke Token** agora.
+
+## Ligar a Stripe somente na versão de teste (passos da Pretty)
+
+Muse **não** terá acesso à conta Stripe: não entra no Dashboard, não vê
+senha nem saldo e não recebe chaves no chat. Somente o servidor da versão de
+teste na Vercel usará a chave restrita de teste que a Pretty colar em
+Preview. Nunca mandar foto mostrando chave/segredo.
+
+1. Na Stripe, usar o seletor de contas para entrar na **área
+   restrita/sandbox** (ambiente de teste, separado da conta de produção).
+   Não usar a conta de produção para este teste.
+2. Abrir **Developers → API keys** (ou a página de chaves de API estando na
+   área restrita) e criar uma **chave restrita** de teste, por exemplo com
+   nome `Pretty Poison teste Vercel`. Se aparecer modelo pronto mais amplo,
+   escolher permissões personalizadas/mínimas:
+   - **Checkout Sessions: Write** (criar e reconsultar a sessão; Write já
+     inclui Read desse recurso);
+   - **Payment Intents: Read**;
+   - **Charges and Refunds: Read** (só ler cobrança/reembolso);
+   - **Disputes: Read** (só ler disputa);
+   - todo o resto: **None**.
+   Não ativar Radar pago (manter Lite incluído), Billing, Tax, Payouts ou
+   qualquer extra. Copiar a chave `rk_test_...` sem mostrar no chat.
+3. Na Vercel, projeto `pretty-poison` → **Settings → Environment
+   Variables**: criar `STRIPE_SECRET_KEY`, colar a chave restrita de teste e
+   marcar **somente Preview** (desmarcar Production e Development). Salvar.
+4. Ainda na área restrita/sandbox da Stripe, abrir **Workbench → Webhooks →
+   Create event destination** (criar destino de evento) → **Your account**
+   (sua conta). Escolher formato **Snapshot** e, se a tela permitir escolher
+   versão, `2026-01-28.clover`. Selecionar somente:
+   `checkout.session.completed`,
+   `checkout.session.async_payment_succeeded`,
+   `checkout.session.async_payment_failed`, `checkout.session.expired`,
+   `payment_intent.succeeded`, `payment_intent.payment_failed`,
+   `payment_intent.canceled`, `charge.refunded`, `refund.created`,
+   `refund.updated`, `refund.failed`, `charge.dispute.created`,
+   `charge.dispute.updated`, `charge.dispute.closed`,
+   `charge.dispute.funds_withdrawn` e
+   `charge.dispute.funds_reinstated`.
+   Tipo de destino: **Webhook endpoint**, URL exata:
+   `https://pretty-poison-git-teste-liberacao-automatica-elfka.vercel.app/api/webhooks/stripe`
+5. Na página do webhook criado, tocar em **Reveal secret** (revelar segredo),
+   copiar o `whsec_...` sem mostrar no chat e colar na Vercel como
+   `STRIPE_WEBHOOK_SECRET`, também **somente em Preview**.
+6. Conferir `PUBLIC_BASE_URL` em Preview =
+   `https://pretty-poison-git-teste-liberacao-automatica-elfka.vercel.app`
+   (sem caminho extra). Nas configurações de pagamentos/métodos da área
+   restrita, conferir cartão/Apple Pay/Google Pay ligados e procurar
+   **Adaptive Pricing**: se houver botão/opção, ligar na área restrita. Se
+   não houver, não assinar nada; avisar Muse, porque a disponibilidade
+   para a conta brasileira ainda precisa ser confirmada na conta. Sem
+   Adaptive Pricing, a página da Stripe mostra o preço em BRL.
+7. Fazer **redeploy somente do Preview** na Vercel e esperar ficar Ready.
+   Não promover para Production.
+8. Testar sem dinheiro real: abrir a versão de teste em
+   `/checkout.html?produtos=arquivo-teste`, entrar/criar conta com e-mail
+   confirmado, tocar em **Pay by card · Outside Brazil** e pagar na página
+   da Stripe com `4242 4242 4242 4242`, validade futura qualquer, CVC
+   qualquer de 3 dígitos e CEP qualquer se pedir. Voltar para a loja,
+   conferir download, Minha coleção e e-mail de compra. Não usar cartão
+   real nem chave de produção neste teste.
+
+Para produção no futuro, será outra chave restrita live e outro segredo de
+webhook live, colados somente em Production depois de aprovação separada.
+O código recusa chave live em Preview e chave de teste em Production.
 
 ## Publicar/testar de verdade (passos futuros, ainda não feitos)
 

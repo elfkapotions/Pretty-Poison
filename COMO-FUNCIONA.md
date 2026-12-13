@@ -22,8 +22,12 @@ código.
   dados do sistema (catálogo, pedidos, contas), fora do alcance do público.
   - `pretty-poison-audios` = oficial (Production).
   - `pretty-poison-audios-teste` = teste (Preview).
-- **Mercado Pago** (aplicação “Pretty Poison”): gera o Pix e avisa o site
-  quando o pagamento é confirmado. Por enquanto é só Pix, sem cartão.
+- **Mercado Pago** (aplicação “Pretty Poison”): gera o Pix das brasileiras
+  e avisa o site quando o pagamento é confirmado.
+- **Stripe**: na versão de teste, clientes de fora podem pagar com cartão
+  internacional, Apple Pay ou Google Pay na página segura da Stripe. Muse
+  não entra na conta Stripe nem recebe a chave; só o servidor de teste na
+  Vercel usa a chave restrita de teste colada pela Pretty em Preview.
 
 ## Os arquivos principais
 
@@ -32,7 +36,8 @@ código.
   Nos cards dos áudios prontos ficam só dois botões: **Ver detalhes** e
   **+ Carrinho**.
 - `checkout.html` — a página **Comprar**: mostra os áudios escolhidos, pede
-  nome e e-mail, gera o Pix e libera o download depois da confirmação.
+  nome e e-mail, gera o Pix ou abre o pagamento com cartão para clientes de
+  fora e libera o download depois da confirmação.
   (O nome do arquivo é interno; a cliente vê só “Comprar”.)
 - `colecao.html` — **Minha coleção**: criar conta, entrar e baixar de novo
   os áudios já comprados.
@@ -41,7 +46,7 @@ código.
   senha de admin.
 - `api/` — os endereços que o site chama no servidor (produtos, compra,
   download, conta, admin e o aviso do Mercado Pago).
-- `lib/` — o código do servidor: regras de pedido, Pix, download privado,
+- `lib/` — o código do servidor: regras de pedido, Pix, Stripe, download privado,
   conta, confirmação por e-mail via Brevo e limites de tentativas.
 - `package.json` / `package-lock.json` — configuração do projeto.
 - `.env.example` — só os **nomes** das configurações necessárias, sem
@@ -58,11 +63,15 @@ código.
    `checkout.html?produtos=ID-DO-AUDIO` — o ID é o nome curto do produto
    cadastrado no admin. Dá para montar esse link na mão para divulgar um
    áudio específico.
-3. Ela preenche nome e e-mail e toca para gerar o Pix. O preço vem sempre
-   do servidor, nunca da página, então ninguém consegue mudar o valor.
-4. Ela paga o Pix no banco. O Mercado Pago avisa o site automaticamente
-   (esse aviso se chama “webhook”) e o site confere o pagamento direto no
-   Mercado Pago antes de liberar qualquer coisa.
+3. Ela preenche nome e e-mail. Brasileira toca para gerar o Pix; cliente de
+   fora toca em **Pay by card · Outside Brazil**. O preço vem sempre do
+   servidor em reais, nunca da página, então ninguém consegue mudar o valor.
+   Se a conta Stripe tiver Adaptive Pricing disponível e ligado, a Stripe
+   pode mostrar a moeda local da cliente; se não tiver, mostra reais.
+4. Ela paga o Pix no banco ou o cartão na página segura da Stripe. O
+   Mercado Pago/Stripe avisa o site automaticamente (esse aviso se chama
+   “webhook”) e o site confere o pagamento direto no provedor antes de
+   liberar qualquer coisa. Só voltar para a loja não libera.
 5. Confirmado o pagamento, a própria página mostra o botão de baixar. Se o
    Brevo estiver configurado, a cliente também recebe um e-mail de
    confirmação com link para baixar e para a Minha coleção.
@@ -102,6 +111,12 @@ GitHub. Os nomes são:
 
 - `MERCADO_PAGO_ACCESS_TOKEN` — chave do Mercado Pago (teste ou produção).
 - `MERCADO_PAGO_WEBHOOK_SECRET` — assinatura secreta do aviso de pagamento.
+- `STRIPE_SECRET_KEY` — chave restrita de teste da Stripe (`rk_test_...`),
+  colada pela Pretty só em Preview na Vercel. Muse não vê essa chave.
+- `STRIPE_WEBHOOK_SECRET` — segredo do aviso de pagamento da Stripe de
+  teste, colado pela Pretty só em Preview na Vercel. Muse não vê esse
+  segredo.
+- `STRIPE_EXPIRATION_MINUTES` — prazo da página de pagamento com cartão.
 - `TOKEN_SECRET` — segredo longo que protege os links e a sessão.
 - `ADMIN_PASSWORD` — senha da área administrativa.
 - `MERCADO_PAGO_TEST_APRO` — só no teste (aprova o Pix falso sozinho).
@@ -132,7 +147,9 @@ GitHub. Os nomes são:
 - Os áudios de verdade ainda não foram cadastrados: o catálogo de teste só
   tem produtos de teste. Quando os áudios ficarem prontos, eles entram pelo
   `admin.html`.
-- Antes de vender de verdade: trocar as chaves de teste pelas de produção,
+- Antes de vender de verdade: trocar as chaves de teste pelas de produção
+  (Stripe terá chave restrita live e webhook live separados, só em
+  Production, depois de aprovação),
   desligar `SEED_TEST_PRODUCT` e `MERCADO_PAGO_TEST_APRO`, ligar a
   recuperação de senha e decidir a questão do plano
   Hobby da Vercel (que é para uso pessoal/não comercial) — sem assinar nada
