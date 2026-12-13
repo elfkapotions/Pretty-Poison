@@ -17,7 +17,8 @@
 <body>
 <main>
   <h1>Pretty Poison</h1>
-  <p class="muted">Checkout somente dos áudios de pronta entrega. Combos e encomendas continuam pelo atendimento atual.</p>
+  <p class="muted">Checkout somente dos áudios de pronta entrega. Combos, Carbon Copy, Arquétipos e outras encomendas continuam pelo formulário e atendimento atual.</p>
+  <section class="card"><h2>Como funciona</h2><ol><li>Confira os áudios selecionados e preencha seus dados.</li><li>Toque em <strong>Gerar Pix</strong> e pague.</li><li>Aguarde a confirmação automática nesta tela.</li><li>Baixe pelo link liberado, sem enviar comprovante.</li></ol></section>
 
   <section class="card" id="catalogCard">
     <h2>Escolha seus áudios</h2>
@@ -51,8 +52,10 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-let orderId = new URLSearchParams(location.search).get('order');
-let accessToken = new URLSearchParams(location.search).get('token')
+const params = new URLSearchParams(location.search);
+const preselected = new Set((params.get('produtos') || params.get('produto') || '').split(',').map((id) => id.trim()).filter(Boolean));
+let orderId = params.get('order');
+let accessToken = params.get('token')
   || (orderId ? JSON.parse(localStorage.getItem('pp_order_tokens') || '{}')[orderId] : null);
 let pollTimer;
 
@@ -72,6 +75,7 @@ async function loadProducts() {
     const label = document.createElement('label');
     label.innerHTML = `<input type="checkbox" value=""> <strong></strong> — <span></span><br><small class="muted"></small>`;
     label.querySelector('input').value = p.id;
+    label.querySelector('input').checked = preselected.has(p.id);
     label.querySelector('strong').textContent = p.name;
     label.querySelector('span').textContent = money(p.priceCents);
     label.querySelector('small').textContent = p.description || '';
