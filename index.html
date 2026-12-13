@@ -1114,6 +1114,7 @@ html body .wrap #feedbacks .mr-titulo{font:600 1.18rem/1.3 "Playfair Display",Ge
 html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Display",Georgia,serif;color:var(--muted)}
 /* integração pronta entrega */
 #readyProducts .card .desc{font-size:.9rem;line-height:1.45;opacity:.82;margin:6px 0}
+#readyProducts{margin-bottom:22px}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
 </style>
 <style>
@@ -1514,8 +1515,8 @@ window.addEventListener('load',window.secbarSync);
   <section id="catalogo" class="sec"><span class="pilltag">Catálogo</span>
     <h2 class="onca-title">Meus áudios</h2>
     <p class="sub">Toque em <b>Ver detalhes</b> para conhecer os benefícios, ou em <b>+ Carrinho</b> para separar o seu.</p>
-    <div id="readyProducts" hidden><div class="grid" id="readyGrid"></div></div>
     <div class="chips" id="cats" role="tablist" aria-label="Categorias"></div>
+    <div id="readyProducts" hidden><div class="grid" id="readyGrid"></div></div>
     <div class="grid" id="grid"><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">45 min · MP3</span><span class="price">R$ 29,90</span></div><div class="btns"><a class="btn glassbtn" href="#a0">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">60 min · MP3</span><span class="price">R$ 34,90</span></div><div class="btns"><a class="btn glassbtn" href="#a1">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">50 min · MP3</span><span class="price">R$ 29,90</span></div><div class="btns"><a class="btn glassbtn" href="#a2">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">40 min · MP3</span><span class="price">R$ 27,90</span></div><div class="btns"><a class="btn glassbtn" href="#a3">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">30 min · MP3</span><span class="price">R$ 24,90</span></div><div class="btns"><a class="btn glassbtn" href="#a4">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">55 min · MP3</span><span class="price">R$ 32,90</span></div><div class="btns"><a class="btn glassbtn" href="#a5">Ver detalhes</a><a class="btn glassbtn" href="#catalogo" aria-disabled="true">Em breve</a></div></article></div>
   </section>
 
@@ -1686,6 +1687,9 @@ window.addEventListener('load',window.secbarSync);
     <div id="cartList"></div>
     <div class="ctotal"><span>Total</span><strong id="cartTotal"></strong></div>
     <div class="panel">
+      <ol><li>Toque em Finalizar compra, copie o código Pix (ou escaneie o QR Code) e pague. O valor total já vem preenchido.</li><li>Aguarde a confirmação automática do pagamento.</li><li>Baixe os seus áudios.</li></ol>
+      <div class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M8.7 12.2l2.3 2.3 4.3-4.6"/></svg><div><b>Pix seguro</b><small>Pagamento rápido e protegido pelo seu banco. Confira o nome do recebedor antes de confirmar.</small></div></div>
+      <div class="aviso">Obrigada pelo seu pedido! Depois de pagar, aguarde com carinho: assim que o Pix for confirmado, os seus áudios são liberados automaticamente para baixar.</div>
       <div class="stack"><a class="btn block" id="cartCheckout" href="/checkout.html">Finalizar compra</a></div>
     </div>
   </div>
@@ -1720,6 +1724,13 @@ window.addEventListener('load',window.secbarSync);
 
     <div class="panel" id="pc" role="tabpanel" aria-labelledby="t2" hidden>
       <div class="price" id="mp"></div>
+      <ol>
+        <li>Toque em Comprar, copie o código Pix (ou escaneie o QR Code) e faça o pagamento. O valor já vem preenchido.</li>
+        <li>Aguarde a confirmação automática do pagamento.</li>
+        <li>Baixe o seu áudio.</li>
+      </ol>
+      <div class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M8.7 12.2l2.3 2.3 4.3-4.6"/></svg><div><b>Pix seguro</b><small>Pagamento rápido e protegido pelo seu banco. Confira o nome do recebedor antes de confirmar.</small></div></div>
+      <div class="aviso">Depois de pagar, aguarde com carinho: assim que o Pix for confirmado, o seu áudio é liberado automaticamente para baixar.</div>
       <div class="stack"><a class="btn block" id="mCheckout" href="/checkout.html">Comprar</a></div>
     </div>
 
@@ -2903,6 +2914,13 @@ M['Baixe o áudio']='Download the audio';ME['Baixe o áudio']='Descarga el audio
 M['Comprar']='Buy';ME['Comprar']='Comprar';
 M['Em breve']='Coming soon';ME['Em breve']='Próximamente';
 M['Finalizar compra']='Complete purchase';ME['Finalizar compra']='Finalizar compra';
+M['Toque em Finalizar compra, copie o código Pix (ou escaneie o QR Code) e pague. O valor total já vem preenchido.']='Tap Complete purchase, copy the Pix code (or scan the QR Code) and pay. The total amount is already filled in.';ME['Toque em Finalizar compra, copie o código Pix (ou escaneie o QR Code) e pague. O valor total já vem preenchido.']='Toca Finalizar compra, copia el código Pix (o escanea el código QR) y paga. El importe total ya viene completado.';
+M['Toque em Comprar, copie o código Pix (ou escaneie o QR Code) e faça o pagamento. O valor já vem preenchido.']='Tap Buy, copy the Pix code (or scan the QR Code) and make the payment. The amount is already filled in.';ME['Toque em Comprar, copie o código Pix (ou escaneie o QR Code) e faça o pagamento. O valor já vem preenchido.']='Toca Comprar, copia el código Pix (o escanea el código QR) y haz el pago. El importe ya viene completado.';
+M['Aguarde a confirmação automática do pagamento.']='Wait for the automatic payment confirmation.';ME['Aguarde a confirmação automática do pagamento.']='Espera la confirmación automática del pago.';
+M['Baixe os seus áudios.']='Download your audios.';ME['Baixe os seus áudios.']='Descarga tus audios.';
+M['Baixe o seu áudio.']='Download your audio.';ME['Baixe o seu áudio.']='Descarga tu audio.';
+M['Obrigada pelo seu pedido! Depois de pagar, aguarde com carinho: assim que o Pix for confirmado, os seus áudios são liberados automaticamente para baixar.']='Thank you for your order! After paying, please wait a moment: as soon as the Pix payment is confirmed, your audios are automatically released for download.';ME['Obrigada pelo seu pedido! Depois de pagar, aguarde com carinho: assim que o Pix for confirmado, os seus áudios são liberados automaticamente para baixar.']='¡Gracias por tu pedido! Después de pagar, espera un momento: en cuanto se confirme el Pix, tus audios se liberan automáticamente para descargar.';
+M['Depois de pagar, aguarde com carinho: assim que o Pix for confirmado, o seu áudio é liberado automaticamente para baixar.']='After paying, please wait a moment: as soon as the Pix payment is confirmed, your audio is automatically released for download.';ME['Depois de pagar, aguarde com carinho: assim que o Pix for confirmado, o seu áudio é liberado automaticamente para baixar.']='Después de pagar, espera un momento: en cuanto se confirme el Pix, tu audio se libera automáticamente para descargar.';
 M['Metodologia super avançada']='Super advanced methodology';ME['Metodologia super avançada']='Metodología súper avanzada';
 M['Fórmula exclusiva DRAC-888']='Exclusive DRAC-888 formula';ME['Fórmula exclusiva DRAC-888']='Fórmula exclusiva DRAC-888';
 M['Quero o Prime Copy']='I want Prime Copy';ME['Quero o Prime Copy']='Quiero el Prime Copy';
@@ -2929,7 +2947,7 @@ var PX={'R$ 14,90':2.9,'R$ 24,90':4.9,'R$ 39,90':7.9};
 var PXE={'R$ 14,90':2.66,'R$ 24,90':4.4,'R$ 39,90':7.25};
 document.querySelectorAll('#combos .price').forEach(function(e){if(!e.dataset.brl)e.dataset.brl=e.textContent.trim()});
 // Versões internacionais (EN/ES): sem chave Pix no navegador.
-function pixGuard(){ /* sem Pix manual no navegador */ }
+function pixGuard(){document.querySelectorAll('.intl-only').forEach(function(a){a.textContent=lang==='es'?'Escríbeme por Instagram':'Message me on Instagram'})}
 var ist=document.createElement('style');ist.textContent='.intl{display:none;margin:12px 0;padding:14px 16px;border-radius:16px;background:#fff0f6;border:1px solid #e79bbb;color:#a83770;font-size:.9rem;line-height:1.5;text-align:center}.intl a{color:#a83770;font-weight:600}html[lang=en] .intl,html[lang=es] .intl{display:block}html[lang=en] .pix,html[lang=es] .pix,html[lang=en] .qr,html[lang=es] .qr{display:none!important}';document.head.appendChild(ist);
 /* nota internacional fica só nos pedidos manuais */
 function intl(){var es=lang==='es',wa='https://wa.me/5511932716435',ig='https://instagram.com/elfkapotions';
