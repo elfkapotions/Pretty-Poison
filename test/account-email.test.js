@@ -247,5 +247,6 @@ test('e-mails de confirmação e boas-vindas têm estética da loja e escapam da
     assert.match(body.htmlContent, /Cliente &lt;b&gt;Teste&lt;\/b&gt;/);
     assert.doesNotMatch(body.htmlContent, /<b>Teste<\/b>/);
     assert.doesNotMatch(`${body.subject} ${body.htmlContent} ${body.textContent}`, /checkout/i);
+    assert.doesNotMatch(`${body.subject} ${body.htmlContent} ${body.textContent}`, /sua Minha coleção/i);
   }
 });
