@@ -50,12 +50,13 @@ Mercado Pago nesta etapa.
   Upload do admin é direto do navegador para o Blob privado via URL
   pré-assinada (`uploadPresigned` + `handleUploadPresigned`), sem passar o
   arquivo pela Function e sem upload público.
-- `lib/email.js` — e-mail opcional e desligado por padrão. Se ligado, é
-  enviado na transição para pago (webhook ou consulta), com token de
-  recuperação gerado no servidor; defina `PUBLIC_BASE_URL` para o link não
-  depender do header Host. A entrega mínima continua sendo a tela de
-  confirmação + link de recuperação do pedido
-  (`checkout.html?order=...&token=...`). Não há WhatsApp automático.
+- `lib/email.js` — confirmação automática opcional via **Brevo**, desligada
+  por padrão. Se `BREVO_API_KEY` e `EMAIL_FROM` estiverem configurados, o
+  e-mail é enviado uma vez na transição para pago (webhook ou consulta), com
+  nomes dos áudios, link seguro de recuperação/download e link para Minha
+  coleção; defina `PUBLIC_BASE_URL` para os links não dependerem do header
+  Host. Falha ou ausência do Brevo não bloqueia pagamento nem download. Não
+  há WhatsApp automático.
 
 ### Por que Blob JSON e não banco novo agora?
 
@@ -116,9 +117,15 @@ Ajustes: `SEED_TEST_PRODUCT` (`true` só em teste), `MERCADO_PAGO_TEST_APRO`
 `MAX_DOWNLOADS_PER_PRODUCT` (padrão 5), `SIGNED_URL_TTL_MINUTES` (padrão 15),
 `MAX_FILE_MB` (padrão 250).
 
-Opcionais de e-mail: `RESEND_API_KEY`, `EMAIL_FROM` (exige domínio verificado
-no provedor; sem isso, fica desligado e sem custo) e `PUBLIC_BASE_URL` (URL
-pública do site usada no link do e-mail).
+Opcionais de e-mail via Brevo: `BREVO_API_KEY` (gerar em Brevo → Settings →
+SMTP & API → API Keys), `EMAIL_FROM` (remetente verificado em Brevo →
+Settings → Senders, Domains, IPs → Senders), `EMAIL_FROM_NAME` (padrão
+`Pretty Poison`) e `PUBLIC_BASE_URL` (URL pública do site usada nos links do
+e-mail). Cole os valores somente na Vercel. Um Gmail pode ser verificado
+como remetente para teste, mas domínios gratuitos não podem ser autenticados
+e o Brevo pode trocar o domínio exibido por `@brevosend.com`; para vender,
+prefira domínio próprio autenticado no Brevo. Sem essas variáveis, o e-mail
+fica desligado e a compra/download continuam funcionando.
 
 A conexão do Blob injeta as variáveis de OIDC automaticamente
 (`BLOB_STORE_ID`/`VERCEL_OIDC_TOKEN`/`BLOB_WEBHOOK_PUBLIC_KEY`); não é preciso

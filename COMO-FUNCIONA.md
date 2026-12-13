@@ -42,7 +42,7 @@ código.
 - `api/` — os endereços que o site chama no servidor (produtos, compra,
   download, conta, admin e o aviso do Mercado Pago).
 - `lib/` — o código do servidor: regras de pedido, Pix, download privado,
-  conta, e-mail opcional e limites de tentativas.
+  conta, confirmação por e-mail via Brevo e limites de tentativas.
 - `package.json` / `package-lock.json` — configuração do projeto.
 - `.env.example` — só os **nomes** das configurações necessárias, sem
   nenhum valor de verdade.
@@ -63,7 +63,9 @@ código.
 4. Ela paga o Pix no banco. O Mercado Pago avisa o site automaticamente
    (esse aviso se chama “webhook”) e o site confere o pagamento direto no
    Mercado Pago antes de liberar qualquer coisa.
-5. Confirmado o pagamento, a própria página mostra o botão de baixar.
+5. Confirmado o pagamento, a própria página mostra o botão de baixar. Se o
+   Brevo estiver configurado, a cliente também recebe um e-mail de
+   confirmação com link para baixar e para a Minha coleção.
    **Não precisa enviar comprovante** para os áudios de pronta entrega.
 6. O link de download dessa tela vale por 72 horas e até 5 downloads por
    áudio. Cada download gera um link privado curtinho (15 minutos) para o
@@ -100,8 +102,17 @@ GitHub. Os nomes são:
 - `DOWNLOAD_TTL_HOURS`, `MAX_DOWNLOADS_PER_PRODUCT`,
   `SIGNED_URL_TTL_MINUTES`, `MAX_FILE_MB` — ajustes opcionais de prazo,
   limite de downloads e tamanho de arquivo.
-- `RESEND_API_KEY`, `EMAIL_FROM`, `PUBLIC_BASE_URL` — e-mail automático
-  opcional (hoje desligado).
+- `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME`, `PUBLIC_BASE_URL` —
+  confirmação automática de compra pelo Brevo. Para ligar no teste:
+  1. No Brevo, em **Settings → Senders, Domains, IPs → Senders**, adicione e
+     verifique o remetente que vai aparecer para a cliente.
+  2. Em **Settings → SMTP & API → API Keys**, gere uma chave API.
+  3. Na Vercel, cole os valores somente em **Preview** enquanto for teste.
+     Nunca mande a chave no chat nem coloque no GitHub.
+  Um Gmail pode ser verificado para testar, mas não pode ser autenticado e
+  o Brevo pode mostrar `@brevosend.com` no lugar do Gmail. Para vender,
+  prefira um domínio próprio autenticado. Sem essas configurações, a compra
+  e o download continuam funcionando; só não sai o e-mail.
 - `BLOB_STORE_ID`, `BLOB_WEBHOOK_PUBLIC_KEY`, `VERCEL_OIDC_TOKEN` — a
   Vercel coloca sozinha ao conectar o Blob; não preencher na mão.
 
