@@ -206,3 +206,50 @@ test('rota pública da logo entrega PNG leve com cache', () => {
   assert.deepEqual([...res.body.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
   assert.ok(res.body.length < 10_000);
 });
+
+test('e-mail de compra em inglês e espanhol com botão de baixar e mesma estética', async () => {
+  for (const [language, subject, button, tagline] of [
+    ['en', /Payment confirmed/, /Download my audio/, /SUBLIMINAL AUDIOS/],
+    ['es', /Pago confirmado/, /Descargar mi audio/, /AUDIOS SUBLIMINALES/],
+  ]) {
+    let request;
+    const adapter = createEmailAdapter({
+      BREVO_API_KEY: 'chave-de-teste',
+      EMAIL_FROM: 'loja@exemplo.com',
+      PUBLIC_BASE_URL: 'https://loja.exemplo',
+    }, async (url, options) => {
+      request = { url, options, body: JSON.parse(options.body) };
+      return { ok: true, status: 201 };
+    });
+    const order = { ...orderFixture(), language, paymentMethod: 'stripe', payment: { provider: 'stripe' } };
+    const result = await adapter.sendOrderPaid({
+      order,
+      downloadUrl: 'https://loja.exemplo/checkout.html?order=ord_teste123&token=abc',
+      collectionUrl: 'https://loja.exemplo/colecao.html',
+    });
+    assert.deepEqual(result, { sent: true, status: 201 });
+    assert.match(request.body.subject, subject);
+    assert.match(request.body.htmlContent, button);
+    assert.match(request.body.htmlContent, tagline);
+    assert.match(request.body.htmlContent, /checkout\.html\?order=ord_teste123/);
+    assert.match(request.body.textContent, button);
+    // Mesma estética/trava de cores do modelo em português.
+    assert.match(request.body.htmlContent, /<meta name="color-scheme" content="light only">/);
+    assert.match(request.body.htmlContent, /PRETTY POISON/);
+    assert.doesNotMatch(request.body.htmlContent, /Baixar meu áudio/);
+  }
+  // Sem idioma gravado, compra Stripe cai em inglês.
+  let request;
+  const adapter = createEmailAdapter({
+    BREVO_API_KEY: 'chave-de-teste', EMAIL_FROM: 'loja@exemplo.com',
+  }, async (url, options) => {
+    request = { body: JSON.parse(options.body) };
+    return { ok: true, status: 201 };
+  });
+  await adapter.sendOrderPaid({
+    order: { ...orderFixture(), payment: { provider: 'stripe' } },
+    downloadUrl: 'https://loja.exemplo/checkout.html',
+    collectionUrl: 'https://loja.exemplo/colecao.html',
+  });
+  assert.match(request.body.subject, /Payment confirmed/);
+});

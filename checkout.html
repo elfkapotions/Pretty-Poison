@@ -244,6 +244,7 @@ async function createOrder(paymentMethod) {
       body: JSON.stringify({
         itemIds,
         paymentMethod,
+        language: (() => { try { return localStorage.getItem('pp_lang') || (/^pt/i.test(navigator.language) ? 'pt' : /^es/i.test(navigator.language) ? 'es' : 'en'); } catch { return 'pt'; } })(),
         customer: { name: $('name').value, email: $('email').value },
       }),
     });
