@@ -244,6 +244,7 @@ test('sessão Stripe usa preço BRL do servidor e itens dinâmicos', async () =>
   });
   const form = new URLSearchParams(requestBody);
   assert.equal(form.get('mode'), 'payment');
+  assert.equal(form.get('ui_mode'), 'hosted');
   assert.equal(form.get('adaptive_pricing[enabled]'), 'true');
   assert.equal(form.get('allowed_payment_method_types[0]'), 'card');
   assert.equal(form.get('line_items[0][price_data][currency]'), 'brl');
