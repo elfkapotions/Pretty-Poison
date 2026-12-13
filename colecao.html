@@ -188,6 +188,9 @@ $('logout').addEventListener('click', async () => {
   setMode('login');
 });
 
+const requestedMode = new URLSearchParams(location.search).get('mode');
+if (requestedMode === 'register' || requestedMode === 'login') setMode(requestedMode);
+
 loadCollection().catch(() => {
   $('collectionCard').hidden = true;
   $('authCard').hidden = false;
