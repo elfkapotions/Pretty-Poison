@@ -4,24 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin — Pretty Poison</title>
-<style>
-  body{font-family:system-ui,sans-serif;margin:0;background:#fff7fa;color:#2b1220}
-  main{max-width:760px;margin:auto;padding:24px}
-  .card{background:#fff;border:1px solid #f3c6d8;border-radius:18px;padding:20px;margin:16px 0}
-  label{display:block;margin:12px 0} input,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8a7bc;border-radius:10px}
-  button{background:#b8326b;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
-  .muted{color:#7a5a6a}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/tema.css">
 </head>
 <body>
-<main>
-  <h1>Admin Pretty Poison</h1>
+<div class="wrap"><span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span><header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/">Loja</a></div></nav></header><section class="hero interna"><span class="mark" role="img" aria-label="Logo Pretty Poison"></span><h1>Admin</h1><p class="by">By Elfka</p><p class="eyebrow">Áudios subliminares</p></section><main>
+  
   <p class="muted">Somente áudios/vídeos de pronta entrega. O arquivo sobe direto para o armazenamento privado.</p>
 
   <section class="card" id="loginCard">
     <h2>Entrar</h2>
     <label>Senha de admin <input id="password" type="password" autocomplete="current-password"></label>
-    <button id="login">Entrar</button>
+    <button class="btn" id="login">Entrar</button>
     <p id="loginError" role="alert"></p>
   </section>
 
@@ -35,12 +28,12 @@
     <label>Preço em reais <input id="price" inputmode="decimal" placeholder="29,90"></label>
     <label>Arquivo MP4/MOV/MP3/M4A/WAV <input id="file" type="file" accept="video/mp4,video/quicktime,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,.mp4,.mov,.mp3,.m4a,.wav"></label>
     <label><input id="active" type="checkbox" style="width:auto"> Ativo no catálogo</label>
-    <button id="save">Enviar arquivo e salvar</button>
+    <button class="btn" id="save">Enviar arquivo e salvar</button>
     <p id="saveStatus" role="status"></p>
     <h3>Produtos cadastrados</h3>
     <div id="products"></div>
   </section>
-</main>
+</main><footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p></footer></div>
 <script type="module">
 import { uploadPresigned } from 'https://esm.sh/@vercel/blob@2.9.0/client';
 const $ = (id) => document.getElementById(id);
