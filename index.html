@@ -3336,5 +3336,12 @@ html body a.zapfab .zaplbl{transition:max-width .55s cubic-bezier(.22,1,.36,1),o
   html body .card .btns .btn{padding:6px 4px!important;font-size:.68rem!important;min-height:32px!important;white-space:nowrap!important}
 }
 </style>
+<style>
+/* Botões dos áudios um embaixo do outro, proporcionais */
+@media (max-width:720px){
+  html body .card .btns{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;padding:0 10px 10px!important;justify-items:center!important}
+  html body .card .btns .btn{width:88%!important;max-width:220px!important;padding:8px 10px!important;font-size:.8rem!important;min-height:36px!important;white-space:nowrap!important}
+}
+</style>
 </body>
 </html>
