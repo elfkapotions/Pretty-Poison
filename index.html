@@ -3110,5 +3110,55 @@ html body .wrap .topbar .nav .burger#burger{order:5}
 @media (max-width:720px){html body .wrap .topbar .nav .logo.logo .logo-name.logo-name{font-size:clamp(1rem,5vw,1.35rem)!important}}
 @media (min-width:721px){html body .wrap .topbar .nav .logo.logo .logo-name.logo-name{font-size:1.45rem!important}}
 </style>
+<style id="ajustes-visuais">
+/* Ajustes visuais aprovados pela Pretty (2026-12-13): computador mais
+   harmonioso, contrastes um tom mais fortes e modal mais intuitivo. */
+@media (min-width:1280px){
+  html body .wrap{max-width:1180px}
+  html body .wrap .topbar .nav .burger{display:none!important}
+  html body .wrap .topbar .nav .navlinks{overflow:visible;justify-content:center;gap:2px}
+  html body .wrap .topbar .nav .navlinks a{font-size:.8rem!important;padding:6px 8px!important}
+  html body .wrap .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:721px) and (max-width:1279px){
+  html body .wrap{max-width:1040px}
+}
+/* categoria escolhida bem visível */
+html body .wrap #cats .chip[aria-selected="true"]{background:linear-gradient(180deg,#ee87b4,#ce5c8e)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(206,92,142,.4)!important}
+html body .wrap #cats .chip[aria-selected="true"] .cnt{color:#fff!important;opacity:.9}
+/* contrastes um tom mais fortes, sem perder a delicadeza */
+html body .wrap .btn.glassbtn{color:#8a2c57!important;border-color:#eda9c3!important}
+html body .wrap .eyebrow,html body .wrap .kicker{color:#a83a6b!important}
+html body .wrap footer,html body .wrap footer .made{color:#8a5a6e!important}
+html body .wrap .meta{color:#96637a!important}
+/* aviso no topo, sem cobrir os botões dos cards */
+html body .toast{top:calc(88px + env(safe-area-inset-top,0px));bottom:auto}
+/* feedbacks: caixa mais justa ao print */
+html body .wrap .print{flex-basis:min(200px,58vw);aspect-ratio:9/14}
+/* modal de detalhes: preço visível e × no cantinho */
+html body #modal .box{position:relative}
+html body #modal .mprice{margin:6px 0 0;font:700 1.25rem Poppins,system-ui,sans-serif;color:#b8326b}
+html body #modal .mx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,214,230,.75));box-shadow:0 6px 16px rgba(214,90,140,.28);color:#8a2c57;font:600 1.15rem/1 Poppins,system-ui,sans-serif;cursor:pointer}
+html body section[id]{scroll-margin-top:96px}
+</style>
+<script>
+(function(){
+  var mp=document.getElementById('mp'), mh=document.querySelector('#modal .mh');
+  if(mp&&mh&&!document.getElementById('mPrice')){
+    var price=document.createElement('p'); price.id='mPrice'; price.className='mprice';
+    mh.appendChild(price);
+    var sync=function(){ price.textContent=mp.textContent; };
+    new MutationObserver(sync).observe(mp,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+  var box=document.querySelector('#modal .box');
+  if(box&&!box.querySelector('.mx')){
+    var x=document.createElement('button');
+    x.type='button'; x.className='mx'; x.textContent='\u00d7'; x.setAttribute('aria-label','Fechar');
+    x.addEventListener('click',function(){ document.getElementById('modal').classList.remove('open'); });
+    box.appendChild(x);
+  }
+})();
+</script>
 </body>
 </html>
