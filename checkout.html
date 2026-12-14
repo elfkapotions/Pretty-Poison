@@ -179,6 +179,11 @@ html body .wrap .topbar .nav-centro .nav-ico{width:16px;height:16px;fill:none;st
 html body .wrap .topbar{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
 html body .wrap .topbar .nav{box-sizing:border-box;max-width:100%}
 </style>
+<style>
+/* Comprar: sem quadrado marcando no fundo, só o degradê */
+html body .wrap{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
+html body .wrap::before,html body .wrap::after{display:none!important;content:none!important;border:0!important;background:transparent!important}
+</style>
 </head>
 <body>
 <div class="wrap">
