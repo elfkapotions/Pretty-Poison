@@ -184,6 +184,11 @@ html body .wrap .topbar .nav{box-sizing:border-box;max-width:100%}
 html body .wrap{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
 html body .wrap::before,html body .wrap::after{display:none!important;content:none!important;border:0!important;background:transparent!important}
 </style>
+<style>
+/* Comprar: sem quadrado clarinho atrás dos cartões, só o degradê */
+html body .wrap main :is(#catalogCard,#buyerCard,#pixCard,#accountCard,#stripeCard){background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .wrap main :is(#catalogCard,#buyerCard,#pixCard)::before{display:none!important;content:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
