@@ -160,10 +160,24 @@ html body .btns .btn:not(.glassbtn){padding:13px 18px!important;font-size:.95rem
   html body .wrap .topbar .nav{padding:8px 18px}
 }
 </style>
+<style>
+/* Comprar: barra da largura do quadrado, logo no centro, sem marcação de fundo */
+html body .wrap{border:0!important}
+html body .wrap .topbar{max-width:none;margin:0}
+html body .wrap .topbar .nav-centro{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px}
+html body .wrap .topbar .nav-centro .logo{position:absolute;left:50%;transform:translateX(-50%);justify-content:center}
+html body .wrap .topbar .nav-centro .btn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+html body .wrap .topbar .nav-centro .nav-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){
+  html body .wrap .topbar .nav-centro{padding:8px 10px}
+  html body .wrap .topbar .nav-centro .btn{padding:8px 12px;font-size:.82rem}
+  html body .wrap .topbar .nav-centro .logo-name{font-size:1.05rem!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/colecao.html">Coleção</a><a class="btn glassbtn" href="/">Voltar</a></div></nav></header>
+  <header class="topbar"><nav class="nav glass nav-centro"><a class="btn glassbtn nav-voltar" href="/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</a><a class="logo" href="/"><span class="logo-name">Pretty Poison</span></a><a class="btn glassbtn nav-colecao" href="/colecao.html">Coleção</a></nav></header>
   <span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span><div class="lib-title"><h1 class="lib-h1">Comprar</h1><p class="lib-sub">Áudios subliminares</p></div>
   <main>
   <section class="card" id="catalogCard">
