@@ -3297,5 +3297,14 @@ html body .wrap .topbar .nav .btn.ctop{min-width:44px!important}
   html body .wrap .topbar .nav .burger#burger{width:38px!important;min-width:38px!important}
 }
 </style>
+<style>
+/* Símbolo do menu centralizado */
+html body .wrap .topbar .nav .burger#burger span{left:50%!important;width:16px!important;transform:translateX(-50%)!important}
+html body .wrap .topbar .nav .burger#burger span:nth-child(1){top:calc(50% - 6px)!important}
+html body .wrap .topbar .nav .burger#burger span:nth-child(2){top:calc(50% - 1px)!important}
+html body .wrap .topbar .nav .burger#burger span:nth-child(3){top:calc(50% + 4px)!important}
+html body .wrap .topbar .nav .burger#burger[aria-expanded="true"] span:nth-child(1){top:calc(50% - 1px)!important;transform:translateX(-50%) rotate(45deg)!important}
+html body .wrap .topbar .nav .burger#burger[aria-expanded="true"] span:nth-child(3){top:calc(50% - 1px)!important;transform:translateX(-50%) rotate(-45deg)!important}
+</style>
 </body>
 </html>
