@@ -3156,6 +3156,13 @@ html body .wrap #combos .combo2 .invest{margin-top:auto}
 /* botões de compra um pouco maiores (cor original mantida) */
 html body .btn:not(.glassbtn){padding:15px 30px!important;font-size:.98rem!important;font-weight:700!important;min-height:52px}
 html body .btns .btn:not(.glassbtn){padding:13px 18px!important;font-size:.95rem!important;min-height:50px}
+/* "Fale comigo": só o ícone; a frase abre ao passar o cursor */
+html body a.zapfab{gap:0!important;padding:0 15px!important}
+html body a.zapfab .zaplbl{max-width:0!important;opacity:0!important}
+@media (hover:hover){
+  html body a.zapfab:hover,html body a.zapfab:focus-visible{gap:9px!important;padding:0 20px 0 17px!important}
+  html body a.zapfab:hover .zaplbl,html body a.zapfab:focus-visible .zaplbl{max-width:120px!important;opacity:1!important}
+}
 </style>
 <script>
 (function(){
