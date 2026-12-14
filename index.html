@@ -3323,5 +3323,11 @@ function upd(){var y=window.scrollY||0;var z=document.querySelector('a.zapfab');
  last=y;ticking=false;}
 window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});})();
 </script>
+<style>
+/* Fale comigo: animação fluida */
+html body a.zapfab{transition:padding .55s cubic-bezier(.22,1,.36,1),gap .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease!important;will-change:padding}
+html body a.zapfab .zaplbl{transition:max-width .55s cubic-bezier(.22,1,.36,1),opacity .45s ease .08s!important;overflow:hidden!important;white-space:nowrap!important}
+@media (prefers-reduced-motion:reduce){html body a.zapfab,html body a.zapfab .zaplbl{transition:none!important}}
+</style>
 </body>
 </html>
