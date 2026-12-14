@@ -146,6 +146,13 @@ html body .wrap .topbar .links .btn{white-space:nowrap}
   .acct-btn{width:40px;height:40px}
 }
 </style>
+<style>
+/* botões de compra chamativos na paleta da loja (antes pretos) */
+html body .btn:not(.glassbtn){background:linear-gradient(180deg,#f28bb8,#d14d86)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;font-weight:700!important;letter-spacing:.02em;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),0 10px 24px rgba(209,77,134,.42)!important;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+html body .btn:not(.glassbtn):hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),0 14px 30px rgba(209,77,134,.5)!important}
+html body .btn:not(.glassbtn):active{transform:translateY(0) scale(.98)}
+html body .btn:not(.glassbtn):disabled{opacity:.55;transform:none;filter:saturate(.6)}
+</style>
 </head>
 <body>
 <div class="wrap">

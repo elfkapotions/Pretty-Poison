@@ -119,7 +119,14 @@ html body .wrap main #buyerCard #pay.btn{display:flex;align-items:center;justify
 #copy.copied{background:linear-gradient(180deg,#ee86b0,#cd5a8c);color:#fff;border-color:rgba(255,255,255,.6)}
 #pixCard #status{margin:14px 0 0;text-align:center;font-size:.84rem}
 .forgot{display:block;margin:2px auto 10px;padding:4px;background:none;border:0;cursor:pointer;font:500 .85rem Poppins,system-ui,sans-serif;color:#b8326b;text-decoration:underline;text-underline-offset:3px}
-</style></head>
+</style><style>
+/* botões de compra chamativos na paleta da loja (antes pretos) */
+html body .btn:not(.glassbtn){background:linear-gradient(180deg,#f28bb8,#d14d86)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;font-weight:700!important;letter-spacing:.02em;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),0 10px 24px rgba(209,77,134,.42)!important;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+html body .btn:not(.glassbtn):hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),0 14px 30px rgba(209,77,134,.5)!important}
+html body .btn:not(.glassbtn):active{transform:translateY(0) scale(.98)}
+html body .btn:not(.glassbtn):disabled{opacity:.55;transform:none;filter:saturate(.6)}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/colecao.html">Coleção</a><a class="btn glassbtn" href="/">Voltar</a></div></nav></header>
