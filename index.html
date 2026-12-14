@@ -2497,7 +2497,15 @@ Copie o código Pix (ou escaneie o QR Code) e pague. O|Before paying, message me
 valor total já vem preenchido|total is shown in US dollars (USD)
 Envie o|Pay and send the
 Enviar pelo WhatsApp|Message me on WhatsApp
-Enviar pelo Instagram|Message me on Instagram`;
+Enviar pelo Instagram|Message me on Instagram
+. Você será levada à página do Pix.|. You will be taken to the payment page.
+Copie o código (ou escaneie o QR Code) e pague no app do seu banco.|Copy the code (or scan the QR Code) and pay in your bank app.
+Aguarde a confirmação nessa página, sem precisar enviar comprovante.|Wait for confirmation on this page, no need to send a receipt.
+Seu áudio é liberado automaticamente em|Your audio is unlocked automatically in
+Minha coleção|My collection
+Total|Total
+Adicionado ao carrinho!|Added to cart!
+`;
 var M={};D.split('\n').forEach(function(l){var i=l.lastIndexOf('|');if(i>0)M[l.slice(0,i)]=l.slice(i+1)});
 var E=`Audios
 Fórmula
@@ -2873,7 +2881,15 @@ QR Code Pix
 Tu e-mail
 Secciones del sitio
 tuemail@gmail.com
-Audios subliminales para enfoque, confianza, sueño y bienestar. Elige, paga con Pix y recibe por WhatsApp.`.split('\n'),ME={},ks=[];D.split('\n').forEach(function(l){var i=l.lastIndexOf('|'),k=l.slice(0,i);if(i>0&&ks.indexOf(k)<0)ks.push(k)});ks.forEach(function(k,i){if(E[i])ME[k]=E[i]});
+Audios subliminales para enfoque, confianza, sueño y bienestar. Elige, paga con Pix y recibe por WhatsApp.
+. Serás llevada a la página de pago.
+Copia el código (o escanea el código QR) y paga en la app de tu banco.
+Espera la confirmación en esta página, sin necesidad de enviar comprobante.
+Tu audio se desbloquea automáticamente en
+Mi colección
+Total
+¡Añadido al carrito!
+`.split('\n'),ME={},ks=[];D.split('\n').forEach(function(l){var i=l.lastIndexOf('|'),k=l.slice(0,i);if(i>0&&ks.indexOf(k)<0)ks.push(k)});ks.forEach(function(k,i){if(E[i])ME[k]=E[i]});
 var AT=['aria-label','alt','title','placeholder','content'],origA=[];
 // Preços em dólar no modo inglês: cotação usada e margem (15%) para cobrir câmbio e tarifas. Ajuste aqui quando quiser.
 var RATE=5.68,MARGIN=1.15;
@@ -2882,7 +2898,7 @@ var RATE_EUR=6.20;
 var FIX={es:{'20':'3,85 €','34':'6,00 €','35':'6,10 €'},en:{'20':'US$ 4.00','34':'US$ 6.40','35':'US$ 6.55'}};
 function cv(t){if(FIX[lang])t=t.replace(/R\$ ?(20|34|35)(?![\d]|[.,]\d)/g,function(_,n){return FIX[lang][n]});if(lang==='es')return t.replace(/R\$ ?(\d+(?:[.,]\d{1,2})?)/g,function(_,n){return Math.ceil(parseFloat(n.replace(',','.'))*MARGIN/RATE_EUR)+' €'});return lang!=='en'?t:t.replace(/R\$ ?(\d+(?:[.,]\d{1,2})?)/g,function(_,n){return 'US$ '+Math.ceil(parseFloat(n.replace(',','.'))*MARGIN/RATE)})}
 function look(t){var k=t.replace(/\s+/g,' ').trim(),es=lang==='es',v=(es?ME:M)[k],m;
- if(!v&&(m=k.match(/^(\d+) (benefícios|afirmações|dias)$/)))v=m[1]+' '+(es?{'benefícios':'beneficios','afirmações':'afirmaciones','dias':'días'}:{'benefícios':'benefits','afirmações':'affirmations','dias':'days'})[m[2]];
+ if(!v&&(m=k.match(/^(\d+) (benefícios|afirmações|dias|áudio|áudios)$/)))v=m[1]+' '+(es?{'benefícios':'beneficios','afirmações':'afirmaciones','dias':'días','áudio':'audio','áudios':'audios'}:{'benefícios':'benefits','afirmações':'affirmations','dias':'days','áudio':'audio','áudios':'audios'})[m[2]];
  if(!v&&(m=k.match(/^Comprar por (R\$ [\d,.]+)$/)))v=(es?'Comprar por ':'Buy for ')+m[1];
  if(!v&&(m=k.match(/^Enviar pelo Instagram \((@[^)]+)\)$/)))v=(es?'Escríbeme por Instagram (':'Message me on Instagram (')+m[1]+')';
  if(!v&&(m=k.match(/^Ampliar avaliação (\d+)$/)))v=(es?'Ampliar reseña ':'Enlarge review ')+m[1];
