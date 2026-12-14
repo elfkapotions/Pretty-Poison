@@ -27,6 +27,7 @@
     <label>Como ouvir <textarea id="usage" rows="4"></textarea></label>
     <label>Preço em reais <input id="price" inputmode="decimal" placeholder="29,90"></label>
     <label>Arquivo MP4/MOV/MP3/M4A/WAV <input id="file" type="file" accept="video/mp4,video/quicktime,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,.mp4,.mov,.mp3,.m4a,.wav"></label>
+    <label>Capa oficial (JPG, PNG ou WEBP, até 8 MB; ao editar, deixe vazio para manter a atual) <input id="cover" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>
     <label><input id="active" type="checkbox" style="width:auto"> Ativo no catálogo</label>
     <button class="btn" id="save">Enviar arquivo e salvar</button>
     <p id="saveStatus" role="status"></p>
@@ -54,7 +55,7 @@ async function loadProducts() {
   $('products').innerHTML = products.length ? '' : 'Nenhum produto cadastrado.';
   for (const p of products) {
     const div = document.createElement('div');
-    div.textContent = `${p.name} — ${money(p.priceCents)} — ${p.active ? 'ativo' : 'inativo'} — ${p.id}`;
+    div.textContent = `${p.name} — ${money(p.priceCents)} — ${p.active ? 'ativo' : 'inativo'} — ${p.cover ? 'com capa' : 'sem capa'} — ${p.id}`;
     $('products').append(div);
   }
 }
@@ -101,6 +102,23 @@ $('save').addEventListener('click', async () => {
         $('saveStatus').textContent = `Enviando… ${Math.round(percentage)}%`;
       },
     });
+    let cover;
+    const coverFile = $('cover').files[0];
+    if (coverFile) {
+      const coverTypes = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+      const coverExt = coverFile.name.split('.').pop()?.toLowerCase();
+      const coverType = coverTypes[coverExt] || coverFile.type;
+      if (!Object.values(coverTypes).includes(coverType)) throw new Error('capa_deve_ser_jpg_png_ou_webp');
+      const coverName = coverFile.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9._-]+/g, '-').toLowerCase();
+      $('saveStatus').textContent = 'Enviando a capa…';
+      const coverBlob = await uploadPresigned(`products/covers/${Date.now()}-${coverName}`, coverFile, {
+        access: 'private',
+        handleUploadUrl: '/api/admin/upload',
+        contentType: coverType,
+      });
+      cover = { pathname: coverBlob.pathname, contentType: coverType, sizeBytes: coverFile.size };
+    }
     await api('/api/admin/products', {
       method: 'POST',
       body: JSON.stringify({
@@ -112,6 +130,7 @@ $('save').addEventListener('click', async () => {
         priceCents,
         active: $('active').checked,
         file: { pathname: blob.pathname, contentType, sizeBytes: file.size },
+        ...(cover ? { cover } : {}),
       }),
     });
     $('saveStatus').textContent = 'Produto salvo.';

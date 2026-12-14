@@ -9,11 +9,144 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/tema.css">
+<style id="biblioteca-css">
+/* ===== Minha coleção — biblioteca pessoal (Liquid Glass) =====
+   Tudo com prefixo lib- para não brigar com o tema do resto da loja. */
+html body .wrap main #collectionCard.lib{background:none;border:0;box-shadow:none;padding:0;margin:8px 0 0;border-radius:0}
+.lib-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:18px}
+.lib-head .muted{margin:0;font-size:.95rem;word-break:break-all}
+
+.lib-switch[hidden]{display:none}
+.lib-switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:5px;border-radius:99px;
+  background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(214,90,140,.14);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.lib-switch button{position:relative;z-index:1;min-width:104px;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:none;color:var(--ink);
+  font:500 .95rem Poppins,system-ui,sans-serif;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
+.lib-switch button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:var(--deep,#c66189);font-weight:600;box-shadow:0 4px 14px rgba(211,106,149,.28)}
+.lib-switch button:focus-visible,.lib-more:focus-visible,.lib-item .btn:focus-visible,.lib-x:focus-visible{outline:3px solid rgba(208,58,120,.55);outline-offset:2px}
+
+.lib-items{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));align-items:start}
+.lib-items>p,.lib-items>button{grid-column:1/-1}
+.lib-items>p.muted{text-align:center}
+.lib-items>button.btn{justify-self:center;width:min(100%,360px)}
+
+.lib-item{position:relative;display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.28));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 10px 30px rgba(190,70,120,.16);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  transition:transform .25s ease,box-shadow .25s ease}
+.lib-item::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%)}
+@media (hover:hover){.lib-item:hover{transform:translateY(-3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 16px 38px rgba(190,70,120,.24)}}
+.lib-cover{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(255,226,239,.9),rgba(233,213,255,.8));
+  box-shadow:0 6px 18px rgba(190,70,120,.18);display:grid;place-items:center}
+.lib-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lib-cover .mark{width:34%;max-width:120px;margin:0;opacity:.9}
+.lib-info{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:center}
+.lib-info h3{margin:0;font-size:1.45rem;line-height:1.2;overflow-wrap:anywhere}
+.lib-info small{font:400 .8rem Poppins,system-ui,sans-serif;color:var(--muted)}
+.lib-actions{position:relative;display:grid;gap:8px}
+.lib-item .btn{width:100%;min-height:48px;margin:0;text-align:center;justify-content:center}
+
+/* modo lista */
+.lib-items[data-view="list"]{grid-template-columns:1fr;gap:12px}
+[data-view="list"] .lib-item{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:"c i" "a a";column-gap:14px;row-gap:10px;padding:10px;border-radius:22px;align-items:center}
+[data-view="list"] .lib-cover{grid-area:c;border-radius:14px;box-shadow:0 4px 12px rgba(190,70,120,.16)}
+[data-view="list"] .lib-info{grid-area:i;text-align:left}
+[data-view="list"] .lib-info h3{font-size:1.2rem}
+[data-view="list"] .lib-actions{grid-area:a;grid-template-columns:1fr 1fr}
+[data-view="list"] .lib-item .btn{min-height:44px;font-size:.88rem}
+
+.lib-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+.lib-more{display:flex;align-items:center;justify-content:center;width:min(100%,420px);min-height:54px;text-align:center;text-decoration:none;box-sizing:border-box}
+#collectionError{text-align:center;margin:6px 0 0}
+#collectionError:empty{display:none}
+
+/* detalhes */
+dialog.lib-detail{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid rgba(255,255,255,.9);border-radius:30px;color:var(--ink);
+  background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,236,245,.78));
+  box-shadow:inset 0 1.5px 0 #fff,0 30px 80px rgba(120,30,70,.35);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);overflow:hidden}
+dialog.lib-detail[open]{display:flex;flex-direction:column;animation:lib-in .28s ease}
+dialog.lib-detail::backdrop{background:rgba(90,25,60,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@keyframes lib-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.lib-detail-scroll{overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 4px;-webkit-overflow-scrolling:touch}
+.lib-detail .lib-cover{border-radius:22px}
+html body dialog.lib-detail h2{margin:16px 0 12px;text-align:center;font-size:1.9rem;overflow-wrap:anywhere}
+.lib-sec{margin:0 0 10px;padding:14px 16px 12px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+html body dialog.lib-detail .lib-sec h3{margin:0 0 6px;text-align:center;font-size:1.3rem}
+.lib-sec p{margin:0;font:400 .95rem/1.6 Poppins,system-ui,sans-serif;white-space:pre-line;text-align:center;overflow-wrap:anywhere}
+.lib-sec ul{margin:0;padding-left:1.2em;font:400 .95rem/1.6 Poppins,system-ui,sans-serif}
+.lib-sec li{margin:3px 0;overflow-wrap:anywhere}
+.lib-detail-foot{padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.lib-detail-foot .btn{display:block;width:100%;min-height:52px;margin:0}
+.lib-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--ink);
+  background:rgba(255,255,255,.7);box-shadow:0 4px 12px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.lib-lock,html.lib-lock body{overflow:hidden}
+
+@media (min-width:760px){
+  .lib-items{gap:22px}
+  [data-view="list"] .lib-item{grid-template-columns:150px minmax(0,1fr) auto;grid-template-areas:"c i a";padding:12px 16px 12px 12px}
+  [data-view="list"] .lib-actions{grid-template-columns:150px 150px}
+  [data-view="list"] .lib-info h3{font-size:1.45rem}
+}
+@media (max-width:360px){
+  [data-view="list"] .lib-item{grid-template-columns:84px minmax(0,1fr)}
+  .lib-switch button{min-width:88px;padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){.lib-item,dialog.lib-detail[open]{animation:none;transition:none}}
+@media (prefers-reduced-transparency:reduce){.lib-item,.lib-switch,dialog.lib-detail{-webkit-backdrop-filter:none;backdrop-filter:none}dialog.lib-detail{background:#fff4f8}}
+html body .wrap main{margin-top:6px}
+/* título da página: Minha coleção + estampa de oncinha atrás */
+.lib-title{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 0 6px;text-align:center}
+.lib-title::before{content:"";position:absolute;z-index:-1;inset:-34px -18px -26px;pointer-events:none;
+  background:var(--onca) 0 0/250px 250px repeat;opacity:.34;
+  -webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 0%,rgba(0,0,0,.7) 55%,transparent 100%);
+  mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 0%,rgba(0,0,0,.7) 55%,transparent 100%)}
+html body .wrap h1.lib-h1{margin:0;font-size:clamp(2.7rem,11vw,4.2rem)!important;line-height:1.15!important;text-align:center;color:var(--deep,#c66189);text-transform:none;letter-spacing:-.01em}
+@media (min-width:760px){.lib-title::before{inset:-40px -160px -30px}}
+.lib-sub{margin:0;font:500 .72rem Poppins,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--rose,#d36a95)}
+.lib-help{width:min(100%,420px);box-sizing:border-box;margin-top:6px;padding:16px;text-align:center;border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px rgba(190,70,120,.12);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.lib-help p{margin:0 0 10px;font:400 .88rem/1.45 Poppins,system-ui,sans-serif;color:var(--ink)}
+html body .wrap main .lib-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0;box-sizing:border-box;text-decoration:none}
+#collectionError a{color:var(--deep,#c66189);font-weight:600}
+/* barra do topo: Loja + conta */
+.nav-ico{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html body .wrap .topbar .links .btn{gap:6px}
+html body .wrap .topbar .links{display:flex;align-items:center;gap:8px}
+html body .wrap .topbar .links .btn{white-space:nowrap}
+.acct{position:relative}
+.acct-btn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.9);border-radius:50%;cursor:pointer;
+  font:600 1rem Poppins,system-ui,sans-serif;text-transform:uppercase;color:#fff;background:linear-gradient(145deg,#e583aa,#c66189);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(198,97,137,.35)}
+.acct-btn[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(208,58,120,.3),0 6px 16px rgba(198,97,137,.35)}
+.acct-btn:focus-visible,.acct-out:focus-visible{outline:3px solid rgba(208,58,120,.55);outline-offset:2px}
+.acct-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:30;width:min(260px,calc(100vw - 32px));padding:14px;border-radius:20px;
+  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,236,245,.82));border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 18px 44px rgba(120,30,70,.28);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.acct-menu[hidden]{display:none}
+.acct-mail{margin:0 0 10px;font:400 .85rem Poppins,system-ui,sans-serif;color:var(--muted);word-break:break-all;text-align:center}
+.acct-out{display:block;width:100%;min-height:44px;border:1px solid rgba(255,255,255,.9);border-radius:99px;cursor:pointer;background:rgba(255,255,255,.8);
+  color:var(--deep,#c66189);font:600 .92rem Poppins,system-ui,sans-serif}
+.lib-count{margin:0;font:500 .8rem Poppins,system-ui,sans-serif;letter-spacing:.04em;color:var(--deep,#c66189)}
+.lib-count[hidden]{display:none}
+@media (max-width:420px){
+  html body .wrap .topbar .links{gap:6px}
+  html body .wrap .topbar .links .btn{padding-left:11px;padding-right:11px;font-size:.82rem;gap:4px}
+  html body .wrap .topbar .logo .logo-name{font-size:1.1rem!important}
+  html body .wrap .topbar .nav{gap:6px}
+  .acct-btn{width:40px;height:40px}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/">Voltar</a></div></nav></header>
-  <span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span><section class="hero interna"><span class="mark" role="img" aria-label="Logo Pretty Poison"></span><h1>Minha coleção</h1><p class="by">By Elfka</p><p class="eyebrow">Áudios subliminares</p></section>
+  <header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</a><a class="btn glassbtn" id="navShop" href="/#catalogo"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg>Loja</a><div class="acct" id="acct" hidden><button class="acct-btn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Minha conta"></button><div class="acct-menu" id="acctMenu" hidden><p class="acct-mail" id="acctMail"></p><button class="acct-out" id="logout" type="button">Sair</button></div></div></div></nav></header>
+  <span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span>
   <main>
     <button class="btn block" id="openAuth" type="button" hidden>Entrar ou criar conta</button>
     <dialog id="loginBox" aria-labelledby="loginTitle">
@@ -34,13 +167,32 @@
       </form>
     </dialog>
 
-    <section class="card" id="collectionCard" hidden>
-      <h2>Meus áudios</h2>
-      <p class="muted" id="accountEmail"></p>
-      <div id="items">Carregando…</div>
-      <button class="btn glassbtn block" id="logout" type="button">Sair</button>
+    <section class="lib" id="collectionCard" hidden>
+      <div class="lib-head">
+        <div class="lib-title"><h1 class="lib-h1">Minha coleção</h1><p class="lib-sub">Áudios adquiridos</p></div>
+        <p class="muted" id="accountEmail"></p>
+        <p class="lib-count" id="libCount" hidden></p>
+        <div class="lib-switch" id="viewSwitch" role="group" aria-label="Modo de visualização" hidden>
+          <button type="button" data-view="covers" aria-pressed="true">Capas</button>
+          <button type="button" data-view="list" aria-pressed="false">Lista</button>
+        </div>
+      </div>
+      <div id="items" class="lib-items" data-view="covers">Carregando…</div>
+      <div class="lib-foot">
+        <a class="btn lib-more" id="moreAudios" href="/#catalogo">Adquirir mais áudios</a>
+        <div class="lib-help"><p>Problemas para baixar ou receber o seu áudio?</p><a class="btn glassbtn lib-wa" id="helpBtn" href="https://wa.me/5511932716435" target="_blank" rel="noopener"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.8-.9L4 20z"/></svg>Falar comigo no WhatsApp</a></div>
+      </div>
       <p id="collectionError" role="alert"></p>
     </section>
+    <dialog class="lib-detail" id="detailBox" aria-labelledby="detailTitle">
+      <button class="lib-x" id="detailX" type="button" aria-label="Fechar">×</button>
+      <div class="lib-detail-scroll">
+        <div class="lib-cover" id="detailCover"></div>
+        <h2 id="detailTitle" tabindex="-1"></h2>
+        <div id="detailBody"></div>
+      </div>
+      <div class="lib-detail-foot"><button class="btn" id="detailClose" type="button">Fechar</button></div>
+    </dialog>
   </main><footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p></footer>
 </div>
 <script>
@@ -56,7 +208,7 @@ const LANG = (() => {
   return /^pt/i.test(navigator.language) ? 'pt' : /^es/i.test(navigator.language) ? 'es' : 'en';
 })();
 const LOCALE = LANG === 'en' ? 'en-US' : LANG === 'es' ? 'es-ES' : 'pt-BR';
-const TEXTS = { en: {"Comprar — Pretty Poison": "Buy — Pretty Poison", "Minha coleção — Pretty Poison": "My collection — Pretty Poison", "Coleção": "Collection", "Voltar": "Back", "Comprar": "Buy", "Áudios subliminares": "Subliminal audios", "Seus áudios": "Your audios", "Carregando…": "Loading…", "Primeiro, sua conta": "First, your account", "Crie sua conta para comprar. Seus áudios ficam guardados em": "Create your account to buy. Your audios are kept in", "Minha coleção": "My collection", "Criar conta": "Create account", "Já tenho conta": "I already have an account", "Seus dados": "Your details", "Nome": "Name", "E-mail": "Email", "Gerar Pix": "Generate Pix", "Pay by card · Outside Brazil": "Pay by card · Outside Brazil", "International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.": "International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.", "Pague com Pix": "Pay with Pix", "Pix copia e cola": "Pix copy and paste", "Copiar código Pix": "Copy Pix code", "Aguardando confirmação do pagamento…": "Waiting for payment confirmation…", "Payment": "Payment", "Waiting for payment confirmation…": "Waiting for payment confirmation…", "Try again": "Try again", "Obrigada pela sua compra!": "Thank you for your purchase!", "Seu pagamento foi confirmado.": "Your payment was confirmed.", "Seu áudio já está prontinho para você.": "Your audio is ready for you.", "Disponível por apenas 48h": "Available for 48h only", "Baixe agora e salve o áudio no seu aparelho.": "Download now and save the audio on your device.", "Copiar link desta página": "Copy link to this page", "Guarde esse link para voltar aqui e não compartilhe com ninguém.": "Keep this link to come back here and do not share it with anyone.", "Voltar para a loja": "Back to the shop", "Feito com muito carinho e dedicação por": "Made with lots of love and dedication by", "Sua coleção particular": "Your private collection", "Entrar": "Sign in", "Senha (mínimo 8 caracteres)": "Password (minimum 8 characters)", "Senha": "Password", "Confirmar senha": "Confirm password", "Fechar": "Close", "Mostrar senha": "Show password", "Esconder senha": "Hide password", "Nenhum áudio disponível no momento.": "No audios available right now.", "↓ Baixar meu áudio": "↓ Download my audio", "Válido até": "Valid until", "Downloads restantes": "Downloads left", "de": "of", "Pagamento não concluído. Você pode tentar de novo.": "Payment not completed. You can try again.", "Este pagamento está em análise. Fale com a gente, por favor.": "This payment is under review. Please contact us.", "Este pagamento foi reembolsado ou contestado.": "This payment was refunded or charged back.", "Este pagamento não foi confirmado. Gere um novo pedido, por favor.": "This payment was not confirmed. Please start a new order.", "O prazo exibido deste Pix passou. Se você já pagou, recarregue a página; senão, gere um novo pedido.": "This Pix has expired. If you already paid, reload the page; otherwise, start a new order.", "Este Pix não foi confirmado. Gere um novo pedido para tentar novamente.": "This Pix was not confirmed. Start a new order to try again.", "Código copiado": "Code copied", "Link copiado ♥": "Link copied ♥", "Copie o endereço na barra do navegador": "Copy the address from the browser bar", "Não consegui carregar os produtos.": "Could not load the products.", "As senhas não são iguais. Digite novamente.": "Passwords do not match. Please type them again.", "Conta criada! Enviamos um e-mail para você confirmar. Você já pode comprar agora; seus áudios ficam guardados na coleção depois da confirmação.": "Account created! We sent you an email to confirm. You can buy now; your audios will be kept in your collection after confirmation.", "Não foi possível criar a conta. Confira os dados ou toque em Entrar, se já tiver uma.": "Could not create the account. Check your details or tap Sign in if you already have one.", "E-mail ou senha incorretos.": "Incorrect email or password.", "Confirme seu e-mail pelo link que enviamos para liberar a sua coleção. Você já pode comprar agora.": "Confirm your email using the link we sent to unlock your collection. You can buy now.", "Entrar ou criar conta": "Sign in or create account", "Meus áudios": "My audios", "Sair": "Sign out", "Confirme seu e-mail pelo link que enviamos para liberar os seus áudios aqui.": "Confirm your email using the link we sent to unlock your audios here.", "Reenviar confirmação": "Resend confirmation", "Se a sua conta estiver aguardando confirmação, o link foi reenviado. Confira a caixa de entrada e o spam.": "If your account is waiting for confirmation, the link was resent. Check your inbox and spam folder.", "Não consegui reenviar agora. Tente de novo em alguns minutos.": "Could not resend right now. Please try again in a few minutes.", "Nenhum áudio comprado ainda.": "No audios purchased yet.", "Baixar": "Download", "Não consegui baixar agora. Tente de novo.": "Could not download right now. Please try again.", "Não foi possível criar a conta. Confira os dados e tente de novo.": "Could not create the account. Check your details and try again.", "Confirme seu e-mail": "Confirm your email", "Toque no botão para liberar a sua coleção.": "Tap the button to unlock your collection.", "Confirmar meu e-mail": "Confirm my email", "Abrir minha coleção": "Open my collection", "E-mail já confirmado": "Email already confirmed", "A sua coleção já está liberada.": "Your collection is already unlocked.", "E-mail confirmado ♡": "Email confirmed ♡", "Bem-vinda! Enviamos um e-mail de boas-vindas para você.": "Welcome! We sent you a welcome email.", "Link expirado ou já usado": "Link expired or already used", "Peça um novo link de confirmação.": "Request a new confirmation link.", "Se este e-mail tiver uma conta aguardando confirmação, o link foi reenviado.": "If this email has an account waiting for confirmation, the link was resent."}, es: {"Comprar — Pretty Poison": "Comprar — Pretty Poison", "Minha coleção — Pretty Poison": "Mi colección — Pretty Poison", "Coleção": "Colección", "Voltar": "Volver", "Comprar": "Comprar", "Áudios subliminares": "Audios subliminales", "Seus áudios": "Tus audios", "Carregando…": "Cargando…", "Primeiro, sua conta": "Primero, tu cuenta", "Crie sua conta para comprar. Seus áudios ficam guardados em": "Crea tu cuenta para comprar. Tus audios quedan guardados en", "Minha coleção": "Mi colección", "Criar conta": "Crear cuenta", "Já tenho conta": "Ya tengo cuenta", "Seus dados": "Tus datos", "Nome": "Nombre", "E-mail": "Correo electrónico", "Gerar Pix": "Generar Pix", "Pay by card · Outside Brazil": "Pagar con tarjeta · Fuera de Brasil", "International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.": "Tarjeta internacional, Apple Pay o Google Pay. Precio en reales; tu moneda local puede mostrarse cuando esté disponible.", "Pague com Pix": "Paga con Pix", "Pix copia e cola": "Pix copiar y pegar", "Copiar código Pix": "Copiar código Pix", "Aguardando confirmação do pagamento…": "Esperando la confirmación del pago…", "Payment": "Pago", "Waiting for payment confirmation…": "Esperando la confirmación del pago…", "Try again": "Intentar de nuevo", "Obrigada pela sua compra!": "¡Gracias por tu compra!", "Seu pagamento foi confirmado.": "Tu pago fue confirmado.", "Seu áudio já está prontinho para você.": "Tu audio ya está listo para ti.", "Disponível por apenas 48h": "Disponible solo por 48h", "Baixe agora e salve o áudio no seu aparelho.": "Descárgalo ahora y guarda el audio en tu dispositivo.", "Copiar link desta página": "Copiar enlace de esta página", "Guarde esse link para voltar aqui e não compartilhe com ninguém.": "Guarda este enlace para volver aquí y no lo compartas con nadie.", "Voltar para a loja": "Volver a la tienda", "Feito com muito carinho e dedicação por": "Hecho con mucho cariño y dedicación por", "Sua coleção particular": "Tu colección particular", "Entrar": "Entrar", "Senha (mínimo 8 caracteres)": "Contraseña (mínimo 8 caracteres)", "Senha": "Contraseña", "Confirmar senha": "Confirmar contraseña", "Fechar": "Cerrar", "Mostrar senha": "Mostrar contraseña", "Esconder senha": "Ocultar contraseña", "Nenhum áudio disponível no momento.": "No hay audios disponibles por ahora.", "↓ Baixar meu áudio": "↓ Descargar mi audio", "Válido até": "Válido hasta", "Downloads restantes": "Descargas restantes", "de": "de", "Pagamento não concluído. Você pode tentar de novo.": "Pago no completado. Puedes intentarlo de nuevo.", "Este pagamento está em análise. Fale com a gente, por favor.": "Este pago está en revisión. Escríbenos, por favor.", "Este pagamento foi reembolsado ou contestado.": "Este pago fue reembolsado o disputado.", "Este pagamento não foi confirmado. Gere um novo pedido, por favor.": "Este pago no fue confirmado. Haz un nuevo pedido, por favor.", "O prazo exibido deste Pix passou. Se você já pagou, recarregue a página; senão, gere um novo pedido.": "Este Pix venció. Si ya pagaste, recarga la página; si no, haz un nuevo pedido.", "Este Pix não foi confirmado. Gere um novo pedido para tentar novamente.": "Este Pix no fue confirmado. Haz un nuevo pedido para intentarlo de nuevo.", "Código copiado": "Código copiado", "Link copiado ♥": "Enlace copiado ♥", "Copie o endereço na barra do navegador": "Copia la dirección de la barra del navegador", "Não consegui carregar os produtos.": "No se pudieron cargar los productos.", "As senhas não são iguais. Digite novamente.": "Las contraseñas no coinciden. Escríbelas de nuevo.", "Conta criada! Enviamos um e-mail para você confirmar. Você já pode comprar agora; seus áudios ficam guardados na coleção depois da confirmação.": "¡Cuenta creada! Te enviamos un correo para confirmar. Ya puedes comprar; tus audios quedarán guardados en tu colección después de la confirmación.", "Não foi possível criar a conta. Confira os dados ou toque em Entrar, se já tiver uma.": "No se pudo crear la cuenta. Revisa tus datos o toca Entrar si ya tienes una.", "E-mail ou senha incorretos.": "Correo o contraseña incorrectos.", "Confirme seu e-mail pelo link que enviamos para liberar a sua coleção. Você já pode comprar agora.": "Confirma tu correo con el enlace que te enviamos para desbloquear tu colección. Ya puedes comprar.", "Entrar ou criar conta": "Entrar o crear cuenta", "Meus áudios": "Mis audios", "Sair": "Salir", "Confirme seu e-mail pelo link que enviamos para liberar os seus áudios aqui.": "Confirma tu correo con el enlace que te enviamos para desbloquear tus audios aquí.", "Reenviar confirmação": "Reenviar confirmación", "Se a sua conta estiver aguardando confirmação, o link foi reenviado. Confira a caixa de entrada e o spam.": "Si tu cuenta está esperando confirmación, el enlace fue reenviado. Revisa tu bandeja de entrada y el spam.", "Não consegui reenviar agora. Tente de novo em alguns minutos.": "No se pudo reenviar ahora. Inténtalo de nuevo en unos minutos.", "Nenhum áudio comprado ainda.": "Todavía no compraste ningún audio.", "Baixar": "Descargar", "Não consegui baixar agora. Tente de novo.": "No se pudo descargar ahora. Inténtalo de nuevo.", "Não foi possível criar a conta. Confira os dados e tente de novo.": "No se pudo crear la cuenta. Revisa tus datos e inténtalo de nuevo.", "Confirme seu e-mail": "Confirma tu correo", "Toque no botão para liberar a sua coleção.": "Toca el botón para desbloquear tu colección.", "Confirmar meu e-mail": "Confirmar mi correo", "Abrir minha coleção": "Abrir mi colección", "E-mail já confirmado": "Correo ya confirmado", "A sua coleção já está liberada.": "Tu colección ya está desbloqueada.", "E-mail confirmado ♡": "Correo confirmado ♡", "Bem-vinda! Enviamos um e-mail de boas-vindas para você.": "¡Bienvenida! Te enviamos un correo de bienvenida.", "Link expirado ou já usado": "Enlace vencido o ya usado", "Peça um novo link de confirmação.": "Pide un nuevo enlace de confirmación.", "Se este e-mail tiver uma conta aguardando confirmação, o link foi reenviado.": "Si este correo tiene una cuenta esperando confirmación, el enlace fue reenviado."} };
+const TEXTS = { en: {"Capas": "Covers", "Problemas para baixar ou receber o seu áudio?": "Trouble downloading or receiving your audio?", "Falar comigo no WhatsApp": "Message me on WhatsApp", "Áudios adquiridos": "Purchased audios", "Loja": "Shop", "Minha conta": "My account", "áudio": "audio", "áudios": "audios", "Lista": "List", "Ver detalhes": "View details", "Comprado em": "Purchased on", "Adquirir mais áudios": "Get more audios", "Descrição": "Description", "Benefícios": "Benefits", "Como ouvir": "How to listen", "Modo de visualização": "View mode", "Os detalhes deste áudio ainda não foram cadastrados.": "The details for this audio have not been added yet.", "Capa do áudio": "Audio cover", "Comprar — Pretty Poison": "Buy — Pretty Poison", "Minha coleção — Pretty Poison": "My collection — Pretty Poison", "Coleção": "Collection", "Voltar": "Back", "Comprar": "Buy", "Áudios subliminares": "Subliminal audios", "Seus áudios": "Your audios", "Carregando…": "Loading…", "Primeiro, sua conta": "First, your account", "Crie sua conta para comprar. Seus áudios ficam guardados em": "Create your account to buy. Your audios are kept in", "Minha coleção": "My collection", "Criar conta": "Create account", "Já tenho conta": "I already have an account", "Seus dados": "Your details", "Nome": "Name", "E-mail": "Email", "Gerar Pix": "Generate Pix", "Pay by card · Outside Brazil": "Pay by card · Outside Brazil", "International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.": "International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.", "Pague com Pix": "Pay with Pix", "Pix copia e cola": "Pix copy and paste", "Copiar código Pix": "Copy Pix code", "Aguardando confirmação do pagamento…": "Waiting for payment confirmation…", "Payment": "Payment", "Waiting for payment confirmation…": "Waiting for payment confirmation…", "Try again": "Try again", "Obrigada pela sua compra!": "Thank you for your purchase!", "Seu pagamento foi confirmado.": "Your payment was confirmed.", "Seu áudio já está prontinho para você.": "Your audio is ready for you.", "Disponível por apenas 48h": "Available for 48h only", "Baixe agora e salve o áudio no seu aparelho.": "Download now and save the audio on your device.", "Copiar link desta página": "Copy link to this page", "Guarde esse link para voltar aqui e não compartilhe com ninguém.": "Keep this link to come back here and do not share it with anyone.", "Voltar para a loja": "Back to the shop", "Feito com muito carinho e dedicação por": "Made with lots of love and dedication by", "Sua coleção particular": "Your private collection", "Entrar": "Sign in", "Senha (mínimo 8 caracteres)": "Password (minimum 8 characters)", "Senha": "Password", "Confirmar senha": "Confirm password", "Fechar": "Close", "Mostrar senha": "Show password", "Esconder senha": "Hide password", "Nenhum áudio disponível no momento.": "No audios available right now.", "↓ Baixar meu áudio": "↓ Download my audio", "Válido até": "Valid until", "Downloads restantes": "Downloads left", "de": "of", "Pagamento não concluído. Você pode tentar de novo.": "Payment not completed. You can try again.", "Este pagamento está em análise. Fale com a gente, por favor.": "This payment is under review. Please contact us.", "Este pagamento foi reembolsado ou contestado.": "This payment was refunded or charged back.", "Este pagamento não foi confirmado. Gere um novo pedido, por favor.": "This payment was not confirmed. Please start a new order.", "O prazo exibido deste Pix passou. Se você já pagou, recarregue a página; senão, gere um novo pedido.": "This Pix has expired. If you already paid, reload the page; otherwise, start a new order.", "Este Pix não foi confirmado. Gere um novo pedido para tentar novamente.": "This Pix was not confirmed. Start a new order to try again.", "Código copiado": "Code copied", "Link copiado ♥": "Link copied ♥", "Copie o endereço na barra do navegador": "Copy the address from the browser bar", "Não consegui carregar os produtos.": "Could not load the products.", "As senhas não são iguais. Digite novamente.": "Passwords do not match. Please type them again.", "Conta criada! Enviamos um e-mail para você confirmar. Você já pode comprar agora; seus áudios ficam guardados na coleção depois da confirmação.": "Account created! We sent you an email to confirm. You can buy now; your audios will be kept in your collection after confirmation.", "Não foi possível criar a conta. Confira os dados ou toque em Entrar, se já tiver uma.": "Could not create the account. Check your details or tap Sign in if you already have one.", "E-mail ou senha incorretos.": "Incorrect email or password.", "Confirme seu e-mail pelo link que enviamos para liberar a sua coleção. Você já pode comprar agora.": "Confirm your email using the link we sent to unlock your collection. You can buy now.", "Entrar ou criar conta": "Sign in or create account", "Meus áudios": "My audios", "Sair": "Sign out", "Confirme seu e-mail pelo link que enviamos para liberar os seus áudios aqui.": "Confirm your email using the link we sent to unlock your audios here.", "Reenviar confirmação": "Resend confirmation", "Se a sua conta estiver aguardando confirmação, o link foi reenviado. Confira a caixa de entrada e o spam.": "If your account is waiting for confirmation, the link was resent. Check your inbox and spam folder.", "Não consegui reenviar agora. Tente de novo em alguns minutos.": "Could not resend right now. Please try again in a few minutes.", "Nenhum áudio comprado ainda.": "No audios purchased yet.", "Baixar": "Download", "Não consegui baixar agora. Tente de novo.": "Could not download right now. Please try again.", "Não foi possível criar a conta. Confira os dados e tente de novo.": "Could not create the account. Check your details and try again.", "Confirme seu e-mail": "Confirm your email", "Toque no botão para liberar a sua coleção.": "Tap the button to unlock your collection.", "Confirmar meu e-mail": "Confirm my email", "Abrir minha coleção": "Open my collection", "E-mail já confirmado": "Email already confirmed", "A sua coleção já está liberada.": "Your collection is already unlocked.", "E-mail confirmado ♡": "Email confirmed ♡", "Bem-vinda! Enviamos um e-mail de boas-vindas para você.": "Welcome! We sent you a welcome email.", "Link expirado ou já usado": "Link expired or already used", "Peça um novo link de confirmação.": "Request a new confirmation link.", "Se este e-mail tiver uma conta aguardando confirmação, o link foi reenviado.": "If this email has an account waiting for confirmation, the link was resent."}, es: {"Capas": "Portadas", "Problemas para baixar ou receber o seu áudio?": "¿Problemas para descargar o recibir tu audio?", "Falar comigo no WhatsApp": "Escríbeme por WhatsApp", "Áudios adquiridos": "Audios adquiridos", "Loja": "Tienda", "Minha conta": "Mi cuenta", "áudio": "audio", "áudios": "audios", "Lista": "Lista", "Ver detalhes": "Ver detalles", "Comprado em": "Comprado el", "Adquirir mais áudios": "Adquirir más audios", "Descrição": "Descripción", "Benefícios": "Beneficios", "Como ouvir": "Cómo escuchar", "Modo de visualização": "Modo de visualización", "Os detalhes deste áudio ainda não foram cadastrados.": "Los detalles de este audio aún no fueron agregados.", "Capa do áudio": "Portada del audio", "Comprar — Pretty Poison": "Comprar — Pretty Poison", "Minha coleção — Pretty Poison": "Mi colección — Pretty Poison", "Coleção": "Colección", "Voltar": "Volver", "Comprar": "Comprar", "Áudios subliminares": "Audios subliminales", "Seus áudios": "Tus audios", "Carregando…": "Cargando…", "Primeiro, sua conta": "Primero, tu cuenta", "Crie sua conta para comprar. Seus áudios ficam guardados em": "Crea tu cuenta para comprar. Tus audios quedan guardados en", "Minha coleção": "Mi colección", "Criar conta": "Crear cuenta", "Já tenho conta": "Ya tengo cuenta", "Seus dados": "Tus datos", "Nome": "Nombre", "E-mail": "Correo electrónico", "Gerar Pix": "Generar Pix", "Pay by card · Outside Brazil": "Pagar con tarjeta · Fuera de Brasil", "International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.": "Tarjeta internacional, Apple Pay o Google Pay. Precio en reales; tu moneda local puede mostrarse cuando esté disponible.", "Pague com Pix": "Paga con Pix", "Pix copia e cola": "Pix copiar y pegar", "Copiar código Pix": "Copiar código Pix", "Aguardando confirmação do pagamento…": "Esperando la confirmación del pago…", "Payment": "Pago", "Waiting for payment confirmation…": "Esperando la confirmación del pago…", "Try again": "Intentar de nuevo", "Obrigada pela sua compra!": "¡Gracias por tu compra!", "Seu pagamento foi confirmado.": "Tu pago fue confirmado.", "Seu áudio já está prontinho para você.": "Tu audio ya está listo para ti.", "Disponível por apenas 48h": "Disponible solo por 48h", "Baixe agora e salve o áudio no seu aparelho.": "Descárgalo ahora y guarda el audio en tu dispositivo.", "Copiar link desta página": "Copiar enlace de esta página", "Guarde esse link para voltar aqui e não compartilhe com ninguém.": "Guarda este enlace para volver aquí y no lo compartas con nadie.", "Voltar para a loja": "Volver a la tienda", "Feito com muito carinho e dedicação por": "Hecho con mucho cariño y dedicación por", "Sua coleção particular": "Tu colección particular", "Entrar": "Entrar", "Senha (mínimo 8 caracteres)": "Contraseña (mínimo 8 caracteres)", "Senha": "Contraseña", "Confirmar senha": "Confirmar contraseña", "Fechar": "Cerrar", "Mostrar senha": "Mostrar contraseña", "Esconder senha": "Ocultar contraseña", "Nenhum áudio disponível no momento.": "No hay audios disponibles por ahora.", "↓ Baixar meu áudio": "↓ Descargar mi audio", "Válido até": "Válido hasta", "Downloads restantes": "Descargas restantes", "de": "de", "Pagamento não concluído. Você pode tentar de novo.": "Pago no completado. Puedes intentarlo de nuevo.", "Este pagamento está em análise. Fale com a gente, por favor.": "Este pago está en revisión. Escríbenos, por favor.", "Este pagamento foi reembolsado ou contestado.": "Este pago fue reembolsado o disputado.", "Este pagamento não foi confirmado. Gere um novo pedido, por favor.": "Este pago no fue confirmado. Haz un nuevo pedido, por favor.", "O prazo exibido deste Pix passou. Se você já pagou, recarregue a página; senão, gere um novo pedido.": "Este Pix venció. Si ya pagaste, recarga la página; si no, haz un nuevo pedido.", "Este Pix não foi confirmado. Gere um novo pedido para tentar novamente.": "Este Pix no fue confirmado. Haz un nuevo pedido para intentarlo de nuevo.", "Código copiado": "Código copiado", "Link copiado ♥": "Enlace copiado ♥", "Copie o endereço na barra do navegador": "Copia la dirección de la barra del navegador", "Não consegui carregar os produtos.": "No se pudieron cargar los productos.", "As senhas não são iguais. Digite novamente.": "Las contraseñas no coinciden. Escríbelas de nuevo.", "Conta criada! Enviamos um e-mail para você confirmar. Você já pode comprar agora; seus áudios ficam guardados na coleção depois da confirmação.": "¡Cuenta creada! Te enviamos un correo para confirmar. Ya puedes comprar; tus audios quedarán guardados en tu colección después de la confirmación.", "Não foi possível criar a conta. Confira os dados ou toque em Entrar, se já tiver uma.": "No se pudo crear la cuenta. Revisa tus datos o toca Entrar si ya tienes una.", "E-mail ou senha incorretos.": "Correo o contraseña incorrectos.", "Confirme seu e-mail pelo link que enviamos para liberar a sua coleção. Você já pode comprar agora.": "Confirma tu correo con el enlace que te enviamos para desbloquear tu colección. Ya puedes comprar.", "Entrar ou criar conta": "Entrar o crear cuenta", "Meus áudios": "Mis audios", "Sair": "Salir", "Confirme seu e-mail pelo link que enviamos para liberar os seus áudios aqui.": "Confirma tu correo con el enlace que te enviamos para desbloquear tus audios aquí.", "Reenviar confirmação": "Reenviar confirmación", "Se a sua conta estiver aguardando confirmação, o link foi reenviado. Confira a caixa de entrada e o spam.": "Si tu cuenta está esperando confirmación, el enlace fue reenviado. Revisa tu bandeja de entrada y el spam.", "Não consegui reenviar agora. Tente de novo em alguns minutos.": "No se pudo reenviar ahora. Inténtalo de nuevo en unos minutos.", "Nenhum áudio comprado ainda.": "Todavía no compraste ningún audio.", "Baixar": "Descargar", "Não consegui baixar agora. Tente de novo.": "No se pudo descargar ahora. Inténtalo de nuevo.", "Não foi possível criar a conta. Confira os dados e tente de novo.": "No se pudo crear la cuenta. Revisa tus datos e inténtalo de nuevo.", "Confirme seu e-mail": "Confirma tu correo", "Toque no botão para liberar a sua coleção.": "Toca el botón para desbloquear tu colección.", "Confirmar meu e-mail": "Confirmar mi correo", "Abrir minha coleção": "Abrir mi colección", "E-mail já confirmado": "Correo ya confirmado", "A sua coleção já está liberada.": "Tu colección ya está desbloqueada.", "E-mail confirmado ♡": "Correo confirmado ♡", "Bem-vinda! Enviamos um e-mail de boas-vindas para você.": "¡Bienvenida! Te enviamos un correo de bienvenida.", "Link expirado ou já usado": "Enlace vencido o ya usado", "Peça um novo link de confirmação.": "Pide un nuevo enlace de confirmación.", "Se este e-mail tiver uma conta aguardando confirmação, o link foi reenviado.": "Si este correo tiene una cuenta esperando confirmación, el enlace fue reenviado."} };
 const t = (pt) => (TEXTS[LANG] && TEXTS[LANG][pt]) || pt;
 (function translatePage() {
   if (LANG === 'pt') return;
@@ -108,8 +260,180 @@ function setMode(next) {
 
 function showAuth() {
   $('collectionCard').hidden = true;
+  $('acct').hidden = true;
+  closeAcct();
   $('openAuth').hidden = false;
   if (!$('loginBox').open) $('loginBox').showModal();
+}
+
+// ===== Biblioteca: capas / lista, detalhes e download =====
+const VIEW_KEY = 'pp_colecao_view';
+let view = 'covers';
+try { if (localStorage.getItem(VIEW_KEY) === 'list') view = 'list'; } catch {}
+
+function setView(next, save = true) {
+  view = next === 'list' ? 'list' : 'covers';
+  $('items').dataset.view = view;
+  for (const b of $('viewSwitch').querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', String(b.dataset.view === view));
+  }
+  if (save) { try { localStorage.setItem(VIEW_KEY, view); } catch {} }
+}
+$('viewSwitch').addEventListener('click', (event) => {
+  const b = event.target.closest('button[data-view]');
+  if (b) setView(b.dataset.view);
+});
+
+// Capa oficial; sem capa (ou se a imagem falhar) aparece a marca da loja.
+function buildCover(item, forModal = false) {
+  const box = document.createElement('div');
+  box.className = 'lib-cover';
+  const fallback = () => {
+    box.replaceChildren();
+    const mark = document.createElement('span');
+    mark.className = 'mark';
+    mark.setAttribute('aria-hidden', 'true');
+    box.append(mark);
+  };
+  if (!item.coverUrl) { fallback(); return box; }
+  const img = document.createElement('img');
+  img.src = item.coverUrl;
+  img.alt = `${t('Capa do áudio')} ${item.name}`;
+  img.decoding = 'async';
+  if (!forModal) img.loading = 'lazy';
+  img.addEventListener('error', fallback, { once: true });
+  box.append(img);
+  return box;
+}
+
+function fillCover(box, item) {
+  box.replaceChildren(...buildCover(item, true).childNodes);
+}
+
+function section(title, content) {
+  const sec = document.createElement('section');
+  sec.className = 'lib-sec';
+  const h = document.createElement('h3');
+  h.textContent = title;
+  sec.append(h, content);
+  return sec;
+}
+
+function closeAcct(focus = false) {
+  $('acctMenu').hidden = true;
+  $('acctBtn').setAttribute('aria-expanded', 'false');
+  if (focus) $('acctBtn').focus();
+}
+$('acctBtn').addEventListener('click', () => {
+  const open = $('acctMenu').hidden;
+  $('acctMenu').hidden = !open;
+  $('acctBtn').setAttribute('aria-expanded', String(open));
+  if (open) $('logout').focus();
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('#acct')) closeAcct(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('acctMenu').hidden) closeAcct(true); });
+
+const WHATSAPP = '5511932716435';
+function helpUrl() {
+  const email = $('accountEmail').textContent.trim();
+  const msg = `Olá! Preciso de ajuda com o meu áudio da Pretty Poison.${email ? ` Meu e-mail na conta: ${email}` : ''}`;
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+function showDownloadError() {
+  const box = $('collectionError');
+  box.textContent = `${t('Não consegui baixar agora. Tente de novo.')} `;
+  const a = document.createElement('a');
+  a.href = helpUrl(); a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = t('Falar comigo no WhatsApp');
+  box.append(a);
+}
+let lastOpener = null;
+function openDetails(item, opener) {
+  lastOpener = opener;
+  fillCover($('detailCover'), item);
+  $('detailTitle').textContent = item.name;
+  const body = $('detailBody');
+  body.replaceChildren();
+  if (item.description) {
+    const p = document.createElement('p');
+    p.textContent = item.description;
+    body.append(section(t('Descrição'), p));
+  }
+  if (item.benefits?.length) {
+    const ul = document.createElement('ul');
+    for (const text of item.benefits) {
+      const li = document.createElement('li');
+      li.textContent = text;
+      ul.append(li);
+    }
+    body.append(section(t('Benefícios'), ul));
+  }
+  if (item.usage) {
+    const p = document.createElement('p');
+    p.textContent = item.usage;
+    body.append(section(t('Como ouvir'), p));
+  }
+  if (!body.children.length) {
+    const p = document.createElement('p');
+    p.textContent = t('Os detalhes deste áudio ainda não foram cadastrados.');
+    body.append(section(t('Descrição'), p));
+  }
+  document.documentElement.classList.add('lib-lock');
+  $('detailBox').showModal();
+  $('detailBox').querySelector('.lib-detail-scroll').scrollTop = 0;
+  $('detailTitle').focus({ preventScroll: true });
+}
+function closeDetails() { if ($('detailBox').open) $('detailBox').close(); }
+$('detailClose').addEventListener('click', closeDetails);
+$('detailX').addEventListener('click', closeDetails);
+$('detailBox').addEventListener('click', (event) => { if (event.target === $('detailBox')) closeDetails(); });
+$('detailBox').addEventListener('close', () => {
+  document.documentElement.classList.remove('lib-lock');
+  lastOpener?.focus?.({ preventScroll: true });
+});
+
+function buildItem(item) {
+  const card = document.createElement('article');
+  card.className = 'lib-item';
+  const info = document.createElement('div');
+  info.className = 'lib-info';
+  const name = document.createElement('h3');
+  name.textContent = item.name;
+  const date = document.createElement('small');
+  date.textContent = `${t('Comprado em')} ${new Date(item.paidAt).toLocaleDateString(LOCALE)}`;
+  info.append(name, date);
+
+  const actions = document.createElement('div');
+  actions.className = 'lib-actions';
+  const details = document.createElement('button');
+  details.className = 'btn glassbtn';
+  details.type = 'button';
+  details.textContent = t('Ver detalhes');
+  details.setAttribute('aria-label', `${t('Ver detalhes')}: ${item.name}`);
+  details.addEventListener('click', () => openDetails(item, details));
+  const button = document.createElement('button');
+  button.className = 'btn';
+  button.type = 'button';
+  button.textContent = t('Baixar');
+  button.setAttribute('aria-label', `${t('Baixar')}: ${item.name}`);
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    $('collectionError').textContent = '';
+    try {
+      const download = await api('/api/account?action=download', {
+        method: 'POST',
+        body: JSON.stringify({ orderId: item.orderId, productId: item.productId }),
+      });
+      location.href = download.url;
+    } catch {
+      showDownloadError();
+    } finally {
+      button.disabled = false;
+    }
+  });
+  actions.append(details, button);
+  card.append(buildCover(item), info, actions);
+  return card;
 }
 
 async function loadCollection() {
@@ -118,7 +442,13 @@ async function loadCollection() {
   $('openAuth').hidden = true;
   $('collectionCard').hidden = false;
   $('accountEmail').textContent = data.account.email;
+  $('helpBtn').href = helpUrl();
+  $('acctMail').textContent = data.account.email;
+  $('acctBtn').textContent = (data.account.name || data.account.email || '?').trim().charAt(0);
+  $('acct').hidden = false;
   const box = $('items');
+  $('viewSwitch').hidden = true;
+  $('libCount').hidden = true;
   if (!data.account.emailVerified) {
     box.innerHTML = '';
     const aviso = document.createElement('p');
@@ -140,38 +470,19 @@ async function loadCollection() {
     box.append(aviso, reenviar);
     return;
   }
-  box.innerHTML = data.items.length ? '' : t('Nenhum áudio comprado ainda.');
-  for (const item of data.items) {
-    const row = document.createElement('div');
-    row.className = 'item';
-    const text = document.createElement('div');
-    const name = document.createElement('strong');
-    name.textContent = item.name;
-    const date = document.createElement('small');
-    date.textContent = new Date(item.paidAt).toLocaleDateString(LOCALE);
-    text.append(name, date);
-    const button = document.createElement('button');
-    button.className = 'btn';
-    button.type = 'button';
-    button.textContent = t('Baixar');
-    button.addEventListener('click', async () => {
-      button.disabled = true;
-      $('collectionError').textContent = '';
-      try {
-        const download = await api('/api/account?action=download', {
-          method: 'POST',
-          body: JSON.stringify({ orderId: item.orderId, productId: item.productId }),
-        });
-        location.href = download.url;
-      } catch {
-        $('collectionError').textContent = t('Não consegui baixar agora. Tente de novo.');
-      } finally {
-        button.disabled = false;
-      }
-    });
-    row.append(text, button);
-    box.append(row);
+  box.replaceChildren();
+  if (!data.items.length) {
+    const vazio = document.createElement('p');
+    vazio.className = 'muted';
+    vazio.textContent = t('Nenhum áudio comprado ainda.');
+    box.append(vazio);
+    return;
   }
+  setView(view, false);
+  $('viewSwitch').hidden = false;
+  $('libCount').textContent = `${data.items.length} ${t(data.items.length === 1 ? 'áudio' : 'áudios')}`;
+  $('libCount').hidden = false;
+  for (const item of data.items) box.append(buildItem(item));
 }
 
 $('tabLogin').addEventListener('click', () => setMode('login'));
