@@ -3311,5 +3311,17 @@ html body .wrap .topbar .nav .burger#burger[aria-expanded="true"] span:nth-child
 html body .btns .btn{padding:8px 10px!important;font-size:.82rem!important;min-height:38px!important}
 @media (max-width:720px){html body .btns .btn{padding:7px 6px!important;font-size:.74rem!important;min-height:34px!important}}
 </style>
+<style>
+/* Fale comigo aparece ao deslizar para baixo */
+html body a.zapfab.zap-aberto{gap:9px!important;padding:0 20px 0 17px!important}
+html body a.zapfab.zap-aberto .zaplbl{max-width:120px!important;opacity:1!important}
+</style>
+<script>
+(function(){var last=window.scrollY||0,ticking=false;
+function upd(){var y=window.scrollY||0;var z=document.querySelector('a.zapfab');
+ if(z){if(y>last+4&&y>80)z.classList.add('zap-aberto');else if(y<last-4||y<=80)z.classList.remove('zap-aberto');}
+ last=y;ticking=false;}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});})();
+</script>
 </body>
 </html>
