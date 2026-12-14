@@ -183,10 +183,23 @@ html body .wrap .topbar .nav{box-sizing:border-box;max-width:100%}
   html body #loginBox .abas{max-width:460px;margin-left:auto;margin-right:auto}
 }
 </style>
+<style>
+/* Coleção: logo no centro, Voltar à esquerda, Loja à direita */
+html body .wrap .topbar .nav-centro{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px}
+html body .wrap .topbar .nav-centro .logo{position:absolute;left:50%;transform:translateX(-50%);justify-content:center}
+html body .wrap .topbar .nav-centro .btn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+html body .wrap .topbar .nav-centro .nav-direita{display:flex;align-items:center;gap:8px}
+html body .wrap .topbar .nav-centro .nav-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){
+  html body .wrap .topbar .nav-centro{padding:8px 10px}
+  html body .wrap .topbar .nav-centro .btn{padding:8px 12px;font-size:.82rem}
+  html body .wrap .topbar .nav-centro .logo-name{font-size:1.05rem!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</a><a class="btn glassbtn" id="navShop" href="/#catalogo"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg>Loja</a><div class="acct" id="acct" hidden><button class="acct-btn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Minha conta"></button><div class="acct-menu" id="acctMenu" hidden><p class="acct-mail" id="acctMail"></p><button class="acct-out" id="logout" type="button">Sair</button></div></div></div></nav></header>
+  <header class="topbar"><nav class="nav glass nav-centro"><a class="btn glassbtn nav-voltar" href="/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</a><a class="logo" href="/"><span class="logo-name">Pretty Poison</span></a><div class="nav-direita"><a class="btn glassbtn" id="navShop" href="/#catalogo"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg>Loja</a><div class="acct" id="acct" hidden><button class="acct-btn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Minha conta"></button><div class="acct-menu" id="acctMenu" hidden><p class="acct-mail" id="acctMail"></p><button class="acct-out" id="logout" type="button">Sair</button></div></div></div></nav></header>
   <span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span>
   <main>
     <section class="card auth-welcome" id="authWelcome" hidden>
