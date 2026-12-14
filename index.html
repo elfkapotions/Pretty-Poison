@@ -3140,6 +3140,14 @@ html body #modal .box{position:relative}
 html body #modal .mprice{margin:6px 0 0;font:700 1.25rem Poppins,system-ui,sans-serif;color:#b8326b}
 html body #modal .mx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,214,230,.75));box-shadow:0 6px 16px rgba(214,90,140,.28);color:#8a2c57;font:600 1.15rem/1 Poppins,system-ui,sans-serif;cursor:pointer}
 html body section[id]{scroll-margin-top:96px}
+/* combos alinhados: preço e botão sempre na mesma altura nos 3 cards */
+html body .wrap #combos .combos{align-items:stretch}
+html body .wrap #combos .combo2{height:100%;box-sizing:border-box}
+html body .wrap #combos .combo2 .invest{margin-top:auto}
+@media (min-width:721px){
+  html body .wrap #combos .combo2 .desc{min-height:2.6em}
+  html body .wrap #combos .combo2 h3{min-height:1.1em}
+}
 </style>
 <script>
 (function(){
