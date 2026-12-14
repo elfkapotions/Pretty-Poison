@@ -1762,6 +1762,7 @@ $("#grid").innerHTML = P.map(function(x,i){
   '<div class="btns"><button class="btn glassbtn" data-open="'+i+'" data-tab="d">Ver detalhes</button><button class="btn" data-add="'+i+'">+ Carrinho</button></div></article>';
 }).join("");
 
+if(filtro === "Todos" && window.__readyCardsHTML){ $("#grid").insertAdjacentHTML("afterbegin", window.__readyCardsHTML); }
 if(!$("#grid").innerHTML.trim()){ $("#grid").innerHTML = '<p class="vazio">Ainda não há áudios nesta categoria. Volte em breve.</p>'; }
 document.querySelectorAll("#cats .chip").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.cat === filtro); });
 }
@@ -1959,14 +1960,18 @@ desenharCarrinho();
     var produtos = (data && data.products || []).filter(function(p){ return p && p.id && p.active !== false; });
     if(!produtos.length) return;
     produtos.forEach(function(p){ registrarPronto(p.id, p.name, (Number(p.priceCents) || 0) / 100, "", p); });
-    grid.innerHTML = produtos.map(function(p){
+    window.__readyCardsHTML = produtos.map(function(p){
       var preco = (Number(p.priceCents) || 0) / 100;
       return '<article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div>' +
         '<div class="info"><h3>'+esc(p.name)+'</h3><span class="price">'+brl(preco)+'</span></div>' +
         '<div class="btns"><button class="btn glassbtn" type="button" data-open-ready="'+esc(p.id)+'" data-tab="d">Ver detalhes</button>' +
         '<button class="btn" type="button" data-add-id="'+esc(p.id)+'">+ Carrinho</button></div></article>';
     }).join("");
-    box.hidden = false;
+    // Mesma grade dos demais áudios: fileiras de 3 alinhadas no PC.
+    if(typeof filtro === "undefined" || filtro === "Todos"){
+      document.querySelector("#grid").insertAdjacentHTML("afterbegin", window.__readyCardsHTML);
+    }
+    box.hidden = true;
     desenharCarrinho();
   }).catch(function(){ /* catálogo visual continua */ });
 })();
