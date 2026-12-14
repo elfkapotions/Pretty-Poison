@@ -3190,6 +3190,10 @@ html body #cart .cinfo small{display:block;margin-top:2px;color:#9a5a76}
 html body #cart .cpreco{flex:none;font-weight:700;color:#b43f78;white-space:nowrap}
 html body #cart .crm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(209,77,134,.35);background:rgba(255,255,255,.9);color:#b43f78;font-size:1.05rem;line-height:1;cursor:pointer}
 html body #cart .crm:hover{background:#ffe4ee}
+/* Barra de cima no celular: mesmo contorno leve em todos os botões, inclusive Menu */
+@media (max-width:720px){
+  html body .wrap .topbar .nav .btn.share,html body .wrap .topbar .nav .burger,html body .wrap .topbar .nav .btn.ctop,html body .wrap .topbar .nav .userbtn{border:1px solid rgba(209,77,134,.38)!important;box-shadow:inset 0 1.5px 0 #fff,0 6px 16px rgba(214,90,140,.2)!important}
+}
 @media (max-width:720px){
   html body #cart .citem{gap:11px;padding:10px 12px;border-radius:20px}
   html body #cart .ccover{width:52px;height:52px;border-radius:15px}
