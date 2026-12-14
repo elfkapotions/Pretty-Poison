@@ -1385,6 +1385,24 @@ html body .wrap .topbar .nav .userbtn svg{width:18px;height:18px;flex:none;fill:
 html body .btns .btn{padding:10px 12px!important;font-size:.88rem!important;min-height:44px!important}
 @media (max-width:720px){html body .btns .btn{padding:9px 8px!important;font-size:.8rem!important;min-height:40px!important}}
 </style>
+<style>
+/* Barra: Menu · idioma · Pretty Poison · bonequinho · carrinho */
+html body .wrap .topbar .nav{position:relative;display:flex;align-items:center;gap:8px}
+html body .wrap .topbar .nav .links{display:contents}
+html body .wrap .topbar .nav .navlinks,html body .wrap .topbar .nav .link,html body .wrap .topbar .nav .share.zap{display:none!important}
+html body .wrap .topbar .nav .burger{order:1;display:block!important}
+html body .wrap .topbar .nav #share{order:2}
+html body .wrap .topbar .nav .logo{order:3;position:absolute;left:50%;transform:translateX(-50%)}
+html body .wrap .topbar .nav .userbtn{order:4;margin-left:auto}
+html body .wrap .topbar .nav .ctop{order:5}
+@media (max-width:640px){
+  html body .wrap .topbar .nav{gap:5px}
+  html body .wrap .topbar .nav .logo{position:static;transform:none;flex:1;justify-content:center;min-width:0}
+  html body .wrap .topbar .nav .logo-name{font-size:.98rem!important;white-space:nowrap}
+  html body .wrap .topbar .nav .userbtn{margin-left:0}
+  html body .wrap .topbar .nav .ctop-lbl,html body .wrap .topbar .nav .ulbl{display:none}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
