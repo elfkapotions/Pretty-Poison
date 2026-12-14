@@ -3286,5 +3286,16 @@ html body .wrap .topbar .nav .userbtn .ulbl{display:inline!important}
   html body .wrap .topbar .nav .btn.ctop{width:40px!important;min-width:40px!important;height:38px!important;padding:0!important;flex:none!important}
 }
 </style>
+<style>
+/* Botões da barra todos do mesmo tamanho */
+html body .wrap .topbar .nav :is(.burger#burger,#share,.userbtn#userBtn,.btn.ctop){height:40px!important;min-height:40px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+html body .wrap .topbar .nav .burger#burger{width:40px!important;min-width:40px!important}
+html body .wrap .topbar .nav #share{min-width:44px!important;padding:0 10px!important}
+html body .wrap .topbar .nav .btn.ctop{min-width:44px!important}
+@media (max-width:720px){
+  html body .wrap .topbar .nav :is(.burger#burger,#share,.userbtn#userBtn,.btn.ctop){height:38px!important;min-height:38px!important}
+  html body .wrap .topbar .nav .burger#burger{width:38px!important;min-width:38px!important}
+}
+</style>
 </body>
 </html>
