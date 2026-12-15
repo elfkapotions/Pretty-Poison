@@ -716,5 +716,35 @@ for (const input of document.querySelectorAll('#loginBox input[type=password]'))
   trocar(false);
 }
 </script>
+<style>
+/* Escolha de pagamento intuitiva */
+.pp-payq{font-weight:700;text-align:center;margin:20px 0 10px;color:#5b2140}
+.pp-payopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 auto 16px;max-width:520px}
+.pp-payopt{border:2px solid rgba(209,77,134,.35);background:rgba(255,255,255,.65);border-radius:20px;padding:14px 10px;cursor:pointer;font:inherit;color:#3d1228;text-align:center;transition:all .25s ease}
+.pp-payopt b{display:block;font-size:1rem}
+.pp-payopt small{opacity:.75}
+.pp-payopt.sel{border-color:#d14d86;background:#fff;box-shadow:0 10px 24px rgba(209,77,134,.25)}
+#stripeOption{border-top:0!important;padding-top:0!important;margin-top:0!important}
+</style>
+<script>
+(function(){
+ var pay=document.getElementById('pay'),stripe=document.getElementById('stripeOption');
+ if(!pay||!stripe)return;
+ var lang=(localStorage.getItem('pp_lang')||navigator.language||'pt').slice(0,2);
+ var T={pt:['Como você quer pagar?','Pix','Brasil','Cartão','Fora do Brasil'],en:['How would you like to pay?','Pix','Brazil','Card','Outside Brazil'],es:['¿Cómo quieres pagar?','Pix','Brasil','Tarjeta','Fuera de Brasil']}[lang]||['Como você quer pagar?','Pix','Brasil','Cartão','Fora do Brasil'];
+ var selo=pay.nextElementSibling;
+ var pixPanel=document.createElement('div');pixPanel.id='pixPanel';
+ pay.parentNode.insertBefore(pixPanel,pay);pixPanel.appendChild(pay);if(selo&&selo.classList.contains('selo-pix'))pixPanel.appendChild(selo);
+ var q=document.createElement('p');q.className='pp-payq';q.textContent=T[0];
+ var opts=document.createElement('div');opts.className='pp-payopts';
+ opts.innerHTML='<button type="button" class="pp-payopt sel" data-m="pix"><b>'+T[1]+'</b><small>'+T[2]+'</small></button><button type="button" class="pp-payopt" data-m="card"><b>'+T[3]+'</b><small>'+T[4]+'</small></button>';
+ pixPanel.parentNode.insertBefore(q,pixPanel);pixPanel.parentNode.insertBefore(opts,pixPanel);
+ stripe.hidden=true;
+ opts.addEventListener('click',function(e){var b=e.target.closest('.pp-payopt');if(!b)return;
+  opts.querySelectorAll('.pp-payopt').forEach(function(x){x.classList.toggle('sel',x===b);});
+  var card=b.dataset.m==='card';pixPanel.hidden=card;stripe.hidden=!card;});
+ new MutationObserver(function(){if(stripe.hidden&&opts.querySelector('[data-m=card]').classList.contains('sel'))return;}).observe(stripe,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
 </body>
 </html>
