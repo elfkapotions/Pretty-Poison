@@ -2317,5 +2317,18 @@ html body footer::after,html body .wrap footer::after{
   mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 18%,#000 40%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%),linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 12%,#000 30%,#000 70%,rgba(0,0,0,.4) 88%,transparent 100%)!important;
   -webkit-mask-composite:source-in!important;mask-composite:intersect!important}
 </style>
+<style id="pp-onca-suave">
+/* ===== oncinha bem suave, para não atrapalhar a leitura ===== */
+:root{--onca-tela:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.04) 6%,rgba(0,0,0,.14) 14%,rgba(0,0,0,.34) 24%,rgba(0,0,0,.62) 34%,rgba(0,0,0,.88) 44%,#000 52%,#000 62%,rgba(0,0,0,.8) 74%,rgba(0,0,0,.4) 86%,rgba(0,0,0,.1) 95%,transparent 100%)}
+/* início (frase principal) e carrinho: tela toda, opacidade baixa */
+html body .wrap .hero::before,html body .wrap .lib-title::before{
+  opacity:.14!important;
+  -webkit-mask-image:var(--onca-tela)!important;mask-image:var(--onca-tela)!important}
+/* títulos das seções */
+html body .wrap .onca-title::before{opacity:.12!important}
+html body .wrap #sobre .onca-title::before{opacity:.09!important}
+/* rodapé */
+html body footer::after,html body .wrap footer::after{opacity:.16!important}
+</style>
 </body>
 </html>

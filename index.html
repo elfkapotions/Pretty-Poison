@@ -4038,5 +4038,47 @@ html body footer::after,html body .wrap footer::after{
   mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 18%,#000 40%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%),linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 12%,#000 30%,#000 70%,rgba(0,0,0,.4) 88%,transparent 100%)!important;
   -webkit-mask-composite:source-in!important;mask-composite:intersect!important}
 </style>
+<style id="pp-ajustes-extra">
+/* sem cardzinhos brancos sob os títulos: vira texto simples, separado por · */
+html body .wrap .sec-facts{gap:6px 0!important;flex-direction:column!important;align-items:center!important}
+html body .wrap .sec-facts li{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;padding:0!important;font-size:.88rem!important;font-weight:500!important;color:var(--deep,#8f2652)!important}
+/* setinhas na barra de categorias de áudios */
+.cats-wrap{position:relative;width:fit-content;max-width:100%;margin:0 auto 26px}
+html body .wrap .cats-wrap>#cats{margin:0!important;max-width:100%}
+.cats-wrap .cats-arrow{position:absolute;top:1px;bottom:1px;width:44px;border:0;padding:0;z-index:2;cursor:pointer;color:var(--pp-deep,#a8426f);font:600 26px/1 system-ui;display:flex;align-items:center;-webkit-tap-highlight-color:transparent;animation:catsNudge 1.2s ease-in-out infinite}
+.cats-wrap .cats-arrow.r{right:1px;justify-content:flex-end;padding-right:12px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(255,250,252,0),rgba(255,250,252,.96) 55%)}
+.cats-wrap .cats-arrow.l{left:1px;justify-content:flex-start;padding-left:12px;border-radius:999px 0 0 999px;background:linear-gradient(270deg,rgba(255,250,252,0),rgba(255,250,252,.96) 55%);animation-name:catsNudgeL}
+.cats-wrap .cats-arrow[hidden]{display:none}
+@keyframes catsNudge{50%{transform:translateX(4px)}}
+@keyframes catsNudgeL{50%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.cats-wrap .cats-arrow{animation:none}}
+</style>
+<script>
+(function(){
+  var n=document.getElementById('cats');if(!n||n.parentNode.classList.contains('cats-wrap'))return;
+  var w=document.createElement('div');w.className='cats-wrap';n.parentNode.insertBefore(w,n);w.appendChild(n);
+  function mk(c,t,l,d){var b=document.createElement('button');b.type='button';b.className='cats-arrow '+c;b.textContent=t;b.setAttribute('aria-label',l);
+    b.onclick=function(){n.scrollBy({left:d*n.clientWidth*.6,behavior:'smooth'})};w.appendChild(b);return b}
+  var r=mk('r','\u203A','Ver mais categorias',1),l=mk('l','\u2039','Voltar categorias',-1);
+  function up(){var max=n.scrollWidth-n.clientWidth;var tem=max>4;r.hidden=!tem||n.scrollLeft>=max-4;l.hidden=!tem||n.scrollLeft<=4}
+  n.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);addEventListener('load',up);
+  new MutationObserver(up).observe(n,{subtree:true,childList:true,characterData:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(up);
+  up();
+})();
+</script>
+<style id="pp-onca-suave">
+/* ===== oncinha bem suave, para não atrapalhar a leitura ===== */
+:root{--onca-tela:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.04) 6%,rgba(0,0,0,.14) 14%,rgba(0,0,0,.34) 24%,rgba(0,0,0,.62) 34%,rgba(0,0,0,.88) 44%,#000 52%,#000 62%,rgba(0,0,0,.8) 74%,rgba(0,0,0,.4) 86%,rgba(0,0,0,.1) 95%,transparent 100%)}
+/* início (frase principal) e carrinho: tela toda, opacidade baixa */
+html body .wrap .hero::before,html body .wrap .lib-title::before{
+  opacity:.14!important;
+  -webkit-mask-image:var(--onca-tela)!important;mask-image:var(--onca-tela)!important}
+/* títulos das seções */
+html body .wrap .onca-title::before{opacity:.12!important}
+html body .wrap #sobre .onca-title::before{opacity:.09!important}
+/* rodapé */
+html body footer::after,html body .wrap footer::after{opacity:.16!important}
+</style>
 </body>
 </html>
