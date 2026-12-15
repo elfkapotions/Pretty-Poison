@@ -774,5 +774,16 @@ html body #stripeOption .muted{text-align:center;margin-top:12px}
 /* Símbolo Pix do botão limpo e menor */
 html body #pay svg{width:18px!important;height:18px!important;stroke:none!important;fill:#fff!important}
 </style>
+<script>
+/* Selo de segurança no pagamento gringo */
+(function(){
+ var opt=document.getElementById('stripeOption');if(!opt)return;
+ var lang=(localStorage.getItem('pp_lang')||navigator.language||'pt').slice(0,2);
+ var T={pt:['Pagamento seguro','processado pela Stripe'],en:['Secure payment','processed by Stripe'],es:['Pago seguro','procesado por Stripe']}[lang]||['Secure payment','processed by Stripe'];
+ var d=document.createElement('div');d.className='selo-pix';
+ d.innerHTML='<span class="selo-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>'+T[0]+'</b><small>'+T[1]+'</small></span>';
+ opt.appendChild(d);
+})();
+</script>
 </body>
 </html>
