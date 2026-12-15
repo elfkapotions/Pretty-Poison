@@ -746,5 +746,10 @@ for (const input of document.querySelectorAll('#loginBox input[type=password]'))
  new MutationObserver(function(){var card=opts.querySelector('[data-m=card]').classList.contains('sel');if(!card&&!stripe.hidden)stripe.hidden=true;}).observe(stripe,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
+<style>
+/* Pay by card grande e intuitivo */
+html body #payStripe{background:linear-gradient(180deg,#4a3f45,#171210)!important;color:#fff!important;border:0!important;padding:18px 22px!important;font-size:1.08rem!important;font-weight:800!important;min-height:62px!important;box-shadow:0 16px 32px rgba(23,18,16,.28)!important}
+html body #stripeOption .muted{text-align:center;margin-top:12px}
+</style>
 </body>
 </html>
