@@ -3262,7 +3262,8 @@ html body .wrap .topbar .nav .ctop{order:5!important}
 <style>
 /* Menu só símbolo, bonequinho com Entrar */
 html body .wrap .topbar .nav .burger#burger{width:40px!important;min-width:40px!important;height:40px!important;border-radius:50%!important;padding:0!important;justify-content:center!important}
-html body .wrap .topbar .nav .burger#burger .burger-lbl{display:none!important}
+@media (max-width:720px){html body .wrap .topbar .nav .burger#burger .burger-lbl{display:none!important}}
+@media (min-width:721px){html body .wrap .topbar .nav .burger#burger{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important}html body .wrap .topbar .nav .burger#burger .burger-lbl{display:block!important}}
 html body .wrap .topbar .nav .burger#burger span{left:12px!important;width:16px!important}
 html body .wrap .topbar .nav .userbtn .ulbl{display:inline!important}
 @media (max-width:640px){html body .wrap .topbar .nav .userbtn .ulbl{display:inline!important;font-size:.78rem}}
