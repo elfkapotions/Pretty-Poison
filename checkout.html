@@ -253,7 +253,7 @@ html body .wrap .topbar .nav-centro .btn{background:rgba(255,255,255,.55)!import
     <p class="pp-sub">Quase lá! Confira e gere o seu Pix.</p>
     <label>Nome <input id="name" type="text" autocomplete="name" required></label>
     <label>E-mail <input id="email" type="email" autocomplete="email" required></label>
-    <button class="btn block" id="pay" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><span id="payLabel">Gerar Pix</span></button>
+    <button class="btn block" id="pay" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" stroke="none" style="stroke:none" aria-hidden="true"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><span id="payLabel">Gerar Pix</span></button>
     <div class="selo-pix"><span class="selo-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Pix seguro</b><small>aprovado pelo Mercado Pago</small></span></div>
     <div id="stripeOption" hidden>
       <button class="btn glassbtn block" id="payStripe" type="button">Pay by card · Outside Brazil</button>
@@ -770,5 +770,9 @@ html body #stripeOption .muted{text-align:center;margin-top:12px}
  if(note&&lang!=='pt')note.textContent+=lang==='es'?' El valor es aproximado; el importe final se muestra en la siguiente pantalla.':' Amount is approximate; the final amount is shown on the next screen.';
 })();
 </script>
+<style>
+/* Símbolo Pix do botão limpo e menor */
+html body #pay svg{width:18px!important;height:18px!important;stroke:none!important;fill:#fff!important}
+</style>
 </body>
 </html>
