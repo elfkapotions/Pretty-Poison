@@ -2237,5 +2237,13 @@ html body #pay svg{width:18px!important;height:18px!important;stroke:none!import
  if(note)note.textContent=lang==='pt'?'Aceitamos cartões internacionais, Apple Pay e Google Pay. Os pagamentos são feitos em reais (BRL), e o valor convertido para sua moeda pode variar.':lang==='es'?'Aceptamos tarjetas internacionales, Apple Pay y Google Pay. Los pagos se realizan en reales brasileños (BRL), y el importe convertido a tu moneda puede variar.':'We accept international cards, Apple Pay and Google Pay. Payments are made in Brazilian reais (BRL), and the amount converted to your currency may vary.';
 })();
 </script>
-<style>html body .wrap main :is(#catalogCard,#buyerCard,#pixCard,#accountCard,#stripeCard){overflow:visible!important}</style></body>
+<style>html body .wrap main :is(#catalogCard,#buyerCard,#pixCard,#accountCard,#stripeCard){overflow:visible!important}</style><style id="pp-fix-final">
+/* ===== CORREÇÕES FINAIS ===== */
+/* remove o retângulo de oncinha desproporcional atrás do título "Comprar" */
+html body .lib-title::before{display:none!important;content:none!important}
+html body .lib-title{padding:6px 0 4px!important}
+html body .stack{gap:8px!important}
+html body .btn.block+.btn.block{margin-top:8px!important}
+</style>
+</body>
 </html>

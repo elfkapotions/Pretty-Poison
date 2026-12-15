@@ -3939,5 +3939,25 @@ function up(){var max=n.scrollWidth-n.clientWidth;r.hidden=n.scrollLeft>=max-4;l
 n.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);addEventListener('load',up);
 new MutationObserver(up).observe(n,{subtree:true,characterData:true,childList:true});up()})();
 </script>
+<style id="pp-fix-final">
+/* ===== CORREÇÕES FINAIS (carrinho, janelas e botões) ===== */
+/* 1) janelas (carrinho e detalhes do áudio) ficam ACIMA do cabeçalho fixo e ocupam a tela toda */
+html body .smodal,html body #modal{z-index:200!important;padding:12px!important;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
+html body #cart{max-height:none!important;height:auto!important;overflow:hidden!important}
+html body .toast{z-index:300!important}
+/* 2) a caixa rola por dentro, mostra tudo e termina com folga embaixo */
+html body .smodal .box,html body #modal .box{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+@supports not (height:100dvh){html body .smodal .box,html body #modal .box{max-height:calc(100vh - 24px)!important}}
+/* 3) botões mais juntos e alinhados */
+html body .stack{gap:8px!important;margin-top:12px!important}
+html body #cart .panel{padding-bottom:0!important}
+html body #cart .panel .stack{margin-top:12px!important}
+html body #cart .box>.stack{margin-top:8px!important;padding:0 8px!important}
+html body #cart .btn,html body #modal .btn{margin:0!important;min-height:50px}
+html body .smodal .panel .stack:last-child,html body #modal .panel .stack:last-child{margin-bottom:0!important}
+html body #modal .box>.stack{margin-top:8px!important;padding:0 8px!important}
+html body .hero-btns{gap:10px!important}
+html body .hero-btns .btn{margin:0!important}
+</style>
 </body>
 </html>

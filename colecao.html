@@ -2261,5 +2261,13 @@ for (const input of document.querySelectorAll('#loginBox input[type=password]'))
   trocar(false);
 }
 </script>
+<style id="pp-fix-final">
+/* ===== CORREÇÕES FINAIS ===== */
+/* remove o retângulo de oncinha desproporcional atrás do título "Comprar" */
+html body .lib-title::before{display:none!important;content:none!important}
+html body .lib-title{padding:6px 0 4px!important}
+html body .stack{gap:8px!important}
+html body .btn.block+.btn.block{margin-top:8px!important}
+</style>
 </body>
 </html>
