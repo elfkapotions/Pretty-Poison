@@ -3289,31 +3289,6 @@ html body .wrap .topbar .nav .userbtn .ulbl{display:inline!important}
 }
 </style>
 <style>
-/* Botões da barra todos do mesmo tamanho */
-html body .wrap .topbar .nav :is(.burger#burger,#share,.userbtn#userBtn,.btn.ctop){height:40px!important;min-height:40px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
-html body .wrap .topbar .nav .burger#burger{width:40px!important;min-width:40px!important}
-html body .wrap .topbar .nav #share{min-width:44px!important;padding:0 10px!important}
-html body .wrap .topbar .nav .btn.ctop{min-width:44px!important}
-@media (max-width:720px){
-  html body .wrap .topbar .nav :is(.burger#burger,#share,.userbtn#userBtn,.btn.ctop){height:38px!important;min-height:38px!important}
-  html body .wrap .topbar .nav .burger#burger{width:38px!important;min-width:38px!important}
-}
-</style>
-<style>
-/* Símbolo do menu centralizado */
-html body .wrap .topbar .nav .burger#burger span{left:50%!important;width:16px!important;transform:translateX(-50%)!important}
-html body .wrap .topbar .nav .burger#burger span:nth-child(1){top:calc(50% - 6px)!important}
-html body .wrap .topbar .nav .burger#burger span:nth-child(2){top:calc(50% - 1px)!important}
-html body .wrap .topbar .nav .burger#burger span:nth-child(3){top:calc(50% + 4px)!important}
-html body .wrap .topbar .nav .burger#burger[aria-expanded="true"] span:nth-child(1){top:calc(50% - 1px)!important;transform:translateX(-50%) rotate(45deg)!important}
-html body .wrap .topbar .nav .burger#burger[aria-expanded="true"] span:nth-child(3){top:calc(50% - 1px)!important;transform:translateX(-50%) rotate(-45deg)!important}
-</style>
-<style>
-/* Botões dos áudios menores e proporcionais */
-html body .btns .btn{padding:8px 10px!important;font-size:.82rem!important;min-height:38px!important}
-@media (max-width:720px){html body .btns .btn{padding:7px 6px!important;font-size:.74rem!important;min-height:34px!important}}
-</style>
-<style>
 /* Fale comigo aparece ao deslizar para baixo */
 html body a.zapfab.zap-aberto{gap:9px!important;padding:0 20px 0 17px!important}
 html body a.zapfab.zap-aberto .zaplbl{max-width:120px!important;opacity:1!important}
@@ -3332,34 +3307,6 @@ html body a.zapfab .zaplbl{transition:max-width .55s cubic-bezier(.22,1,.36,1),o
 @media (prefers-reduced-motion:reduce){html body a.zapfab,html body a.zapfab .zaplbl{transition:none!important}}
 </style>
 <style>
-/* Botões dos áudios proporcionais no celular */
-@media (max-width:720px){
-  html body .card .btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;padding:0 6px 8px!important}
-  html body .card .btns .btn{padding:6px 4px!important;font-size:.68rem!important;min-height:32px!important;white-space:nowrap!important}
-}
-</style>
-<style>
-/* Botões dos áudios um embaixo do outro, proporcionais */
-@media (max-width:720px){
-  html body .card .btns{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;padding:0 10px 10px!important;justify-items:center!important}
-  html body .card .btns .btn{width:88%!important;max-width:220px!important;padding:8px 10px!important;font-size:.8rem!important;min-height:36px!important;white-space:nowrap!important}
-}
-</style>
-<style>
-/* Botões dos áudios: meio-termo no celular */
-@media (max-width:720px){
-  html body .card .btns{gap:8px!important;padding:0 8px 12px!important}
-  html body .card .btns .btn{width:94%!important;max-width:250px!important;padding:10px 12px!important;font-size:.86rem!important;min-height:42px!important}
-}
-</style>
-<style>
-/* Botões dos áudios mais largos no celular */
-@media (max-width:720px){
-  html body .card .btns{padding:0 6px 12px!important}
-  html body .card .btns .btn{width:100%!important;max-width:none!important}
-}
-</style>
-<style>
 /* Ver detalhes: só o nome preto */
 html body .card .btns .btn.glassbtn{color:#171210!important}
 </style>
@@ -3369,35 +3316,6 @@ html body .card .btns .btn.glassbtn{color:#171210!important}
   html body .card .btns{gap:7px!important;padding:0 8px 10px!important}
   html body .card .btns .btn{width:100%!important;max-width:none!important;padding:8px 10px!important;font-size:.78rem!important;min-height:36px!important}
 }
-</style>
-<style>
-/* Menu no mesmo formato achatadinho dos outros */
-html body .wrap .topbar .nav .burger#burger{width:48px!important;min-width:48px!important;border-radius:999px!important}
-@media (max-width:720px){html body .wrap .topbar .nav .burger#burger{width:46px!important;min-width:46px!important}}
-</style>
-<style>
-/* Menu achatadinho forcado */
-html body .wrap .topbar .nav .burger#burger{flex:0 0 52px!important;width:52px!important;min-width:52px!important;max-width:52px!important}
-@media (max-width:720px){html body .wrap .topbar .nav .burger#burger{flex:0 0 50px!important;width:50px!important;min-width:50px!important;max-width:50px!important}}
-</style>
-<style>
-/* Menu idioma carrinho identicos */
-html body .wrap .topbar .nav :is(.burger#burger,#share,.btn.ctop){flex:0 0 52px!important;width:52px!important;min-width:52px!important;max-width:52px!important;height:40px!important;min-height:40px!important;border-radius:999px!important;padding:0!important}
-@media (max-width:720px){html body .wrap .topbar .nav :is(.burger#burger,#share,.btn.ctop){flex:0 0 50px!important;width:50px!important;min-width:50px!important;max-width:50px!important;height:38px!important;min-height:38px!important}}
-</style>
-<style>
-/* Nome da loja respirando no celular */
-@media (max-width:720px){
-  html body .wrap .topbar .nav{gap:4px!important}
-  html body .wrap .topbar .nav :is(.burger#burger,#share,.btn.ctop){flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:36px!important;min-height:36px!important}
-  html body .wrap .topbar .logo{font-size:.92rem!important;white-space:nowrap!important;padding:0 2px!important}
-  html body .wrap .topbar .nav .userbtn#userBtn{height:36px!important;min-height:36px!important;padding:0 10px!important;font-size:.82rem!important}
-}
-</style>
-<style>
-/* PRETTY POISON em maiusculas estilo Prada */
-html body .wrap .topbar .logo{text-transform:uppercase!important;font-style:normal!important;letter-spacing:.08em!important}
-@media (max-width:720px){html body .wrap .topbar .logo{font-size:.78rem!important;letter-spacing:.06em!important}}
 </style>
 <style>
 /* Barra limpa estilo Prada */
