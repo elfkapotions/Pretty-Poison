@@ -4062,5 +4062,40 @@ html body .wrap #sobre .onca-title::before{width:min(100vw,640px)!important;heig
 :root{--onca-op-inicio:.26}
 html body .wrap .hero::before{opacity:var(--onca-op-inicio)!important}
 </style>
+<style id="pp-onca-topo">
+/* ===== ONCINHA DO INÍCIO: sobe até encostar na barra do cabeçalho (sem passar dela) ===== */
+:root{
+  /* distância da base do cabeçalho até o topo da frase (margem do cabeçalho + respiro do .wrap).
+     O script abaixo mede o valor exato; estes são só o plano B. */
+  --onca-sobe:34px;
+}
+@media (max-width:959px){:root{--onca-sobe:72px}}
+
+html body .wrap .hero::before{
+  top:calc(-1 * var(--onca-sobe)) !important;
+  bottom:-120px !important;
+  /* cheia e nítida lá em cima (encosta no cabeçalho) e esmaece com suavidade só embaixo */
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.86) 62%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.36) 82%,rgba(0,0,0,.14) 91%,rgba(0,0,0,.04) 96%,transparent 100%) !important;
+          mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.86) 62%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.36) 82%,rgba(0,0,0,.14) 91%,rgba(0,0,0,.04) 96%,transparent 100%) !important;
+}
+</style>
+<script>
+(function(){
+  var h=document.getElementById('ppHead'),s=document.getElementById('inicio');
+  if(!h||!s)return;
+  function ajusta(){
+    try{
+      if(!s.offsetParent)return;                      /* início escondido (outra tela) */
+      var topoHero=s.getBoundingClientRect().top+window.pageYOffset;
+      var d=topoHero-h.offsetHeight;                  /* base natural do cabeçalho = sua altura */
+      if(d>=0&&d<400)s.style.setProperty('--onca-sobe',(Math.round(d*100)/100)+'px');
+    }catch(e){}
+  }
+  ajusta();
+  addEventListener('load',ajusta);
+  addEventListener('resize',ajusta);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajusta);
+})();
+</script>
 </body>
 </html>
