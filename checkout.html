@@ -2007,7 +2007,7 @@ async function createOrder(paymentMethod) {
     const tokens = JSON.parse(localStorage.getItem('pp_order_tokens') || '{}');
     tokens[orderId] = accessToken;
     localStorage.setItem('pp_order_tokens', JSON.stringify(tokens));
-    window.__rs(null, '', `?order=${encodeURIComponent(orderId)}&token=${encodeURIComponent(accessToken)}`);
+    window.history.replaceState(null, '', `?order=${encodeURIComponent(orderId)}&token=${encodeURIComponent(accessToken)}`);
     if (paymentMethod === 'stripe') {
       const redirectUrl = data.order.payment?.redirectUrl;
       if (!redirectUrl) throw new Error('stripe_not_configured');
@@ -2135,7 +2135,7 @@ $('products').addEventListener('change', () => {
   updateTotal();
   if (orderId) return;
   const ids = [...document.querySelectorAll('#products input:checked')].map((i) => i.value);
-  window.__rs(null, '', ids.length ? `?produtos=${ids.map(encodeURIComponent).join(',')}` : location.pathname);
+  window.history.replaceState(null, '', ids.length ? `?produtos=${ids.map(encodeURIComponent).join(',')}` : location.pathname);
 });
 api('/api/account?action=me').then(({ account }) => {
   if (account) {
