@@ -365,7 +365,7 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 -webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 0%,rgba(0,0,0,.7) 50%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 0%,rgba(0,0,0,.7) 50%,transparent 100%)}
 
 /* tipografia elegante para o nome da loja */
-.logo,.hero h1,.made-name{font-family:"Bodoni Moda","Playfair Display",Georgia,serif;font-style:italic;font-weight:700;letter-spacing:.01em}
+.logo,.hero h1,.made-name{font-family:"Bodoni Moda","Playfair Display",Georgia,serif;font-style:normal;font-weight:700;letter-spacing:.01em}
 .made-name{font-size:2.3rem;line-height:1.3;padding:.04em .1em .16em}
 .hero h1{font-size:clamp(2.5rem,10.5vw,5rem);line-height:1.25;padding:.04em .1em .16em}
 .logo{font-size:1.3rem;line-height:1.3;display:inline-block;padding:.05em .12em .18em}
@@ -465,7 +465,7 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 }
 @media (max-width:380px){#sobre.sobre h2{font-size:1.15rem!important}#sobre.sobre p{font-size:.76rem!important}}
 /* ===== Títulos em serifa fina (Cormorant Garamond) + Poppins no corpo ===== */
-h1,h2,h3,.logo,.made-name,.hero .by,.cover-head .by,.combo2 h3,.todos h3,.info h3,.how h3,.mh h2{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size-adjust:.47;letter-spacing:.005em!important}
+h1,h2,h3,.made-name,.hero .by,.cover-head .by,.combo2 h3,.todos h3,.info h3,.how h3,.mh h2{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size-adjust:.47;letter-spacing:.005em!important}
 .hero h1{font-weight:600!important}
 .logo{font-size:1.25rem}
 /* ===== Cabeçalho (menu + abertura): ritmo e alinhamento mais harmônicos ===== */
@@ -495,7 +495,7 @@ h1,h2,h3,.logo,.made-name,.hero .by,.cover-head .by,.combo2 h3,.todos h3,.info h
 @media (max-width:350px){.nav .logo{font-size:1.02rem}.nav .share.zap{font-size:.74rem;padding:8px 9px}}
 @media (max-width:375px){.nav .share.zap{font-size:0!important;gap:0!important;padding:9px 11px!important}.nav .share.zap svg{width:20px!important;height:20px!important}}
 /* ===== Evita cortar as letras com cauda (g, y, j, p) nos títulos com degradê ===== */
-h1,h2,h3,.logo,.made-name,.hero .by,.cover-head .by{line-height:1.25!important;padding-top:.06em!important;padding-bottom:.28em!important;padding-right:.12em!important;overflow:visible}
+h1,h2,h3,.made-name,.hero .by,.cover-head .by{line-height:1.25!important;padding-top:.06em!important;padding-bottom:.28em!important;padding-right:.12em!important;overflow:visible}
 .hero h1{margin:0 auto -.14em!important}
 .nav .logo{line-height:1.3!important;padding:.04em .12em .26em 0!important;align-items:center}
 .hero .by{margin:0 0 14px!important;padding-bottom:.2em!important}
