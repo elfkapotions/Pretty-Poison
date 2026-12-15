@@ -762,7 +762,7 @@ html body #stripeOption .muted{text-align:center;margin-top:12px}
  function total(){var t=sumEl.textContent.replace(/[^0-9.,]/g,'');if(!t)return 0;
   if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');return parseFloat(t)||0;}
  function upd(){var v=total();if(rate&&v>0){var approx=(v*rate).toLocaleString(loc,{style:'currency',currency:cur});
-  btn.textContent=base+' · \u2248 '+approx;}}
+  var a=document.getElementById('ppCardAmount');if(a)a.textContent='\u2248 '+approx;else btn.textContent=base+' · \u2248 '+approx;}}
  fetch('https://open.er-api.com/v6/latest/BRL').then(function(r){return r.json();})
   .then(function(d){rate=d&&d.rates&&d.rates[cur];upd();}).catch(function(){});
  new MutationObserver(upd).observe(sumEl,{childList:true,characterData:true,subtree:true});
@@ -783,6 +783,21 @@ html body #pay svg{width:18px!important;height:18px!important;stroke:none!import
  var d=document.createElement('div');d.className='selo-pix';
  d.innerHTML='<span class="selo-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>'+T[0]+'</b><small>'+T[1]+'</small></span>';
  opt.appendChild(d);
+})();
+</script>
+<style>
+/* Valor ao lado do nome no botão do cartão */
+html body #payStripe{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px;text-align:left!important}
+html body #payStripe .pp-card-name{display:flex;flex-direction:column;line-height:1.25}
+html body #payStripe .pp-card-name small{font-size:.78rem;font-weight:600;opacity:.8}
+html body #payStripe #ppCardAmount{font-size:1.15rem;font-weight:800;white-space:nowrap}
+</style>
+<script>
+(function(){
+ var btn=document.getElementById('payStripe');if(!btn)return;
+ var lang=(localStorage.getItem('pp_lang')||navigator.language||'pt').slice(0,2);
+ var T={pt:['Pagar com cartão','Fora do Brasil'],en:['Pay by card','Outside Brazil'],es:['Pagar con tarjeta','Fuera de Brasil']}[lang]||['Pay by card','Outside Brazil'];
+ btn.innerHTML='<span class="pp-card-name"><span>'+T[0]+'</span><small>\u2022 '+T[1]+'</small></span><span id="ppCardAmount"></span>';
 })();
 </script>
 </body>
