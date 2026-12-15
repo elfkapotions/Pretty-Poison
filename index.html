@@ -3423,5 +3423,17 @@ html body .wrap .topbar .logo{font-size:1rem!important}
 html body .wrap .topbar .nav .logo.logo .logo-name.logo-name{font:normal 600 .8rem/1.2 "Cormorant Garamond",Georgia,serif!important;font-style:normal!important;text-transform:uppercase!important;letter-spacing:.07em!important}
 @media (min-width:721px){html body .wrap .topbar .nav .logo.logo .logo-name.logo-name{font-size:1rem!important}}
 </style>
+<style>
+/* Conta so com coisas da conta */
+html body .wrap .topbar .menu.conta-only > a{display:none!important}
+</style>
+<script>
+(function(){
+ var userBtn=document.getElementById('userBtn'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+ if(!userBtn||!burger||!menu)return;
+ userBtn.addEventListener('click',function(){menu.classList.add('conta-only');},true);
+ burger.addEventListener('click',function(){menu.classList.remove('conta-only');},true);
+})();
+</script>
 </body>
 </html>
