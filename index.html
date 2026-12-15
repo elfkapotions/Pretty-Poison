@@ -528,6 +528,7 @@ footer .insta:hover,footer .insta:focus-visible{transform:translateY(-1px)}
 footer .insta svg{width:20px;height:20px;fill:none;stroke:var(--deep,#b43f78);stroke-width:1.8}
 footer .insta svg .dot{fill:var(--deep,#b43f78);stroke:none}
 footer .legal{max-width:520px;margin:0 auto;font-size:.76rem;line-height:1.6;color:var(--muted)}
+footer .legal .legal-nr{display:block;margin-top:8px;font-style:italic}
 /* ===== Rodapé: direitos autorais ===== */
 footer .copy{max-width:420px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(200,100,140,.25);font:400 .72rem Poppins,sans-serif;letter-spacing:.06em;color:var(--muted);opacity:.9}
 footer .copy span{margin:0 .35em;color:var(--rose)}
@@ -1684,16 +1685,13 @@ html:root{--pp-h:130px}
     <a class="pp-logo" href="#inicio" aria-label="Pretty Poison"><span class="mark mini" aria-hidden="true"></span><span class="pp-name">Pretty Poison</span></a>
     <div class="pp-right">
       <button class="pp-btn pp-lang" id="share" type="button" aria-label="Mudar idioma"></button>
-      <a class="pp-btn pp-user" id="userBtn" href="/colecao.html" aria-label="Entrar na minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span class="ulbl">Entrar</span></a>
+      <div class="pp-acct" id="ppAcct"><button class="pp-btn pp-user" id="userBtn" type="button" aria-label="Entrar na minha conta" aria-haspopup="true" aria-expanded="false" aria-controls="ppAcctPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span class="ulbl">Entrar</span></button><div class="pp-acct-panel" id="ppAcctPanel" role="dialog" aria-label="Minha conta" hidden><div class="pp-acct-out" id="acctOut"><p class="pp-acct-tit">Minha coleção</p><p class="pp-acct-sub">Entre para ver os áudios que você comprou.</p><a class="pp-acct-cta" href="/colecao.html?mode=login">Entrar</a><a class="pp-acct-alt" href="/colecao.html?mode=register">Criar conta</a></div><div class="pp-acct-in" id="acctIn" hidden><div class="pp-acct-who"><span class="pp-acct-av" id="acctAv" aria-hidden="true"></span><span class="pp-acct-id"><b id="acctNome"></b><small id="acctEmail"></small></span></div><a class="pp-acct-row" href="/colecao.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Minha coleção</span></a><button class="pp-acct-row pp-acct-pw" id="acctSenha" type="button"><svg class="i-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M16 7l2.5 2.5M13.4 9.6L15.8 12"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.3"/></svg><span class="pp-acct-t"><b id="acctSenhaT">Mudar senha</b><small id="acctSenhaC">Enviaremos um link por e-mail.</small></span></button><button class="pp-acct-row" id="acctSair" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H10"/><path d="M15 8l4 4-4 4M19 12H9.5"/></svg><span>Sair</span></button></div></div></div>
       <button class="pp-btn pp-cart" id="cartTop" type="button" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l1 12h-15l1-12z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="ctop-lbl">Carrinho</span><span class="ctop-badge" id="cartTopCount" hidden>0</span></button>
       <a class="pp-wa" id="falar" href="#" target="_blank" rel="noopener" hidden>Fale comigo</a>
     </div>
   </div>
   <nav class="pp-cats" id="secbar" aria-label="Seções do site"><a class="pp-cat" href="#catalogo">Áudios</a><a class="pp-cat" href="#combos">Combos Personalizados</a><a class="pp-cat" href="#formula">Fórmula</a><a class="pp-cat" href="#carbon">Carbon Copy</a><a class="pp-cat" href="#arquetipos">Arquétipos</a><a class="pp-cat" href="#feedbacks">Feedbacks</a><a class="pp-cat" href="#sobre">Quem está por trás?</a><a class="pp-cat" href="#kirsche">Kirsche</a></nav>
-  <div class="pp-drawer" id="menu"><div class="pp-drawer-head"><span>Menu</span><button class="pp-x" type="button" aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pp-langrow" role="group" aria-label="Idioma"><span class="pp-langtit">🌐 Language · Idioma</span><button type="button" data-lang="pt" lang="pt">Português</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button></div><div class="conta" id="conta">
-<div id="contaFora"><b>Minha coleção</b><small>Entre para ver os áudios que você comprou.</small><a class="cbtn forte" href="/colecao.html?mode=login">Entrar</a></div>
-<div id="contaDentro" hidden><b id="contaNome"></b><small id="contaEmail"></small><ul id="contaLista"></ul><a class="cbtn forte" href="/colecao.html">Abrir minha coleção</a><button class="cbtn" id="contaSair" type="button">Sair</button></div>
-</div><a href="#inicio">Início</a><a href="#como-comprar">Como comprar</a><a href="#catalogo">Ver áudios</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Todos']">Todos</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Paixão']">Paixão</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Prosperidade']">Prosperidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Glamour']">Glamour</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Mentalidade']">Mentalidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Beleza']">Beleza</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Outros']">Outros</a><a href="#combos">Combos Personalizados</a><a class="sub-i" href="#m-temptation">Sweet Poison</a><a class="sub-i" href="#m-venomous">Venomous X</a><a class="sub-i" href="#m-hypnotic">Fatal Alchemy</a><a class="sub-i" href="#m-poderoso">Por que é tão poderoso?</a><a class="sub-i" href="#m-incluso">Incluído em todos</a><a href="#formula">Fórmula e métodos</a><a href="#carbon">Carbon Copy</a><a class="sub-i" href="#m-cc">Prime Copy</a><a class="sub-i" href="#m-completo">Total Copy</a><a class="sub-i" href="#m-partial">Partial Copy</a><a href="#arquetipos">Arquétipos</a><a class="sub-i" href="#m-arq1">1 arquétipo</a><a class="sub-i" href="#m-arq2">2 arquétipos</a><a href="#feedbacks">Feedbacks</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='all']">Todos</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='cc']">Carbon Copy</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='combo']">Combos personalizados</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='sorte']">Outros</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='yt']">YouTube</a><a href="#sobre">Quem está por trás?</a><a href="#kirsche">Kirsche</a><a class="sub-i" href="#kirsche" data-go="#kt-sobre">Sobre a loja</a><a class="sub-i" href="#kirsche" data-go="#kt-aval">Avaliações</a><a class="sub-i" href="https://br.shp.ee/RGaGZ185" target="_blank" rel="noopener">Loja na Shopee</a><a href="#novidades">Novidades por e-mail</a><hr><button type="button" data-go="#cartBtn">Carrinho</button><a href="/colecao.html">Minha coleção</a><button type="button" data-go="#falar">Fale comigo (WhatsApp)</button><a href="https://instagram.com/elfkapotions" target="_blank" rel="noopener">Instagram @elfkapotions</a><button type="button" data-go="#share">Compartilhar o site</button><a href="#termos">Termos legais</a></div>
+  <div class="pp-drawer" id="menu"><div class="pp-drawer-head"><span>Menu</span><button class="pp-x" type="button" aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pp-langrow" role="group" aria-label="Idioma"><span class="pp-langtit">🌐 Language · Idioma</span><button type="button" data-lang="pt" lang="pt">Português</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button></div><a href="#inicio">Início</a><a href="#como-comprar">Como comprar</a><a href="#catalogo">Ver áudios</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Todos']">Todos</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Paixão']">Paixão</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Prosperidade']">Prosperidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Glamour']">Glamour</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Mentalidade']">Mentalidade</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Beleza']">Beleza</a><a class="sub-i" href="#catalogo" data-go="#cats [data-cat='Outros']">Outros</a><a href="#combos">Combos Personalizados</a><a class="sub-i" href="#m-temptation">Sweet Poison</a><a class="sub-i" href="#m-venomous">Venomous X</a><a class="sub-i" href="#m-hypnotic">Fatal Alchemy</a><a class="sub-i" href="#m-poderoso">Por que é tão poderoso?</a><a class="sub-i" href="#m-incluso">Incluído em todos</a><a href="#formula">Fórmula e métodos</a><a href="#carbon">Carbon Copy</a><a class="sub-i" href="#m-cc">Prime Copy</a><a class="sub-i" href="#m-completo">Total Copy</a><a class="sub-i" href="#m-partial">Partial Copy</a><a href="#arquetipos">Arquétipos</a><a class="sub-i" href="#m-arq1">1 arquétipo</a><a class="sub-i" href="#m-arq2">2 arquétipos</a><a href="#feedbacks">Feedbacks</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='all']">Todos</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='cc']">Carbon Copy</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='combo']">Combos personalizados</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='sorte']">Outros</a><a class="sub-i" href="#feedbacks" data-go="[data-mr='yt']">YouTube</a><a href="#sobre">Quem está por trás?</a><a href="#kirsche">Kirsche</a><a class="sub-i" href="#kirsche" data-go="#kt-sobre">Sobre a loja</a><a class="sub-i" href="#kirsche" data-go="#kt-aval">Avaliações</a><a class="sub-i" href="https://br.shp.ee/RGaGZ185" target="_blank" rel="noopener">Loja na Shopee</a><a href="#novidades">Novidades por e-mail</a><hr><button type="button" data-go="#cartBtn">Carrinho</button><a href="/colecao.html">Minha coleção</a><button type="button" data-go="#falar">Fale comigo (WhatsApp)</button><a href="https://instagram.com/elfkapotions" target="_blank" rel="noopener">Instagram @elfkapotions</a><button type="button" data-go="#share">Compartilhar o site</button><button type="button" data-go="#tcOpen">Termos legais</button></div>
   <div class="pp-scrim" aria-hidden="true"></div>
 </header>
 <div class="wrap">
@@ -2202,7 +2200,7 @@ applyLang();
       <p class="contato">Pedidos, envio de resultados ou qualquer assunto sobre manifestação e subliminal: <b style="white-space:nowrap">(11) 93271-6435</b> ou Instagram <b>@elfkapotions</b></p>
     </section>
   </main></div>
-  <footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p><a class="insta" id="insta" href="https://instagram.com/elfkapotions" target="_blank" rel="noopener" aria-label="Instagram da Elfka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg><span id="instaTxt">@elfkapotions</span></a><p class="legal" id="termos"><b>TERMOS LEGAIS:</b> áudios subliminares são ferramentas de autoafirmação que auxiliam na sua reprogramação mental. Em hipótese alguma devem ser utilizados para substituir tratamentos e orientações médicas.</p><p class="copy">© 2026 Pretty Poison <span aria-hidden="true">·</span> By Elfka</p></footer>
+  <footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p><a class="insta" id="insta" href="https://instagram.com/elfkapotions" target="_blank" rel="noopener" aria-label="Instagram da Elfka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg><span id="instaTxt">@elfkapotions</span></a><p class="legal" id="termos"><b>TERMOS LEGAIS:</b> áudios subliminares são ferramentas de autoafirmação que auxiliam na sua reprogramação mental. Em hipótese alguma devem ser utilizados para substituir tratamentos e orientações médicas. <span class="legal-nr">Por se tratar de produtos digitais, não há reembolso após a compra.</span></p><p class="copy">© 2026 Pretty Poison <span aria-hidden="true">·</span> By Elfka</p></footer>
 </div>
 
 <button class="cartfab" id="cartBtn" type="button" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20 8H6.3"/><circle cx="9.5" cy="19.2" r="1.3"/><circle cx="17" cy="19.2" r="1.3"/></svg><span class="cartlbl">Carrinho</span><span class="badge" id="cartCount" hidden>0</span></button><a class="zapfab" id="falarFab" href="https://wa.me/5511932716435?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Pretty%20Poison%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener" aria-label="Fale comigo no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.84 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.66-1.7A13 13 0 0 0 16.02 29C23.2 29 29 23.17 29 16S23.2 3 16.02 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.95 1.01 1.05-3.85-.26-.4A10.56 10.56 0 0 1 5.4 16c0-5.84 4.77-10.6 10.62-10.6S26.6 10.16 26.6 16s-4.74 10.6-10.58 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.4 5.38 4.77.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg><span class="zaplbl">Fale comigo</span></a>
@@ -3467,6 +3465,13 @@ M['Baixe o áudio']='Download the audio';ME['Baixe o áudio']='Descarga el audio
 M['Comprar']='Buy';ME['Comprar']='Comprar';
 M['Em breve']='Coming soon';ME['Em breve']='Próximamente';
 M['Vitrine de Áudios']='Audio Showcase';ME['Vitrine de Áudios']='Vitrina de Audios';
+M['Mudar senha']='Change password';ME['Mudar senha']='Cambiar contraseña';
+M['Enviaremos um link por e-mail.']='We\'ll send a link by e-mail.';ME['Enviaremos um link por e-mail.']='Te enviaremos un enlace por e-mail.';
+M['Enviando…']='Sending…';ME['Enviando…']='Enviando…';
+M['Link enviado']='Link sent';ME['Link enviado']='Enlace enviado';
+M['Confira sua caixa de entrada e o spam.']='Check your inbox and spam folder.';ME['Confira sua caixa de entrada e o spam.']='Revisa tu bandeja de entrada y el spam.';
+M['Não foi possível enviar agora. Tente de novo em instantes.']='We couldn\'t send it right now. Please try again shortly.';ME['Não foi possível enviar agora. Tente de novo em instantes.']='No se pudo enviar ahora. Inténtalo de nuevo en unos instantes.';
+M['Por se tratar de produtos digitais, não há reembolso após a compra.']='As these are digital products, no refunds are available after purchase.';ME['Por se tratar de produtos digitais, não há reembolso após a compra.']='Al tratarse de productos digitales, no se realizan reembolsos tras la compra.';
 M['Áudios a pronta entrega']='Ready-to-download audios';ME['Áudios a pronta entrega']='Audios de entrega inmediata';
 M['Finalizar compra']='Complete purchase';ME['Finalizar compra']='Finalizar compra';
 M['Metodologia super avançada']='Super advanced methodology';ME['Metodologia super avançada']='Metodología súper avanzada';
@@ -3529,102 +3534,153 @@ window.addEventListener('scroll',hide,{passive:true});
 })();
 </script>
 <style>
-html body #menu .conta{display:block;padding:14px;margin:0 0 8px;border-radius:18px;background:rgba(255,255,255,.6);border:1px solid #fff;flex:none}
-html body #menu .conta b{display:block;color:#4d1f35;font-size:1rem;overflow-wrap:anywhere}
-html body #menu .conta small{display:block;margin:2px 0 8px;color:#7a5566;overflow-wrap:anywhere}
-html body #menu .conta ul{list-style:none;margin:0 0 8px;padding:0}
-html body #menu .conta li{padding:7px 0;border-bottom:1px solid #f2c9da;font-size:.9rem;color:#4d1f35;overflow-wrap:anywhere}
-html body #menu #conta .cbtn{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;text-align:center;border-radius:999px;border:1px solid #eaa4c2;background:#fff;color:#b43f78;font:600 .9rem/1.3 Poppins,sans-serif;text-decoration:none;cursor:pointer}
-html body #menu #conta .cbtn.forte{background:#b43f78;border-color:#b43f78;color:#fff}
-html body #menu #conta .cbtn:hover,html body #menu #conta .cbtn:focus-visible{background:#fff0f6}
-html body #menu #conta .cbtn.forte:hover,html body #menu #conta .cbtn.forte:focus-visible{background:#a83a6e}
-html body #menu #conta .cbtn:disabled{opacity:.65;cursor:wait}
+/* ===== Botão de conta: painel próprio, separado do menu ===== */
+#ppHead .pp-acct{position:relative;display:flex;align-items:center}
+#ppHead .pp-user[aria-expanded="true"]{background:rgba(211,106,149,.14);color:var(--pp-deep)}
+#ppHead .pp-acct-panel{
+  position:absolute;top:calc(100% + 14px);right:0;z-index:5;width:292px;padding:10px;
+  background:#fffcfe;border:1px solid var(--pp-line);border-radius:20px;
+  box-shadow:0 24px 54px -20px rgba(150,50,95,.5);
+  transform-origin:top right;animation:ppAcctIn .16s ease-out;
+}
+#ppHead .pp-acct:has(#userBtn[aria-expanded="true"])::after{
+  content:"";position:absolute;z-index:6;left:50%;top:calc(100% + 8px);width:11px;height:11px;margin-left:-5.5px;background:#fffcfe;
+  border-left:1px solid var(--pp-line);border-top:1px solid var(--pp-line);transform:rotate(45deg);border-top-left-radius:3px;pointer-events:none;
+}
+@keyframes ppAcctIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+#ppHead .pp-acct-who{display:flex;align-items:center;gap:12px;padding:8px 8px 14px;margin:0 0 6px;border-bottom:1px solid var(--pp-line)}
+#ppHead .pp-acct-av{
+  display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(160deg,#ee87b4,#b43f78);color:#fff;
+  font:600 1.1rem/1 "Cormorant Garamond","Playfair Display",Georgia,serif;text-transform:uppercase;
+  box-shadow:0 6px 14px -6px rgba(180,63,120,.6);
+}
+#ppHead .pp-acct-id{display:flex;flex-direction:column;gap:3px;min-width:0}
+#ppHead .pp-acct-id b{font:600 1rem/1.2 Poppins,system-ui,sans-serif;color:var(--pp-ink);overflow-wrap:anywhere}
+#ppHead .pp-acct-id small{font:400 .78rem/1.3 Poppins,system-ui,sans-serif;color:var(--pp-mut);overflow-wrap:anywhere}
+#ppHead .pp-acct-row{
+  display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:11px 10px;border:0;border-radius:12px;background:none;
+  color:var(--pp-ink);font:500 .95rem/1.2 Poppins,system-ui,sans-serif;letter-spacing:.01em;text-align:left;text-decoration:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .15s,color .15s;
+}
+#ppHead .pp-acct-row svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--pp-deep)}
+#ppHead .pp-acct-row:hover,#ppHead .pp-acct-row:focus-visible{background:rgba(211,106,149,.12);color:var(--pp-deep)}
+#ppHead .pp-acct-row:disabled{opacity:.6;cursor:wait}
+#ppHead .pp-acct-out{padding:8px 8px 6px;text-align:center}
+#ppHead .pp-acct-tit{margin:2px 0 4px;font:600 1.3rem/1.15 "Cormorant Garamond","Playfair Display",Georgia,serif;color:var(--pp-deep)}
+#ppHead .pp-acct-sub{margin:0 0 14px;font:400 .85rem/1.45 Poppins,system-ui,sans-serif;color:var(--pp-mut)}
+#ppHead .pp-acct-cta,#ppHead .pp-acct-alt{
+  display:block;width:100%;padding:11px 14px;border-radius:999px;text-align:center;text-decoration:none;
+  font:600 .9rem/1.2 Poppins,system-ui,sans-serif;letter-spacing:.02em;transition:background .15s,color .15s;
+}
+#ppHead .pp-acct-cta{background:var(--pp-deep);border:1px solid var(--pp-deep);color:#fff}
+#ppHead .pp-acct-cta:hover,#ppHead .pp-acct-cta:focus-visible{background:#a03369;border-color:#a03369}
+#ppHead .pp-acct-alt{margin-top:8px;background:none;border:1px solid rgba(211,106,149,.4);color:var(--pp-deep)}
+#ppHead .pp-acct-alt:hover,#ppHead .pp-acct-alt:focus-visible{background:rgba(211,106,149,.1)}
+#ppHead .pp-acct-pw .i-ok{display:none}
+#ppHead .pp-acct-pw.ok .i-key{display:none}
+#ppHead .pp-acct-pw.ok .i-ok{display:block}
+#ppHead .pp-acct-pw{align-items:flex-start}
+#ppHead .pp-acct-pw svg{margin-top:1px}
+#ppHead .pp-acct-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+#ppHead .pp-acct-t b{font-weight:500}
+#ppHead .pp-acct-t small{font:400 .75rem/1.35 Poppins,system-ui,sans-serif;letter-spacing:0;color:var(--pp-mut)}
+#ppHead .pp-acct-pw.ok,#ppHead .pp-acct-pw.ok:disabled{opacity:1;cursor:default;background:rgba(211,106,149,.1);color:var(--pp-deep)}
+#ppHead .pp-acct-pw.err small{color:#b3261e}
+/* celular: o painel abre sob a barra, com margem dos dois lados */
+@media (max-width:720px){
+  #ppHead .pp-acct{position:static}
+  #ppHead .pp-acct-panel{position:fixed;top:calc(var(--pp-r1) + env(safe-area-inset-top,0px) + 8px);left:12px;right:12px;width:auto}
+  #ppHead .pp-acct::after{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){#ppHead .pp-acct-panel{animation:none}}
 </style>
 <script>
+/* Conta: painel próprio (nome, Minha coleção, Sair). O menu fica só com a navegação do site. */
 (function(){
-  var userBtn=document.getElementById("userBtn");
-  var burger=document.getElementById("burger");
-  var menu=document.getElementById("menu");
-  var contaFora=document.getElementById("contaFora");
-  var contaDentro=document.getElementById("contaDentro");
-  var contaNome=document.getElementById("contaNome");
-  var contaEmail=document.getElementById("contaEmail");
-  var contaLista=document.getElementById("contaLista");
-  var contaSair=document.getElementById("contaSair");
-  if(!userBtn||!burger||!menu||!contaFora||!contaDentro||!contaNome||!contaEmail||!contaLista||!contaSair)return;
+  var btn=document.getElementById("userBtn"),panel=document.getElementById("ppAcctPanel");
+  var out=document.getElementById("acctOut"),inn=document.getElementById("acctIn");
+  var av=document.getElementById("acctAv"),nomeEl=document.getElementById("acctNome"),mailEl=document.getElementById("acctEmail");
+  var sair=document.getElementById("acctSair"),burger=document.getElementById("burger");
+  if(!btn||!panel||!out||!inn||!nomeEl||!mailEl||!sair)return;
+  var ulbl=btn.querySelector(".ulbl"),account=null,senhaEnviada=false;
 
-  function mostrarConta(data){
-    var account=data&&data.account;
-    var items=data&&Array.isArray(data.items)?data.items:[];
-    contaFora.hidden=!!account;
-    contaDentro.hidden=!account;
-    contaLista.textContent="";
+  function saudacao(){
+    var l=(document.documentElement.getAttribute("lang")||"pt").toLowerCase().slice(0,2);
+    return l==="en"?"Hi":l==="es"?"Hola":"Oi";
+  }
+  function pintar(){
+    out.hidden=!!account;inn.hidden=!account;
     if(!account){
-      contaNome.textContent="";
-      contaEmail.textContent="";
-      userBtn.querySelector(".ulbl").textContent="Entrar";
-      userBtn.setAttribute("aria-label","Entrar na minha conta");
+      senhaEnviada=false;if(typeof estadoSenha==="function")estadoSenha("idle");
+      if(ulbl)ulbl.textContent="Entrar";
+      btn.setAttribute("aria-label","Entrar na minha conta");
       return;
     }
-    var nome=String(account.name||"").trim();
-    var email=String(account.email||"").trim();
-    contaNome.textContent=nome?"Oi, "+nome:"Minha conta";
-    contaEmail.textContent=email;
-    contaEmail.hidden=!email;
-    var nomes=items.map(function(item){return String(item&&item.name||"").trim()}).filter(Boolean);
-    var resumo=nomes.slice(0,3);
-    if(nomes.length>3)resumo.push("E mais "+(nomes.length-3)+(nomes.length-3===1?" áudio":" áudios"));
-    if(!resumo.length)resumo=["Você ainda não tem áudios."];
-    resumo.forEach(function(nomeAudio){
-      var li=document.createElement("li");
-      li.textContent=nomeAudio;
-      contaLista.appendChild(li);
-    });
-    userBtn.querySelector(".ulbl").textContent="Conta";
-    userBtn.setAttribute("aria-label","Abrir minha conta");
+    var nome=String(account.name||"").trim(),email=String(account.email||"").trim();
+    var primeiro=nome.split(/\s+/)[0];
+    nomeEl.textContent=primeiro?saudacao()+", "+primeiro:"Minha conta";
+    mailEl.textContent=email;mailEl.hidden=!email;
+    av.textContent=(primeiro||email||"•").charAt(0);
+    if(ulbl)ulbl.textContent="Conta";
+    btn.setAttribute("aria-label","Abrir minha conta");
   }
-
-  function sincronizarBotao(){
-    userBtn.setAttribute("aria-expanded",burger.getAttribute("aria-expanded")==="true"?"true":"false");
+  function aberto(){return !panel.hidden}
+  function abrir(){
+    if(typeof window.fechaMenu==="function")window.fechaMenu();
+    panel.hidden=false;btn.setAttribute("aria-expanded","true");
   }
-  burger.addEventListener("click",function(){setTimeout(sincronizarBotao,0)});
-  document.addEventListener("click",function(){setTimeout(sincronizarBotao,0)});
-  document.addEventListener("keydown",function(){setTimeout(sincronizarBotao,0)});
+  function fechar(devolveFoco){
+    if(panel.hidden)return;
+    panel.hidden=true;btn.setAttribute("aria-expanded","false");
+    if(devolveFoco)btn.focus();
+  }
+  btn.addEventListener("click",function(e){e.stopPropagation();aberto()?fechar():abrir()});
+  panel.addEventListener("click",function(e){e.stopPropagation();if(e.target.closest("a"))fechar()});
+  document.addEventListener("click",function(){fechar()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar(true)});
+  if(burger)burger.addEventListener("click",function(){fechar()},true);
+  var busca=document.getElementById("ppSearch");
+  if(busca)busca.addEventListener("focusin",function(){fechar()});
+  window.addEventListener("resize",function(){fechar()});
+  if(window.MutationObserver)new MutationObserver(pintar).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  userBtn.addEventListener("click",function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    setTimeout(function(){
-      if(burger.getAttribute("aria-expanded")!=="true")burger.click();
-      menu.scrollTop=0;
-      sincronizarBotao();
-    },0);
-  });
-
-  contaSair.addEventListener("click",function(){
-    contaSair.disabled=true;
-    fetch("/api/account?action=logout",{
-      method:"POST",
-      credentials:"same-origin",
-      cache:"no-store",
+  /* mudar senha: usa o link de redefinição por e-mail que o site já tem */
+  var senha=document.getElementById("acctSenha"),senhaT=document.getElementById("acctSenhaT"),senhaC=document.getElementById("acctSenhaC");
+  function estadoSenha(e){
+    if(!senha)return;
+    senha.classList.toggle("ok",e==="ok");senha.classList.toggle("err",e==="err");
+    senha.disabled=(e==="envio"||e==="ok");
+    senhaT.textContent=e==="envio"?"Enviando…":e==="ok"?"Link enviado":"Mudar senha";
+    senhaC.textContent=e==="ok"?"Confira sua caixa de entrada e o spam.":e==="err"?"Não foi possível enviar agora. Tente de novo em instantes.":"Enviaremos um link por e-mail.";
+  }
+  if(senha)senha.addEventListener("click",function(){
+    if(senhaEnviada||!account||!account.email)return;
+    var l=(document.documentElement.getAttribute("lang")||"pt").toLowerCase().slice(0,2);
+    estadoSenha("envio");
+    fetch("/api/account?action=request-password-reset",{
+      method:"POST",credentials:"same-origin",cache:"no-store",
       headers:{"content-type":"application/json"},
-      body:"{}"
+      body:JSON.stringify({email:account.email,language:l==="en"||l==="es"?l:"pt"})
+    }).then(function(r){if(!r.ok)throw new Error("falhou");senhaEnviada=true;estadoSenha("ok")})
+      .catch(function(){estadoSenha("err")});
+  });
+
+  sair.addEventListener("click",function(){
+    sair.disabled=true;
+    fetch("/api/account?action=logout",{
+      method:"POST",credentials:"same-origin",cache:"no-store",
+      headers:{"content-type":"application/json"},body:"{}"
     }).catch(function(){}).then(function(){
-      mostrarConta(null);
-      contaSair.disabled=false;
+      account=null;pintar();sair.disabled=false;fechar(true);
     });
   });
 
-  mostrarConta(null);
-  fetch("/api/account?action=collection",{
-    credentials:"same-origin",
-    cache:"no-store",
-    headers:{accept:"application/json"}
-  }).then(function(response){
-    if(response.status===401)return null;
-    if(!response.ok)throw new Error("conta indisponível");
-    return response.json();
-  }).then(mostrarConta).catch(function(){mostrarConta(null)});
+  pintar();
+  fetch("/api/account?action=me",{credentials:"same-origin",cache:"no-store",headers:{accept:"application/json"}})
+    .then(function(r){if(r.status===401)return null;if(!r.ok)throw new Error("conta indisponível");return r.json()})
+    .then(function(d){account=d&&d.account||null;pintar()})
+    .catch(function(){account=null;pintar()});
 })();
 </script>
 <style>
@@ -3901,29 +3957,6 @@ html body .wrap .topbar .nav :is(.burger#burger,#share,.btn.ctop,.userbtn#userBt
 }
 </style>
 <style>
-/* Conta so com coisas da conta */
-html body .wrap .topbar .menu.conta-only > a{display:none!important}
-</style>
-<script>
-(function(){
- var userBtn=document.getElementById('userBtn'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
- if(!userBtn||!burger||!menu)return;
- userBtn.addEventListener('click',function(){menu.classList.add('conta-only');},true);
- burger.addEventListener('click',function(){menu.classList.remove('conta-only');},true);
-})();
-</script>
-<script>
-/* Conta sem menu no celular */
-(function(){
- var userBtn=document.getElementById('userBtn'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
- if(!userBtn||!burger||!menu)return;
- var viaConta=false;
- userBtn.addEventListener('click',function(){viaConta=true;menu.classList.add('conta-only');
-   setTimeout(function(){menu.classList.add('conta-only');viaConta=false;},50);},true);
- burger.addEventListener('click',function(e){if(!viaConta)menu.classList.remove('conta-only');},true);
-})();
-</script>
-<style>
 #ppHead #menu .pp-langrow{display:flex;flex-wrap:wrap;margin:0 0 12px;padding:4px 4px 14px;border-top:0;border-bottom:1px solid rgba(214,90,140,.3)}
 #ppHead #menu .pp-langtit{flex-basis:100%;font:600 .8rem Poppins,system-ui,sans-serif;color:var(--pp-ink)}
 #ppHead .pp-arrow{position:absolute;top:100%;height:var(--pp-r2);width:40px;border:0;padding:0;z-index:2;cursor:pointer;color:var(--pp-deep);font:600 26px/1 system-ui;animation:ppNudge 1.2s ease-in-out infinite}
@@ -4157,5 +4190,191 @@ html body .wrap #formula .sec-head h2{
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajusta);
 })();
 </script>
-<script>(function(){var t={pt:['Feito para os desejos','que só ','você conhece.'],en:['Made for the desires','only ','you know.'],es:['Hecho para los deseos','que solo ','tú conoces.']};function a(){var l=localStorage.getItem('pp_lang')||'pt';var v=t[l]||t.pt;document.querySelectorAll('h1').forEach(function(e){if(e.textContent.includes('desejos')||e.textContent.includes('desires')||e.textContent.includes('deseos'))e.innerHTML=v[0]+'<br>'+v[1]+'<em>'+v[2]+'</em>'})}setInterval(a,600);a()})()</script><script>document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/a partir de R\$|entrega em 2 a 7 dias/i.test(e.textContent))e.style.display='none'})</script><script>(function(){document.querySelectorAll('a,button').forEach(e=>{if(/minha coleção|abrir minha coleção/i.test(e.textContent)&&e.closest('[class*=menu],[id*=menu],nav'))e.style.display='none'});var d=document.createElement('div');d.style.cssText='display:none;position:fixed;right:24px;top:72px;z-index:9999;background:#fff7fa;border:1px solid #e8c4d4;border-radius:16px;padding:16px';d.innerHTML='<b>Oi!</b><br><a href="colecao.html">Abrir minha coleção</a>';document.body.appendChild(d);document.addEventListener('click',e=>{var t=e.target.closest('button');if(t&&/^conta$/i.test(t.textContent.trim())){d.style.display=d.style.display==='none'?'block':'none'}})})()</script></body>
+<script>(function(){var t={pt:['Feito para os desejos','que só ','você conhece.'],en:['Made for the desires','only ','you know.'],es:['Hecho para los deseos','que solo ','tú conoces.']};function a(){var l=localStorage.getItem('pp_lang')||'pt';var v=t[l]||t.pt;document.querySelectorAll('h1').forEach(function(e){if(e.textContent.includes('desejos')||e.textContent.includes('desires')||e.textContent.includes('deseos'))e.innerHTML=v[0]+'<br>'+v[1]+'<em>'+v[2]+'</em>'})}setInterval(a,600);a()})()</script><script>document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/a partir de R\$|entrega em 2 a 7 dias/i.test(e.textContent))e.style.display='none'})</script><script>(function(){document.querySelectorAll('a,button').forEach(e=>{if(/minha coleção|abrir minha coleção/i.test(e.textContent)&&e.closest('[class*=menu],[id*=menu],nav'))e.style.display='none'});var d=document.createElement('div');d.style.cssText='display:none;position:fixed;right:24px;top:72px;z-index:9999;background:#fff7fa;border:1px solid #e8c4d4;border-radius:16px;padding:16px';d.innerHTML='<b>Oi!</b><br><a href="colecao.html">Abrir minha coleção</a>';document.body.appendChild(d);document.addEventListener('click',e=>{var t=e.target.closest('button');if(t&&/^conta$/i.test(t.textContent.trim())){d.style.display=d.style.display==='none'?'block':'none'}})})()</script><div class="tc" id="tc" role="dialog" aria-modal="true" aria-labelledby="tcTitle" hidden>
+  <div class="tc-card">
+    <header class="tc-head">
+      <div class="tc-ttl"><span class="tc-kicker">Pretty Poison</span><h2 id="tcTitle">Termos e Condições</h2></div>
+      <button class="tc-x" id="tcX" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="tc-body" id="tcBody"></div>
+  </div>
+</div>
+<style>
+/* ===== Termos e Condições (tela própria, aberta pelo link do rodapé) ===== */
+footer .tc-line{margin:14px 0 0}
+footer .tc-open{
+  display:inline-block;padding:6px 2px;border:0;border-bottom:1px solid rgba(180,63,120,.45);background:none;cursor:pointer;
+  font:500 .72rem/1.2 Poppins,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a03369;
+  transition:color .2s,border-color .2s;-webkit-tap-highlight-color:transparent;
+}
+footer .tc-open:hover,footer .tc-open:focus-visible{color:#6f1f4a;border-color:#6f1f4a}
+html.tc-lock,html.tc-lock body{overflow:hidden}
+.tc{
+  position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;
+  padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px));
+  background:rgba(60,20,40,.5);animation:tcFade .22s ease-out;
+}
+.tc[hidden]{display:none}
+.tc-card{
+  --tc-ink:#2a1a22;--tc-mut:#80606f;--tc-deep:#b43f78;--tc-line:rgba(190,80,125,.2);
+  display:flex;flex-direction:column;width:min(720px,100%);max-height:100%;overflow:hidden;
+  background:#fffcfe;border:1px solid var(--tc-line);border-radius:26px;
+  box-shadow:0 40px 90px -30px rgba(120,30,75,.65);color:var(--tc-ink);
+  font:400 16px/1.5 Poppins,system-ui,sans-serif;animation:tcRise .3s cubic-bezier(.2,.7,.2,1);
+}
+.tc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex:none;padding:26px 24px 18px 34px;border-bottom:1px solid var(--tc-line);background:linear-gradient(180deg,#fff7fb,#fffcfe)}
+.tc-ttl{min-width:0}
+.tc-kicker{display:block;margin:0 0 6px;font:500 .66rem/1 Poppins,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--tc-deep)}
+.tc-head h2{margin:0;font:600 clamp(1.6rem,5vw,2.15rem)/1.1 "Cormorant Garamond","Playfair Display",Georgia,serif;color:var(--tc-ink);letter-spacing:.01em}
+.tc-x{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:none;color:var(--tc-ink);cursor:pointer;transition:background .2s,color .2s}
+.tc-x:hover,.tc-x:focus-visible{background:rgba(211,106,149,.14);color:var(--tc-deep)}
+.tc-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.tc-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 34px calc(30px + env(safe-area-inset-bottom,0px))}
+.tc-sec{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:16px;padding:26px 0;border-bottom:1px solid var(--tc-line)}
+.tc-sec:last-of-type{border-bottom:0}
+.tc-num{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(211,106,149,.5);background:rgba(211,106,149,.08);color:var(--tc-deep);
+  font:600 1.15rem/1 "Cormorant Garamond","Playfair Display",Georgia,serif;
+}
+.tc-sec h3{margin:6px 0 12px;font:600 1.3rem/1.25 "Cormorant Garamond","Playfair Display",Georgia,serif;color:var(--tc-deep);letter-spacing:.01em}
+.tc-sec p{margin:0 0 12px;font-size:.92rem;line-height:1.8;color:#4a2a38}
+.tc-sec p:last-child{margin-bottom:0}
+.tc-sec a{color:var(--tc-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tc-acoes{display:flex;flex-direction:column;gap:10px;width:100%;max-width:290px;margin:14px auto 0}
+.tc-wa,.tc-fim{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 18px;border-radius:999px;cursor:pointer;font:600 .92rem/1.2 Poppins,system-ui,sans-serif;letter-spacing:.03em;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.tc-wa{border:1px solid var(--tc-deep);background:var(--tc-deep);color:#fff}
+.tc-wa:hover,.tc-wa:focus-visible{background:#a03369;border-color:#a03369}
+.tc-wa svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tc-fim{border:1px solid rgba(211,106,149,.5);background:none;color:var(--tc-deep)}
+.tc-fim:hover,.tc-fim:focus-visible{background:rgba(211,106,149,.1)}
+.tc :focus-visible{outline:2px solid var(--tc-deep);outline-offset:2px}
+@keyframes tcFade{from{opacity:0}to{opacity:1}}
+@keyframes tcRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:560px){
+  .tc{padding:10px}
+  .tc-card{border-radius:22px}
+  .tc-head{padding:22px 14px 14px 22px}
+  .tc-body{padding:4px 22px calc(26px + env(safe-area-inset-bottom,0px))}
+  .tc-sec{grid-template-columns:1fr;row-gap:10px;padding:22px 0}
+  .tc-num{width:34px;height:34px;font-size:1.05rem}
+  .tc-sec h3{margin:0 0 10px;font-size:1.22rem}
+}
+@media (prefers-reduced-motion:reduce){.tc,.tc-card{animation:none}}
+</style>
+<script>
+/* Termos e Condições: texto nos 3 idiomas do site, aberto por um link no fim do rodapé */
+(function(){
+  var tc=document.getElementById("tc"),body=document.getElementById("tcBody"),titulo=document.getElementById("tcTitle");
+  var x=document.getElementById("tcX"),foot=document.querySelector("footer");
+  if(!tc||!body||!foot)return;
+
+  var T={
+    pt:{abrir:"Termos e Condições",fechar:"Fechar",wa:"WhatsApp",falar:"Falar no WhatsApp",msg:"Olá! Vim pelo site da Pretty Poison e tenho uma dúvida.",s:[
+      ["Política de Compra e Disponibilização dos Produtos",[
+        "Após a confirmação do pagamento, o produto adquirido será disponibilizado digitalmente ao comprador por meio de um link para download.",
+        "O áudio também ficará registrado na seção “Minha Coleção”, onde o cliente poderá acessá-lo e realizar o download."]],
+      ["Prazo para Download",[
+        "Após a disponibilização do produto, o comprador terá o prazo de 48 horas para realizar o download do áudio adquirido.",
+        "Após esse período, o link de download ficará indisponível. Portanto, recomendamos que o cliente realize o download dentro do prazo estabelecido e salve o arquivo em seu dispositivo pessoal, garantindo que possa acessá-lo posteriormente."]],
+      ["Política de Reembolso e Problemas com a Compra",[
+        "Por se tratarem de produtos digitais, disponibilizados para download após a confirmação do pagamento, as compras são consideradas definitivas, não sendo realizados reembolsos por desistência, arrependimento ou insatisfação pessoal, ressalvadas as hipóteses previstas na legislação aplicável.",
+        "Em casos de cobrança duplicada, falhas na confirmação do pagamento, problemas na disponibilização do produto ou outras dificuldades relacionadas à compra, o cliente deverá entrar em contato diretamente com a Pretty Poison por meio do {wa} para que a situação seja analisada e devidamente solucionada."]],
+      ["Natureza dos Áudios Subliminares",[
+        "Os áudios subliminares disponibilizados pela Pretty Poison são ferramentas de autoafirmação desenvolvidas com o propósito de auxiliar processos de autoconhecimento, fortalecimento pessoal e reprogramação mental.",
+        "Seu conteúdo possui caráter complementar e não constitui tratamento, diagnóstico ou orientação médica ou psicológica.",
+        "Em nenhuma circunstância os áudios devem ser utilizados como substitutos de tratamentos, medicamentos, acompanhamento profissional ou orientações de profissionais da área da saúde."]]
+    ]},
+    en:{abrir:"Terms & Conditions",fechar:"Close",wa:"WhatsApp",falar:"Chat on WhatsApp",msg:"Hi! I came from the Pretty Poison website and I have a question.",s:[
+      ["Purchase and Product Delivery Policy",[
+        "After payment is confirmed, the product you purchased will be delivered digitally through a download link.",
+        "The audio will also be saved in the “My collection” section, where you can access it and download it."]],
+      ["Download Period",[
+        "Once the product is made available, you have 48 hours to download the audio you purchased.",
+        "After this period, the download link will no longer be available. We therefore recommend that you download the audio within the stated period and save the file on your personal device, so you can access it later."]],
+      ["Refund Policy and Purchase Issues",[
+        "As these are digital products, made available for download after payment is confirmed, purchases are final. No refunds are given for withdrawal, change of mind or personal dissatisfaction, except in the cases provided for by applicable law.",
+        "In cases of duplicate charges, payment confirmation failures, problems with the delivery of the product or other difficulties related to your purchase, please contact Pretty Poison directly via {wa} so the situation can be reviewed and properly resolved."]],
+      ["Nature of the Subliminal Audios",[
+        "The subliminal audios offered by Pretty Poison are self-affirmation tools developed to support self-knowledge, personal strengthening and mental reprogramming.",
+        "Their content is complementary and does not constitute treatment, diagnosis, or medical or psychological advice.",
+        "Under no circumstances should the audios be used as a substitute for treatment, medication, professional care or the guidance of healthcare professionals."]]
+    ]},
+    es:{abrir:"Términos y Condiciones",fechar:"Cerrar",wa:"WhatsApp",falar:"Hablar por WhatsApp",msg:"¡Hola! Vengo del sitio de Pretty Poison y tengo una duda.",s:[
+      ["Política de Compra y Entrega de los Productos",[
+        "Tras la confirmación del pago, el producto adquirido se entregará de forma digital al comprador mediante un enlace de descarga.",
+        "El audio también quedará registrado en la sección «Mi colección», donde el cliente podrá acceder a él y descargarlo."]],
+      ["Plazo de Descarga",[
+        "Una vez disponible el producto, el comprador tendrá un plazo de 48 horas para descargar el audio adquirido.",
+        "Transcurrido ese plazo, el enlace de descarga dejará de estar disponible. Por ello, recomendamos que el cliente realice la descarga dentro del plazo establecido y guarde el archivo en su dispositivo personal, para poder acceder a él posteriormente."]],
+      ["Política de Reembolso y Problemas con la Compra",[
+        "Al tratarse de productos digitales, disponibles para descarga tras la confirmación del pago, las compras se consideran definitivas y no se realizan reembolsos por desistimiento, arrepentimiento o insatisfacción personal, salvo en los supuestos previstos por la legislación aplicable.",
+        "En caso de cobro duplicado, fallos en la confirmación del pago, problemas en la entrega del producto u otras dificultades relacionadas con la compra, el cliente deberá ponerse en contacto directamente con Pretty Poison por {wa} para que la situación sea analizada y resuelta debidamente."]],
+      ["Naturaleza de los Audios Subliminales",[
+        "Los audios subliminales que ofrece Pretty Poison son herramientas de autoafirmación desarrolladas con el propósito de apoyar procesos de autoconocimiento, fortalecimiento personal y reprogramación mental.",
+        "Su contenido tiene carácter complementario y no constituye tratamiento, diagnóstico ni orientación médica o psicológica.",
+        "En ninguna circunstancia deben utilizarse los audios como sustituto de tratamientos, medicamentos, acompañamiento profesional ni orientaciones de profesionales de la salud."]]
+    ]}
+  };
+
+  /* rodapé: o link bem no finalzinho */
+  var linha=document.createElement("p");linha.className="tc-line";
+  var abrirBtn=document.createElement("button");abrirBtn.type="button";abrirBtn.className="tc-open";abrirBtn.id="tcOpen";
+  abrirBtn.setAttribute("aria-haspopup","dialog");abrirBtn.textContent="Termos e Condições";
+  linha.appendChild(abrirBtn);foot.appendChild(linha);
+
+  function idioma(){
+    var l=(document.documentElement.getAttribute("lang")||"pt").toLowerCase().slice(0,2);
+    return T[l]?l:"pt";
+  }
+  function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function numeral(n){return String(n)}
+  function render(){
+    var d=T[idioma()],wa="https://wa.me/"+(window.WHATSAPP||"5511932716435");
+    abrirBtn.textContent=d.abrir;titulo.textContent=d.abrir;x.setAttribute("aria-label",d.fechar);
+    var h="";
+    d.s.forEach(function(sec,i){
+      h+='<section class="tc-sec"><span class="tc-num" aria-hidden="true">'+numeral(i+1)+'</span><div><h3>'+esc(sec[0])+'</h3>';
+      sec[1].forEach(function(p){
+        h+="<p>"+esc(p).replace("{wa}",'<a href="'+wa+'" target="_blank" rel="noopener">'+d.wa+"</a>")+"</p>";
+      });
+      h+="</div></section>";
+    });
+    h+='<div class="tc-acoes"><a class="tc-wa" href="'+wa+'?text='+encodeURIComponent(d.msg)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9.2 9.1c.2 2.6 2.7 5.1 5.5 5.6l1-1.3-1.9-.9-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-.9-1.9-1.5.7z"/></svg><span>'+esc(d.falar)+'</span></a><button class="tc-fim" id="tcFim" type="button">'+esc(d.fechar)+"</button></div>";
+    body.innerHTML=h;
+    var fim=document.getElementById("tcFim");if(fim)fim.addEventListener("click",function(){fechar(true)});
+  }
+  var voltar=null;
+  function abrir(){
+    render();
+    if(typeof window.fechaMenu==="function")window.fechaMenu();
+    voltar=document.activeElement;
+    tc.hidden=false;document.documentElement.classList.add("tc-lock");
+    body.scrollTop=0;x.focus({preventScroll:true});
+  }
+  function fechar(foco){
+    if(tc.hidden)return;
+    tc.hidden=true;document.documentElement.classList.remove("tc-lock");
+    if(foco&&voltar&&voltar.focus)voltar.focus({preventScroll:true});
+  }
+  abrirBtn.addEventListener("click",abrir);
+  x.addEventListener("click",function(){fechar(true)});
+  tc.addEventListener("click",function(e){if(e.target===tc)fechar(true)});
+  document.addEventListener("keydown",function(e){
+    if(tc.hidden)return;
+    if(e.key==="Escape"){e.stopPropagation();fechar(true);return}
+    if(e.key==="Tab"){ /* mantém o foco dentro da tela */
+      var f=[].slice.call(tc.querySelectorAll("a[href],button:not([disabled])"));
+      if(!f.length)return;
+      var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+    }
+  },true);
+  if(window.MutationObserver)new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  render();
+})();
+</script>
+
+</body>
 </html>
