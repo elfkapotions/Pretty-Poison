@@ -743,7 +743,7 @@ for (const input of document.querySelectorAll('#loginBox input[type=password]'))
  opts.addEventListener('click',function(e){var b=e.target.closest('.pp-payopt');if(!b)return;
   opts.querySelectorAll('.pp-payopt').forEach(function(x){x.classList.toggle('sel',x===b);});
   var card=b.dataset.m==='card';pixPanel.hidden=card;stripe.hidden=!card;});
- new MutationObserver(function(){if(stripe.hidden&&opts.querySelector('[data-m=card]').classList.contains('sel'))return;}).observe(stripe,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(function(){var card=opts.querySelector('[data-m=card]').classList.contains('sel');if(!card&&!stripe.hidden)stripe.hidden=true;}).observe(stripe,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
