@@ -1116,7 +1116,7 @@ html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Disp
 #readyProducts .card .desc{font-size:.9rem;line-height:1.45;opacity:.82;margin:6px 0}
 #readyProducts{margin-bottom:22px}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
-#cartDrawer .btn,#cart .btn,.cart-actions .btn{min-height:52px!important;margin:2px 0!important}#cart{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;max-height:100dvh!important}#cart .btn{min-height:52px!important;margin:1px 0!important;width:100%!important}@media (max-width:720px){#cart{max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}#cart .btn{margin:1px 0!important}}.pp-item h3,.pp-item h4,.item h3,.card h3{font-style:normal!important}@media (max-width:720px){.card .btn,.pp-card .btn{width:100%!important;min-height:44px!important;padding:10px 14px!important;margin:2px 0!important}}</style>
+#cartDrawer .btn,#cart .btn,.cart-actions .btn{min-height:52px!important;margin:2px 0!important}#cart{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;max-height:100dvh!important}#cart .btn{min-height:52px!important;margin:1px 0!important;width:100%!important}@media (max-width:720px){#cart{max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}#cart .btn{margin:1px 0!important}}</style>
 <style>
 /* menu completo, em todas as telas */
 html body .wrap .nav .link{display:none}
@@ -2119,7 +2119,7 @@ applyLang();
     <div class="kpanel" id="kp-sobre" role="tabpanel" aria-labelledby="kt-sobre">
     <p class="sec-lead">Que tal ter a experiência de comprar um produto ou acessório de beleza na minha loja online e recebê-lo direto na sua casa?</p>
     <p class="sec-lead">Eu faço o envio com muito cuidado e atenção, e com um toque especial pensado em você, sim, os pedidos estão sendo enviados com brinde!</p>
-    <ul class="sec-facts"></ul>
+    <ul class="sec-facts"><li>Produtos e acessórios de beleza</li><li>Loja online na Shopee</li><li>Pedidos com brinde</li></ul>
     <a class="btn kirsche-btn" href="https://br.shp.ee/RGaGZ185" target="_blank" rel="noopener">Visitar a Kirsche na Shopee</a>
     </div>
     <div class="kpanel" id="kp-aval" role="tabpanel" aria-labelledby="kt-aval" hidden>
@@ -2856,9 +2856,9 @@ Conhecer os áudios|See the audios
 Conheça a Kirsche!|Meet Kirsche!
 Que tal ter a experiência de comprar um produto ou acessório de beleza na minha loja online e recebê-lo direto na sua casa?|How about buying a beauty product or accessory from my online store and getting it delivered straight to your home?
 Eu faço o envio com muito cuidado e atenção, e com um toque especial pensado em você, sim, os pedidos estão sendo enviados com brinde!|I ship with great care and attention, with a special touch made for you. Yes, orders are being shipped with a free gift!
-|Beauty products and accessories
-|Online store on Shopee
-|Orders with a free gift
+Produtos e acessórios de beleza|Beauty products and accessories
+Loja online na Shopee|Online store on Shopee
+Pedidos com brinde|Orders with a free gift
 Visitar a Kirsche na Shopee|Visit Kirsche on Shopee
 Avaliações reais de quem já comprou na Kirsche, direto da Shopee. Toque para ampliar.|Real reviews from Kirsche customers, straight from Shopee. Tap to enlarge.
 Novidades|News
@@ -4099,6 +4099,24 @@ html body .wrap .hero::before{
   background-position:0 0,50% 0!important;
   background-repeat:no-repeat,no-repeat!important;
   background-blend-mode:soft-light,normal!important}
+</style>
+<style id="pp-mobile-delicado">
+/* ===== SOMENTE CELULAR: botões dos cards mais delicados + sem os textinhos rosa sob os títulos ===== */
+@media (max-width:720px){
+  html body .wrap .sec-head .sec-facts{display:none!important}
+  html body .wrap #catalogo .card .btns{gap:6px!important;padding:0 2px 2px!important}
+  html body .wrap #catalogo .card .btns .btn{
+    min-height:0!important;height:auto!important;padding:7px 10px!important;
+    font-size:.74rem!important;font-weight:500!important;letter-spacing:.01em;line-height:1.2!important;
+    border-radius:999px!important;display:flex!important;align-items:center;justify-content:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 8px rgba(40,20,35,.14)!important}
+  html body .wrap #catalogo .card .btns .btn.glassbtn{
+    border:1px solid rgba(244,189,209,.9)!important;
+    box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(214,90,140,.12)!important}
+  html body .wrap #catalogo .card .btns .btn:not(.glassbtn){
+    background:linear-gradient(180deg,rgba(78,70,78,.9),rgba(44,40,44,.94))!important;
+    border:1px solid rgba(255,255,255,.2)!important}
+}
 </style>
 <script>
 (function(){
