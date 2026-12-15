@@ -1800,7 +1800,7 @@ const t = (pt) => (TEXTS[LANG] && TEXTS[LANG][pt]) || pt;
 })();
 
 const money = (cents) => (cents / 100).toLocaleString(LOCALE, { style: 'currency', currency: 'BRL' });
-const params = new URLSearchParams(window.__search);
+const params = new URLSearchParams(window.location.search);
 const preselected = new Set((params.get('produtos') || params.get('produto') || '').split(',').map((id) => id.trim()).filter(Boolean));
 let orderId = params.get('order');
 let accessToken = params.get('token')

@@ -2042,7 +2042,7 @@ $('authForm').addEventListener('submit', async (event) => {
     });
     $('password').value = '';
     $('confirmPassword').value = '';
-    const voltar = new URLSearchParams(window.__search).get('voltar') || '';
+    const voltar = new URLSearchParams(window.location.search).get('voltar') || '';
     if (voltar === '/checkout.html' || voltar.startsWith('/checkout.html?')) {
       window.__go(voltar);
       return;
@@ -2062,7 +2062,7 @@ $('logout').addEventListener('click', async () => {
   showAuth();
 });
 
-const requestedMode = new URLSearchParams(window.__search).get('mode');
+const requestedMode = new URLSearchParams(window.location.search).get('mode');
 if (requestedMode === 'register' || requestedMode === 'login') setMode(requestedMode);
 
 $('openAuth').addEventListener('click', showAuth);
@@ -2236,8 +2236,8 @@ function showResetCard(token) {
   card.append(title, text, passLabel, confirmLabel, button, againBox, link, error);
   $('collectionCard').before(card);
 }
-const resetToken = new URLSearchParams(window.__search).get('reset') || '';
-const confirmToken = new URLSearchParams(window.__search).get('confirm') || '';
+const resetToken = new URLSearchParams(window.location.search).get('reset') || '';
+const confirmToken = new URLSearchParams(window.location.search).get('confirm') || '';
 if (resetToken) showResetCard(resetToken);
 else if (confirmToken) showConfirmCard(confirmToken);
 else loadCollection().catch(showAuth);
