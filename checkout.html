@@ -763,7 +763,7 @@ html body #stripeOption .muted{text-align:center;margin-top:12px}
   if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');return parseFloat(t)||0;}
  function upd(){var v=total();if(rate&&v>0){var approx=(v*rate).toLocaleString(loc,{style:'currency',currency:cur});
   btn.textContent=base+' · \u2248 '+approx;}}
- fetch('https://api.frankfurter.app/latest?from=BRL&to='+cur).then(function(r){return r.json();})
+ fetch('https://open.er-api.com/v6/latest/BRL').then(function(r){return r.json();})
   .then(function(d){rate=d&&d.rates&&d.rates[cur];upd();}).catch(function(){});
  new MutationObserver(upd).observe(sumEl,{childList:true,characterData:true,subtree:true});
  var note=btn.parentNode.querySelector('.muted');
