@@ -105,9 +105,9 @@ html body .wrap main :is(#buyerCard,#pixCard) :is(input,textarea){margin-top:5px
 html body .wrap main :is(#buyerCard,#pixCard) :is(input,textarea):focus{outline:0;border-color:rgba(214,90,140,.7);box-shadow:inset 0 1.5px 0 #fff,0 0 0 3px rgba(229,106,159,.25)}
 html body .wrap main #buyerCard input[readonly]{opacity:.8}
 html body .wrap main #pixCard textarea{border-radius:22px;font:500 .74rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;resize:none;color:var(--muted)}
-html body .wrap main #buyerCard #pay.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;margin-top:16px;border-radius:999px;font-size:1rem}
-#pay svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#pay:disabled{opacity:.5;cursor:not-allowed;filter:saturate(.6)}
+html body .wrap main #buyerCard :is(#pay,#payStripe).btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;margin-top:16px;border-radius:999px;font-size:1rem}
+#pay svg,#payStripe svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pay:disabled,#payStripe:disabled{opacity:.5;cursor:not-allowed;filter:saturate(.6)}
 #pay.loading{cursor:progress}
 .pp-seguro{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0 0;font-size:.76rem;color:var(--muted);text-align:center}
 .pp-seguro svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -230,10 +230,22 @@ html body .wrap .topbar .nav-centro .btn{background:transparent!important;border
   html body .wrap .topbar .nav-centro .acct-btn{width:32px;height:32px;min-width:32px}
 }
 </style>
-</head>
+<style>
+.pph{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(255,250,252,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(190,80,125,.16);box-shadow:0 12px 26px -24px rgba(170,60,110,.6);padding-top:env(safe-area-inset-top,0px)}
+.pph-r1{display:grid;grid-template-columns:88px 1fr 88px;align-items:center;height:56px;padding:0 8px}
+.pph a{text-decoration:none;color:#2b2529}
+.pph .pph-ico{display:grid;place-items:center;width:42px;height:42px}
+.pph-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pph .pph-logo{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;color:#c4578a;font:600 .9rem "Cormorant Garamond",Georgia,serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.pph-logo i{width:28px;height:28px;background:var(--logo) center/contain no-repeat}
+.pph-end{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.pph .acct-btn{width:36px;height:36px}
+html body .wrap{padding-top:calc(66px + env(safe-area-inset-top,0px))!important}
+html body .wrap main{margin-top:0!important;padding-top:0!important}
+</style></head>
 <body>
 <div class="wrap">
-  <header class="topbar"><nav class="nav glass nav-centro"><a class="btn glassbtn nav-voltar" href="/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</a><a class="logo" href="/"><span class="logo-name">Pretty Poison</span></a><a class="btn glassbtn nav-colecao" href="/colecao.html">Coleção</a></nav></header>
+  <header class="pph"><div class="pph-r1"><a class="pph-ico" href="/" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><a class="pph-logo" href="/"><i></i><span>Pretty Poison</span></a><div class="pph-end"><a class="pph-ico" href="/colecao.html" aria-label="Coleção"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></a></div></div></header>
   <span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span><div class="lib-title"><h1 class="lib-h1">Comprar</h1><p class="lib-sub">Áudios subliminares</p></div>
   <main>
   <section class="card" id="catalogCard">
@@ -258,8 +270,8 @@ html body .wrap .topbar .nav-centro .btn{background:transparent!important;border
     <button class="btn block" id="pay" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" stroke="none" style="stroke:none" aria-hidden="true"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg><span id="payLabel">Gerar Pix</span></button>
     <div class="selo-pix"><span class="selo-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Pix seguro</b><small>aprovado pelo Mercado Pago</small></span></div>
     <div id="stripeOption" hidden>
-      <button class="btn glassbtn block" id="payStripe" type="button">Pay by card · Outside Brazil</button>
-      <p class="muted">International card, Apple Pay or Google Pay. Price in BRL; your local currency may be shown when available.</p>
+      <button class="btn block" id="payStripe" type="button">Pay by card · Outside Brazil</button>
+      <p class="muted">Aceitamos cartões internacionais, Apple Pay e Google Pay. Os pagamentos são feitos em reais (BRL), e o valor convertido para sua moeda pode variar.</p>
     </div>
     <p id="error" role="alert"></p>
   </section>
@@ -748,30 +760,8 @@ for (const input of document.querySelectorAll('#loginBox input[type=password]'))
  new MutationObserver(function(){var card=opts.querySelector('[data-m=card]').classList.contains('sel');if(!card&&!stripe.hidden)stripe.hidden=true;}).observe(stripe,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
-<style>
-/* Pay by card grande e intuitivo */
-html body #payStripe{background:linear-gradient(180deg,#4a3f45,#171210)!important;color:#fff!important;border:0!important;padding:18px 22px!important;font-size:1.08rem!important;font-weight:800!important;min-height:62px!important;box-shadow:0 16px 32px rgba(23,18,16,.28)!important}
-html body #stripeOption .muted{text-align:center;margin-top:12px}
-</style>
-<script>
-/* Valor aproximado na moeda da cliente */
-(function(){
- var btn=document.getElementById('payStripe'),sumEl=document.getElementById('ppSum');
- if(!btn||!sumEl)return;
- var lang=(localStorage.getItem('pp_lang')||navigator.language||'pt').slice(0,2);
- var cur=lang==='es'?'EUR':'USD',loc=lang==='es'?'es-ES':'en-US';
- var base=btn.textContent.trim(),rate=null;
- function total(){var t=sumEl.textContent.replace(/[^0-9.,]/g,'');if(!t)return 0;
-  if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');return parseFloat(t)||0;}
- function upd(){var v=total();if(rate&&v>0){var approx=(v*rate).toLocaleString(loc,{style:'currency',currency:cur});
-  var a=document.getElementById('ppCardAmount');if(a)a.textContent='\u2248 '+approx;else btn.textContent=base+' · \u2248 '+approx;}}
- fetch('https://open.er-api.com/v6/latest/BRL').then(function(r){return r.json();})
-  .then(function(d){rate=d&&d.rates&&d.rates[cur];upd();}).catch(function(){});
- new MutationObserver(upd).observe(sumEl,{childList:true,characterData:true,subtree:true});
- var note=btn.parentNode.querySelector('.muted');
- if(note&&lang!=='pt')note.textContent+=lang==='es'?' El valor es aproximado; el importe final se muestra en la siguiente pantalla.':' Amount is approximate; the final amount is shown on the next screen.';
-})();
-</script>
+
+
 <style>
 /* Símbolo Pix do botão limpo e menor */
 html body #pay svg{width:18px!important;height:18px!important;stroke:none!important;fill:#fff!important}
@@ -787,20 +777,25 @@ html body #pay svg{width:18px!important;height:18px!important;stroke:none!import
  opt.appendChild(d);
 })();
 </script>
-<style>
-/* Valor ao lado do nome no botão do cartão */
-html body #payStripe{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px;text-align:left!important}
-html body #payStripe .pp-card-name{display:flex;flex-direction:column;line-height:1.25}
-html body #payStripe .pp-card-name small{font-size:.78rem;font-weight:600;opacity:.8}
-html body #payStripe #ppCardAmount{font-size:1.15rem;font-weight:800;white-space:nowrap}
-</style>
+
+
+<style>#stripeOption .muted{text-align:center;margin-top:12px}</style>
 <script>
+/* Botão do cartão: igual ao do Pix, com o valor estimado */
 (function(){
- var btn=document.getElementById('payStripe');if(!btn)return;
- var lang=(localStorage.getItem('pp_lang')||navigator.language||'pt').slice(0,2);
- var T={pt:['Pagar com cartão','Fora do Brasil'],en:['Pay by card','Outside Brazil'],es:['Pagar con tarjeta','Fuera de Brasil']}[lang]||['Pay by card','Outside Brazil'];
- btn.innerHTML='<span class="pp-card-name"><span>'+T[0]+'</span><small>\u2022 '+T[1]+'</small></span><span id="ppCardAmount"></span>';
+ var btn=document.getElementById('payStripe'),sum=document.getElementById('ppSum');if(!btn||!sum)return;
+ var lang='';try{lang=localStorage.getItem('pp_lang')}catch(e){}lang=(lang||navigator.language||'pt').slice(0,2);
+ var cur=lang==='es'?'EUR':'USD',loc=lang==='es'?'es-ES':lang==='pt'?'pt-BR':'en-US';
+ var rate=cur==='EUR'?0.179:0.195; /* reserva se a cotação não carregar */
+ var nome={pt:'Pagar com cartão',es:'Pagar con tarjeta'}[lang]||'Pay by card';
+ btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span id="cardLabel"></span>';
+ function upd(){var v=Number(sum.textContent.replace(/\D/g,''))/100;
+  document.getElementById('cardLabel').textContent=nome+(v?' · \u2248 '+(v*rate).toLocaleString(loc,{style:'currency',currency:cur}):'');}
+ new MutationObserver(upd).observe(sum,{childList:true,characterData:true,subtree:true});upd();
+ fetch('https://open.er-api.com/v6/latest/BRL').then(function(r){return r.json()}).then(function(d){if(d&&d.rates&&d.rates[cur]){rate=d.rates[cur];upd()}}).catch(function(){});
+ var note=btn.parentNode.querySelector('.muted');
+ if(note)note.textContent=lang==='pt'?'Aceitamos cartões internacionais, Apple Pay e Google Pay. Os pagamentos são feitos em reais (BRL), e o valor convertido para sua moeda pode variar.':lang==='es'?'Aceptamos tarjetas internacionales, Apple Pay y Google Pay. Los pagos se realizan en reales brasileños (BRL), y el importe convertido a tu moneda puede variar.':'We accept international cards, Apple Pay and Google Pay. Payments are made in Brazilian reais (BRL), and the amount converted to your currency may vary.';
 })();
 </script>
-</body>
+<style>html body .wrap main :is(#catalogCard,#buyerCard,#pixCard,#accountCard,#stripeCard){overflow:visible!important}</style></body>
 </html>
