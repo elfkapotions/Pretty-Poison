@@ -751,5 +751,24 @@ for (const input of document.querySelectorAll('#loginBox input[type=password]'))
 html body #payStripe{background:linear-gradient(180deg,#4a3f45,#171210)!important;color:#fff!important;border:0!important;padding:18px 22px!important;font-size:1.08rem!important;font-weight:800!important;min-height:62px!important;box-shadow:0 16px 32px rgba(23,18,16,.28)!important}
 html body #stripeOption .muted{text-align:center;margin-top:12px}
 </style>
+<script>
+/* Valor aproximado na moeda da cliente */
+(function(){
+ var btn=document.getElementById('payStripe'),sumEl=document.getElementById('ppSum');
+ if(!btn||!sumEl)return;
+ var lang=(localStorage.getItem('pp_lang')||navigator.language||'pt').slice(0,2);
+ var cur=lang==='es'?'EUR':'USD',loc=lang==='es'?'es-ES':'en-US';
+ var base=btn.textContent.trim(),rate=null;
+ function total(){var t=sumEl.textContent.replace(/[^0-9.,]/g,'');if(!t)return 0;
+  if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');return parseFloat(t)||0;}
+ function upd(){var v=total();if(rate&&v>0){var approx=(v*rate).toLocaleString(loc,{style:'currency',currency:cur});
+  btn.textContent=base+' · \u2248 '+approx;}}
+ fetch('https://api.frankfurter.app/latest?from=BRL&to='+cur).then(function(r){return r.json();})
+  .then(function(d){rate=d&&d.rates&&d.rates[cur];upd();}).catch(function(){});
+ new MutationObserver(upd).observe(sumEl,{childList:true,characterData:true,subtree:true});
+ var note=btn.parentNode.querySelector('.muted');
+ if(note&&lang!=='pt')note.textContent+=lang==='es'?' El valor es aproximado; el importe final se muestra en la siguiente pantalla.':' Amount is approximate; the final amount is shown on the next screen.';
+})();
+</script>
 </body>
 </html>
