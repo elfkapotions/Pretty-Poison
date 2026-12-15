@@ -3435,5 +3435,16 @@ html body .wrap .topbar .menu.conta-only > a{display:none!important}
  burger.addEventListener('click',function(){menu.classList.remove('conta-only');},true);
 })();
 </script>
+<script>
+/* Conta sem menu no celular */
+(function(){
+ var userBtn=document.getElementById('userBtn'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+ if(!userBtn||!burger||!menu)return;
+ var viaConta=false;
+ userBtn.addEventListener('click',function(){viaConta=true;menu.classList.add('conta-only');
+   setTimeout(function(){menu.classList.add('conta-only');viaConta=false;},50);},true);
+ burger.addEventListener('click',function(e){if(!viaConta)menu.classList.remove('conta-only');},true);
+})();
+</script>
 </body>
 </html>
