@@ -4157,6 +4157,5 @@ html body .wrap #formula .sec-head h2{
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajusta);
 })();
 </script>
-<script>(function(){var t={pt:'Feito para os desejos que só você conhece',en:'Made for the desires only you know',es:'Hecho para los deseos que solo tú conoces'};function a(){var l=localStorage.getItem('pp_lang')||'pt';document.querySelectorAll('h1').forEach(function(e){if(e.textContent.includes('desejos')||e.textContent.includes('desires')||e.textContent.includes('deseos'))e.textContent=t[l]||t.pt})}
-setInterval(a,600);a()})()</script></body>
+<script>(function(){var t={pt:['Feito para os desejos','que só ','você conhece.'],en:['Made for the desires','only ','you know.'],es:['Hecho para los deseos','que solo ','tú conoces.']};function a(){var l=localStorage.getItem('pp_lang')||'pt';var v=t[l]||t.pt;document.querySelectorAll('h1').forEach(function(e){if(e.textContent.includes('desejos')||e.textContent.includes('desires')||e.textContent.includes('deseos'))e.innerHTML=v[0]+'<br>'+v[1]+'<em>'+v[2]+'</em>'})}setInterval(a,600);a()})()</script></body>
 </html>
