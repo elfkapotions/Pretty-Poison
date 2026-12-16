@@ -2011,7 +2011,7 @@ async function createOrder(paymentMethod) {
     if (paymentMethod === 'stripe') {
       const redirectUrl = data.order.payment?.redirectUrl;
       if (!redirectUrl) throw new Error('stripe_not_configured');
-      window.__go(redirectUrl);
+      window.location.assign(redirectUrl);
       return;
     }
     showPix(data.order);

@@ -2044,7 +2044,7 @@ $('authForm').addEventListener('submit', async (event) => {
     $('confirmPassword').value = '';
     const voltar = new URLSearchParams(window.location.search).get('voltar') || '';
     if (voltar === '/checkout.html' || voltar.startsWith('/checkout.html?')) {
-      window.__go(voltar);
+      window.location.assign(voltar);
       return;
     }
     await loadCollection();
