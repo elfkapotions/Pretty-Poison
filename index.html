@@ -1117,7 +1117,7 @@ html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Disp
 #readyProducts .card .desc{font-size:.9rem;line-height:1.45;opacity:.82;margin:6px 0}
 #readyProducts{margin-bottom:22px}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
-#cartDrawer .btn,#cart .btn,.cart-actions .btn{min-height:52px!important;margin:2px 0!important}#cart{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;max-height:100dvh!important}#cart .btn{min-height:52px!important;margin:1px 0!important;width:100%!important}@media (max-width:720px){#cart{max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}#cart .btn{margin:1px 0!important}}</style>
+#cartDrawer .btn,#cart .btn,.cart-actions .btn{min-height:52px!important;margin:2px 0!important}#cart{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;max-height:100dvh!important}#cart .btn{min-height:52px!important;margin:1px 0!important;width:100%!important}@media (max-width:720px){#cart{max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}#cart .btn{margin:1px 0!important}}#mDesc mark,#mBenefits mark,#mUsage mark{background:#ffd6e7;color:inherit;padding:0 3px;border-radius:4px}</style>
 <style>
 /* menu completo, em todas as telas */
 html body .wrap .nav .link{display:none}
@@ -2317,11 +2317,25 @@ var modalPadrao = {
   benefits: $("#mBenefits").innerHTML,
   usage: $("#mUsage").textContent
 };
+
+function richHtml(v){
+  var tpl=document.createElement("template"); tpl.innerHTML=String(v||"");
+  var ok={B:1,STRONG:1,I:1,EM:1,MARK:1,BR:1,P:1,UL:1,OL:1,LI:1};
+  (function walk(node){ Array.prototype.slice.call(node.childNodes).forEach(function(c){
+    if(c.nodeType===1){ walk(c);
+      if(!ok[c.tagName]){ var f=document.createDocumentFragment(); while(c.firstChild)f.appendChild(c.firstChild); c.replaceWith(f); return; }
+      Array.prototype.slice.call(c.attributes).forEach(function(a){c.removeAttribute(a.name);});
+    } else if(c.nodeType!==3){ c.remove(); }
+  }); })(tpl.content);
+  var html=tpl.innerHTML;
+  if(!/<[a-z]/i.test(html)) html=esc(String(v||"")).replace(/\r?\n/g,"<br>");
+  return html;
+}
 function preencherDetalhes(x){
-  $("#mDesc").textContent = x && x.description ? x.description : "";
+  $("#mDesc").innerHTML = richHtml(x && x.description ? x.description : "");
   var beneficios = x && Array.isArray(x.benefits) ? x.benefits : [];
-  $("#mBenefits").innerHTML = beneficios.map(function(b){ return "<li>"+esc(b)+"</li>"; }).join("");
-  $("#mUsage").textContent = x && x.usage ? x.usage : "";
+  $("#mBenefits").innerHTML = beneficios.map(function(b){ return "<li>"+richHtml(b)+"</li>"; }).join("");
+  $("#mUsage").innerHTML = richHtml(x && x.usage ? x.usage : "");
 }
 function restaurarDetalhes(){
   $("#mDesc").textContent = modalPadrao.desc;

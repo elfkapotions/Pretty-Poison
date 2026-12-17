@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin — Pretty Poison</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/tema.css">
+<style>
+.rich-wrap{margin:4px 0 10px}.rich-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.rich-bar button{padding:6px 14px;border:1px solid #e8c4d4;border-radius:999px;background:#fff7fa;color:#7a1e3c;font-size:13px;cursor:pointer;font-family:inherit}
+.rich-bar button:hover{background:#ffe3ee}
+.rich-editor{min-height:64px;padding:10px 12px;border:1px solid #e8c4d4;border-radius:12px;background:#fff;color:#3a2430;line-height:1.55;outline:none}
+.rich-editor:focus{border-color:#d97ba6;box-shadow:0 0 0 3px rgba(217,123,166,.18)}
+.rich-editor mark,#products mark{background:#ffd6e7;color:inherit;padding:0 3px;border-radius:4px}
+.rich-hint{font-size:12px;color:#9a6a7d;margin:2px 0 6px}
+</style>
 </head>
 <body>
 <div class="wrap"><span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span><header class="topbar"><nav class="nav glass"><a class="logo" href="/"><span class="mark mini" aria-hidden="true"></span><span class="logo-name">Pretty Poison</span></a><div class="links"><a class="btn glassbtn" href="/">Loja</a></div></nav></header><section class="hero interna"><span class="mark" role="img" aria-label="Logo Pretty Poison"></span><h1>Admin</h1><p class="by">By Elfka</p><p class="eyebrow">Áudios subliminares</p></section><main>
@@ -22,9 +31,9 @@
     <h2>Cadastrar / editar produto pronto</h2>
     <label>ID (opcional; deixe vazio para criar) <input id="productId" placeholder="ex.: emagrecimento"></label>
     <label>Nome <input id="name"></label>
-    <label>Descrição <textarea id="description" rows="3"></textarea></label>
-    <label>Benefícios (um por linha) <textarea id="benefits" rows="6"></textarea></label>
-    <label>Como ouvir <textarea id="usage" rows="4"></textarea></label>
+    <label>Descrição</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="description"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="description"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="description">Grifado</button></div><div class="rich-editor" id="description" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Descrição"></div><p class="rich-hint">Selecione uma frase e toque em Negrito, Itálico ou Grifado. Pode usar todos juntos.</p></div>
+    <label>Benefícios (um por linha)</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="benefits"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="benefits"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="benefits">Grifado</button></div><div class="rich-editor" id="benefits" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Benefícios (um por linha)"></div><p class="rich-hint">Um benefício por linha. Selecione uma frase para deixar em negrito, itálico ou grifada.</p></div>
+    <label>Como ouvir</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="usage"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="usage"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="usage">Grifado</button></div><div class="rich-editor" id="usage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Como ouvir"></div><p class="rich-hint">Selecione uma frase e toque em Negrito, Itálico ou Grifado.</p></div>
     <label>Preço em reais <input id="price" inputmode="decimal" placeholder="29,90"></label>
     <label>Arquivo MP4/MOV/MP3/M4A/WAV <input id="file" type="file" accept="video/mp4,video/quicktime,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,.mp4,.mov,.mp3,.m4a,.wav"></label>
     <label>Capa oficial (JPG, PNG ou WEBP, até 8 MB; ao editar, deixe vazio para manter a atual) <input id="cover" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>
@@ -50,12 +59,73 @@ async function api(path, options = {}) {
   return data;
 }
 
+
+const RICH_OK = new Set(['B','STRONG','I','EM','MARK','BR','P','UL','OL','LI','DIV']);
+function cleanRich(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = String(html || '');
+  const walk = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === 1) {
+        walk(child);
+        if (!RICH_OK.has(child.tagName)) { child.replaceWith(...child.childNodes); continue; }
+        for (const attr of [...child.attributes]) child.removeAttribute(attr.name);
+        if (child.tagName === 'DIV') { const p = document.createElement('p'); p.append(...child.childNodes); child.replaceWith(p); }
+      } else if (child.nodeType !== 3) child.remove();
+    }
+  };
+  walk(tpl.content);
+  return tpl.innerHTML.trim();
+}
+function editorHtml(id) { return cleanRich($(id).innerHTML); }
+function benefitsList() {
+  const el = $('benefits');
+  const blocks = [...el.querySelectorAll(':scope > div, :scope > p, :scope > li')];
+  const lines = blocks.length ? blocks.map((b) => cleanRich(b.innerHTML)) : cleanRich(el.innerHTML).split(/<br\s*\/?>/i);
+  return lines.map((l) => l.trim()).filter((l) => l.replace(/<[^>]+>/g, '').trim());
+}
+function setEditor(id, value) {
+  const v = String(value || '');
+  $(id).innerHTML = /<[a-z][\s\S]*>/i.test(v) ? cleanRich(v)
+    : v.split(/\r?\n/).map((l) => l.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('<br>');
+}
+document.querySelectorAll('[data-fmt]').forEach((btn) => {
+  btn.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    const target = $(btn.dataset.target);
+    target.focus();
+    if (btn.dataset.fmt === 'mark') {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !target.contains(sel.anchorNode)) return;
+      const range = sel.getRangeAt(0);
+      const mark = document.createElement('mark');
+      try { range.surroundContents(mark); }
+      catch { mark.append(range.extractContents()); range.insertNode(mark); }
+      sel.removeAllRanges();
+    } else {
+      document.execCommand(btn.dataset.fmt, false, null);
+    }
+  });
+});
+
 async function loadProducts() {
   const { products } = await api('/api/admin/products');
   $('products').innerHTML = products.length ? '' : 'Nenhum produto cadastrado.';
   for (const p of products) {
     const div = document.createElement('div');
-    div.textContent = `${p.name} — ${money(p.priceCents)} — ${p.active ? 'ativo' : 'inativo'} — ${p.cover ? 'com capa' : 'sem capa'} — ${p.id}`;
+    div.textContent = `${p.name} — ${money(p.priceCents)} — ${p.active ? 'ativo' : 'inativo'} — ${p.cover ? 'com capa' : 'sem capa'} — ${p.id} (toque para editar)`;
+    div.style.cursor = 'pointer';
+    div.addEventListener('click', () => {
+      $('productId').value = p.id || '';
+      $('name').value = p.name || '';
+      setEditor('description', p.description);
+      setEditor('benefits', Array.isArray(p.benefits) ? p.benefits.join('\n') : p.benefits);
+      setEditor('usage', p.usage);
+      $('price').value = (p.priceCents / 100).toFixed(2).replace('.', ',');
+      $('active').checked = Boolean(p.active);
+      $('saveStatus').textContent = 'Produto carregado para editar. Escolha o arquivo de novo para salvar.';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     $('products').append(div);
   }
 }
@@ -124,9 +194,9 @@ $('save').addEventListener('click', async () => {
       body: JSON.stringify({
         id: $('productId').value.trim() || undefined,
         name: $('name').value,
-        description: $('description').value,
-        benefits: $('benefits').value,
-        usage: $('usage').value,
+        description: editorHtml('description'),
+        benefits: benefitsList(),
+        usage: editorHtml('usage'),
         priceCents,
         active: $('active').checked,
         file: { pathname: blob.pathname, contentType, sizeBytes: file.size },
