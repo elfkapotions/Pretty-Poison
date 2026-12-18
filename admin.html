@@ -122,6 +122,22 @@ html body .wrap .lib-title::before{
 .prod-acoes button:disabled{opacity:.55;cursor:wait}
 #listStatus{color:#a83770;font-weight:600}
 @media (max-width:560px){.prod-row{flex-direction:column}.prod-cover{width:100%;height:120px}.prod-acoes button{flex:1}}
+/* Botões Entrar e Salvar no meio, como ela pediu */
+.btn-meio{display:flex;justify-content:center;margin:16px 0 4px}
+.btn-meio .btn{min-width:min(300px,100%);text-align:center}
+.btn-meio .btn:disabled{opacity:.6;cursor:wait}
+#saveStatus,#loginError{min-height:1.4em;margin:10px 0 0;text-align:center;font-weight:600;color:#a83770}
+#saveStatus.erro,#loginError{color:#b03060}
+#saveStatus.ok{color:#8a2a5c}
+/* Olhinho para ver a senha do admin */
+.senha-wrap{position:relative;display:block}
+.senha-wrap input{padding-right:56px!important}
+.olhinho{position:absolute;right:6px;top:calc(50% + 3px);transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;color:#a83770;cursor:pointer;padding:0}
+.olhinho:hover{background:#ffe3ee}
+.olhinho svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.olhinho .olho-fechado{display:none}
+.olhinho[aria-pressed="true"] .olho-aberto{display:none}
+.olhinho[aria-pressed="true"] .olho-fechado{display:block}
 </style>
 </head>
 <body>
@@ -134,8 +150,8 @@ html body .wrap .lib-title::before{
 
   <section class="card" id="loginCard">
     <h2>Entrar</h2>
-    <label>Senha de admin <input id="password" type="password" autocomplete="current-password"></label>
-    <button class="btn" id="login">Entrar</button>
+    <label>Senha de admin <span class="senha-wrap"><input id="password" type="password" autocomplete="current-password"><button type="button" class="olhinho" id="verSenha" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="olho-aberto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="olho-fechado" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6.5 9.5 6.5a17.6 17.6 0 0 1-3.2 3.7M6.6 7.4A16.9 16.9 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.3 3.3-.7"/></svg></button></span></label>
+    <div class="btn-meio"><button class="btn" id="login">Entrar</button></div>
     <p id="loginError" role="alert"></p>
   </section>
 
@@ -161,8 +177,8 @@ html body .wrap .lib-title::before{
     <label>Preço em reais <input id="price" inputmode="decimal" placeholder="29,90"></label>
     <label>Arquivo MP4/MOV/MP3/M4A/WAV (ao editar, deixe vazio para manter o atual) <input id="file" type="file" accept="video/mp4,video/quicktime,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,.mp4,.mov,.mp3,.m4a,.wav"></label>
     <label>Capa oficial (JPG, PNG ou WEBP, até 8 MB; ao editar, deixe vazio para manter a atual) <input id="cover" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>
-    <label><input id="active" type="checkbox" style="width:auto"> Ativo no catálogo</label>
-    <button class="btn" id="save">Salvar</button>
+    <label><input id="active" type="checkbox" style="width:auto" checked> Ativo no catálogo (aparece na loja)</label>
+    <div class="btn-meio"><button class="btn" id="save">Salvar</button></div>
     <p id="saveStatus" role="status"></p>
     </div>
   </section>
@@ -231,6 +247,50 @@ document.querySelectorAll('[data-fmt]').forEach((btn) => {
   });
 });
 
+
+// ===== Salvar sem dor de cabeça: conferir tudo ANTES de enviar o arquivo
+// grande, dizer em português o que faltou e não reenviar o que já subiu. =====
+function mostrarStatus(texto, tipo = '') {
+  const el = $('saveStatus');
+  el.textContent = texto;
+  el.className = tipo;
+  if (tipo === 'erro') el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function erroAmigavel(error) {
+  const codigo = String(error?.message || error || '');
+  const mapa = {
+    nome_obrigatorio: 'Falta o nome do áudio. Escreve o nome e toca em Salvar de novo — nada do que você preencheu se perdeu.',
+    nome_longo: 'O nome ficou longo demais (máximo de 200 letras). Encurta um pouquinho e salva de novo.',
+    preco_invalido: 'Falta o preço ou ele está estranho. Escreve só o valor, por exemplo 20 ou 29,90.',
+    arquivo_obrigatorio: 'Falta escolher o arquivo do áudio/vídeo. Toca no campo do arquivo, escolhe e salva de novo.',
+    tipo_de_arquivo_nao_suportado: 'Esse arquivo não é MP4, MOV, MP3, M4A ou WAV. Escolhe o áudio/vídeo nesses formatos.',
+    arquivo_grande: 'O arquivo passou de 250 MB. Exporta uma versão menor e tenta de novo.',
+    capa_deve_ser_jpg_png_ou_webp: 'A capa precisa ser JPG, PNG ou WEBP. Se a foto estiver em outro formato, manda ela para você mesma no WhatsApp e salva a que voltar, que ela vira JPG.',
+    capa_grande: 'A capa passou de 8 MB. Escolhe a mesma imagem em tamanho menor.',
+    invalid_name: 'O nome não foi aceito: confere se ele não ficou vazio nem longo demais.',
+    invalid_price: 'O preço não foi aceito: escreve só o valor, por exemplo 20 ou 29,90.',
+    invalid_product_id: 'O ID não foi aceito: usa só letras sem acento, números e hífen, ou deixa o ID vazio que eu crio sozinho.',
+    invalid_file_type: 'O tipo do arquivo não foi aceito: precisa ser MP4, MOV, MP3, M4A ou WAV.',
+    invalid_file_size: 'O tamanho do arquivo não foi aceito (máximo de 250 MB).',
+    invalid_cover_size: 'A capa passou de 8 MB. Escolhe a mesma imagem em tamanho menor.',
+    product_file_not_found: 'O arquivo não chegou inteiro ao armazenamento. Toca em Salvar de novo que eu reenvio.',
+    product_cover_not_found: 'A capa não chegou inteira ao armazenamento. Toca em Salvar de novo.',
+    unauthorized: 'Sua entrada no admin venceu. Recarrega a página, entra de novo e salva — o que você preencheu continua aqui se não fechar a aba.',
+  };
+  if (mapa[codigo]) return mapa[codigo];
+  if (/network|fetch|load failed|offline/i.test(codigo)) {
+    return 'A internet falhou no meio do envio. Confere a conexão e toca em Salvar de novo: o que já subiu não sobe outra vez.';
+  }
+  return 'Não consegui salvar agora (' + codigo + '). Nada do que você preencheu se perdeu: toca em Salvar de novo.';
+}
+function slugId(texto) {
+  return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+}
+// Se der erro depois de subir, tocar em Salvar de novo reaproveita o envio.
+const enviosProntos = new Map();
+function chaveEnvio(file) { return [file.name, file.size, file.lastModified].join('|'); }
+
 let produtosCache = [];
 let editandoId = '';
 
@@ -256,7 +316,7 @@ function limparFormulario() {
   $('cover').value = '';
   $('active').checked = true;
   $('formTitle').textContent = 'Cadastrar novo áudio';
-  $('saveStatus').textContent = '';
+  mostrarStatus('');
 }
 $('newProduct').addEventListener('click', () => { limparFormulario(); mostrarAba('form'); });
 
@@ -272,7 +332,7 @@ function carregarParaEditar(p) {
   $('cover').value = '';
   $('active').checked = Boolean(p.active);
   $('formTitle').textContent = 'Editar áudio';
-  $('saveStatus').textContent = 'Editando "' + (p.name || '') + '". Não precisa enviar o arquivo de novo: é só mudar o que quiser e tocar em Salvar.';
+  mostrarStatus('Editando "' + (p.name || '') + '". Não precisa enviar o arquivo de novo: é só mudar o que quiser e tocar em Salvar.');
   mostrarAba('form');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -284,7 +344,7 @@ async function acaoProduto(body, mensagem) {
     $('listStatus').textContent = mensagem;
     await loadProducts();
   } catch (error) {
-    $('listStatus').textContent = 'Não consegui arrumar (' + error.message + '). Tenta de novo.';
+    $('listStatus').textContent = erroAmigavel(error);
   }
 }
 
@@ -364,7 +424,25 @@ async function loadProducts() {
   }
 }
 
+// Olhinho: mostra/esconde a senha só neste aparelho, sem enviar para lugar nenhum.
+$('verSenha').addEventListener('click', () => {
+  const campo = $('password');
+  const mostrar = campo.type === 'password';
+  campo.type = mostrar ? 'text' : 'password';
+  $('verSenha').setAttribute('aria-pressed', String(mostrar));
+  $('verSenha').setAttribute('aria-label', mostrar ? 'Esconder senha' : 'Mostrar senha');
+  $('verSenha').title = mostrar ? 'Esconder senha' : 'Mostrar senha';
+  campo.focus();
+});
+$('password').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); $('login').click(); }
+});
+
 $('login').addEventListener('click', async () => {
+  const botao = $('login');
+  botao.disabled = true;
+  botao.textContent = 'Entrando…';
+  $('loginError').textContent = '';
   try {
     await api('/api/admin/login', {
       method: 'POST', body: JSON.stringify({ password: $('password').value }),
@@ -374,68 +452,106 @@ $('login').addEventListener('click', async () => {
     mostrarAba('list');
     await loadProducts();
   } catch {
-    $('loginError').textContent = 'Senha incorreta ou admin não configurado.';
+    $('loginError').textContent = 'Senha incorreta ou admin não configurado. Toca no olhinho para conferir o que você digitou.';
+  } finally {
+    botao.disabled = false;
+    botao.textContent = 'Entrar';
   }
 });
 
 $('save').addEventListener('click', async () => {
+  const botao = $('save');
   const file = $('file').files[0];
-  const idAtual = $('productId').value.trim();
-  // Editando um áudio que já existe, o arquivo atual fica: só envia se trocar.
+  const coverFile = $('cover').files[0];
+  // ID digitado com acento/espaço vira ID válido sozinho, sem travar o salvar.
+  const idDigitado = $('productId').value.trim();
+  const idAtual = produtosCache.some((p) => p.id === idDigitado) ? idDigitado : slugId(idDigitado);
+  if (idAtual !== idDigitado) $('productId').value = idAtual;
   const jaExiste = Boolean(idAtual) && produtosCache.some((p) => p.id === idAtual);
-  if (!file && !jaExiste) { $('saveStatus').textContent = 'Escolha o arquivo primeiro.'; return; }
-  $('save').disabled = true;
+
+  // Conferir TUDO antes de enviar qualquer arquivo: se faltar algo, avisa
+  // na hora, sem ela esperar o vídeo inteiro subir para descobrir.
+  const nome = $('name').value.trim();
+  const priceText = $('price').value.replace(/[^\d.,]/g, '').trim()
+    .replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+  const priceCents = Math.round(Number(priceText) * 100);
+  const typeByExtension = {
+    mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg',
+    m4a: 'audio/x-m4a', wav: 'audio/wav',
+  };
+  const coverTypes = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+  let contentType; let coverType;
   try {
-    const priceText = $('price').value.trim().replace(/\./g, '').replace(',', '.');
-    const priceCents = Math.round(Number(priceText) * 100);
+    if (!nome) throw new Error('nome_obrigatorio');
+    if (nome.length > 200) throw new Error('nome_longo');
     if (!Number.isInteger(priceCents) || priceCents <= 0) throw new Error('preco_invalido');
-    if (!$('name').value.trim()) throw new Error('nome_obrigatorio');
-    let arquivo;
+    if (!file && !jaExiste) throw new Error('arquivo_obrigatorio');
     if (file) {
       const extension = file.name.split('.').pop()?.toLowerCase();
-      const typeByExtension = {
-        mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg',
-        m4a: 'audio/x-m4a', wav: 'audio/wav',
-      };
-      const contentType = file.type || typeByExtension[extension];
+      contentType = typeByExtension[extension]
+        || (Object.values(typeByExtension).includes(file.type) ? file.type : '');
       if (!contentType) throw new Error('tipo_de_arquivo_nao_suportado');
-      const safeName = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9._-]+/g, '-').toLowerCase();
-      const pathname = `products/${Date.now()}-${safeName}`;
-      $('saveStatus').textContent = 'Enviando arquivo para o armazenamento privado…';
-      const blob = await uploadPresigned(pathname, file, {
-        access: 'private',
-        handleUploadUrl: '/api/admin/upload',
-        contentType,
-        multipart: file.size > 50 * 1024 * 1024,
-        onUploadProgress: ({ percentage }) => {
-          $('saveStatus').textContent = `Enviando… ${Math.round(percentage)}%`;
-        },
-      });
-      arquivo = { pathname: blob.pathname, contentType, sizeBytes: file.size };
+      if (file.size > 250 * 1024 * 1024) throw new Error('arquivo_grande');
+    }
+    if (coverFile) {
+      const coverExt = coverFile.name.split('.').pop()?.toLowerCase();
+      coverType = coverTypes[coverExt]
+        || (Object.values(coverTypes).includes(coverFile.type) ? coverFile.type : '');
+      if (!coverType) throw new Error('capa_deve_ser_jpg_png_ou_webp');
+      if (coverFile.size > 8 * 1024 * 1024) throw new Error('capa_grande');
+    }
+  } catch (error) {
+    mostrarStatus(erroAmigavel(error), 'erro');
+    return;
+  }
+
+  botao.disabled = true;
+  botao.textContent = 'Salvando…';
+  try {
+    let arquivo;
+    if (file) {
+      arquivo = enviosProntos.get(chaveEnvio(file));
+      if (!arquivo) {
+        const extension = file.name.split('.').pop()?.toLowerCase();
+        const safeName = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9._-]+/g, '-').toLowerCase();
+        const pathname = `products/${Date.now()}-${safeName}`;
+        mostrarStatus('Enviando o arquivo… 0% (não fecha esta aba)');
+        const blob = await uploadPresigned(pathname, file, {
+          access: 'private',
+          handleUploadUrl: '/api/admin/upload',
+          contentType,
+          multipart: file.size > 50 * 1024 * 1024,
+          onUploadProgress: ({ percentage }) => {
+            mostrarStatus(`Enviando o arquivo… ${Math.round(percentage)}% (não fecha esta aba)`);
+          },
+        });
+        arquivo = { pathname: blob.pathname, contentType, sizeBytes: file.size };
+        enviosProntos.set(chaveEnvio(file), arquivo);
+      }
     }
     let cover;
-    const coverFile = $('cover').files[0];
     if (coverFile) {
-      const coverTypes = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
-      const coverExt = coverFile.name.split('.').pop()?.toLowerCase();
-      const coverType = coverTypes[coverExt] || coverFile.type;
-      if (!Object.values(coverTypes).includes(coverType)) throw new Error('capa_deve_ser_jpg_png_ou_webp');
-      const coverName = coverFile.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9._-]+/g, '-').toLowerCase();
-      $('saveStatus').textContent = 'Enviando a capa…';
-      const coverBlob = await uploadPresigned(`products/covers/${Date.now()}-${coverName}`, coverFile, {
-        access: 'private',
-        handleUploadUrl: '/api/admin/upload',
-        contentType: coverType,
-      });
-      cover = { pathname: coverBlob.pathname, contentType: coverType, sizeBytes: coverFile.size };
+      cover = enviosProntos.get('capa|' + chaveEnvio(coverFile));
+      if (!cover) {
+        const coverName = coverFile.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9._-]+/g, '-').toLowerCase();
+        mostrarStatus('Enviando a capa…');
+        const coverBlob = await uploadPresigned(`products/covers/${Date.now()}-${coverName}`, coverFile, {
+          access: 'private',
+          handleUploadUrl: '/api/admin/upload',
+          contentType: coverType,
+        });
+        cover = { pathname: coverBlob.pathname, contentType: coverType, sizeBytes: coverFile.size };
+        enviosProntos.set('capa|' + chaveEnvio(coverFile), cover);
+      }
     }
+    mostrarStatus('Salvando na loja…');
     await api('/api/admin/products', {
       method: 'POST',
       body: JSON.stringify({
-        id: $('productId').value.trim() || undefined,
-        name: $('name').value,
+        id: idAtual || undefined,
+        name: nome,
         description: editorHtml('description'),
         benefits: benefitsList(),
         usage: editorHtml('usage'),
@@ -445,16 +561,19 @@ $('save').addEventListener('click', async () => {
         ...(cover ? { cover } : {}),
       }),
     });
-    $('saveStatus').textContent = 'Produto salvo.';
+    mostrarStatus('Produto salvo. ♡', 'ok');
     $('file').value = '';
     $('cover').value = '';
     await loadProducts();
     mostrarAba('list');
-    $('listStatus').textContent = 'Produto salvo.';
+    $('listStatus').textContent = '"' + nome + '" salvo'
+      + ($('active').checked ? ' e disponível na loja. ♡' : ' como indisponível (não aparece na loja).');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (error) {
-    $('saveStatus').textContent = `Não consegui salvar (${error.message}).`;
+    mostrarStatus(erroAmigavel(error), 'erro');
   } finally {
-    $('save').disabled = false;
+    botao.disabled = false;
+    botao.textContent = 'Salvar';
   }
 });
 </script>
