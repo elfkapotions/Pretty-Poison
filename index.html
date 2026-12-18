@@ -2271,7 +2271,38 @@ function capa(x){
 }
 var CATS = ["Todos","Paixão","Prosperidade","Glamour","Mentalidade","Beleza","Outros"];
 var filtro = "Todos";
-function contar(c){ return c === "Todos" ? P.length : P.filter(function(x){ return x.cat === c }).length; }
+var prontos = []; // produtos ativos vindos do admin (/api/products)
+function contar(c){
+  var fixos = c === "Todos" ? P.length : P.filter(function(x){ return x.cat === c }).length;
+  var doAdmin = c === "Todos" ? prontos.length : prontos.filter(function(p){ return p.category === c }).length;
+  return fixos + doAdmin;
+}
+function atualizarContagens(){
+  document.querySelectorAll("#cats .chip").forEach(function(b){
+    var cnt = b.querySelector(".cnt");
+    if(cnt) cnt.textContent = contar(b.dataset.cat);
+  });
+}
+function desenharProntos(){
+  var box = $("#readyProducts"), grid = $("#readyGrid");
+  if(!box || !grid) return 0;
+  var visiveis = prontos.filter(function(p){ return filtro === "Todos" || p.category === filtro; });
+  grid.innerHTML = visiveis.map(function(p){
+    var preco = (Number(p.priceCents) || 0) / 100;
+    var meta = [p.duration, p.format].filter(Boolean).join(" · ");
+    var capaHtml = p.coverUrl
+      ? '<div class="cover has"><img src="'+esc(p.coverUrl)+'" alt="Capa de '+esc(p.name)+'"></div>'
+      : '<div class="cover"><span>Espaço da capa<br>(16:9)</span></div>';
+    return '<article class="card glass">' + capaHtml +
+      '<div class="info"><h3>'+esc(p.name)+'</h3>' +
+      (meta ? '<span class="meta">'+esc(meta)+'</span>' : '') +
+      '<span class="price">'+brl(preco)+'</span></div>' +
+      '<div class="btns"><button class="btn glassbtn" type="button" data-open-ready="'+esc(p.id)+'" data-tab="d">Ver detalhes</button>' +
+      '<button class="btn" type="button" data-add-id="'+esc(p.id)+'">+ Sacola</button></div></article>';
+  }).join("");
+  box.hidden = visiveis.length === 0;
+  return visiveis.length;
+}
 $("#cats").innerHTML = CATS.map(function(c){
   return '<button class="chip" role="tab" data-cat="'+c+'" aria-selected="'+(c===filtro)+'">'+c+' <span class="cnt">'+contar(c)+'</span></button>';
 }).join("");
@@ -2283,8 +2314,9 @@ $("#grid").innerHTML = P.map(function(x,i){
   '<div class="btns"><button class="btn glassbtn" data-open="'+i+'" data-tab="d">Ver detalhes</button><button class="btn" data-add="'+i+'">+ Sacola</button></div></article>';
 }).join("");
 
-/* cards do admin vivem em #readyGrid, sempre visíveis */
-if(!$("#grid").innerHTML.trim()){ $("#grid").innerHTML = '<p class="vazio">Ainda não há áudios nesta categoria. Volte em breve.</p>'; }
+/* cards do admin vivem em #readyGrid, filtrados pela categoria escolhida */
+var prontosVisiveis = desenharProntos();
+if(!$("#grid").innerHTML.trim() && prontosVisiveis === 0){ $("#grid").innerHTML = '<p class="vazio">Ainda não há áudios nesta categoria. Volte em breve.</p>'; }
 document.querySelectorAll("#cats .chip").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.cat === filtro); });
 }
 document.addEventListener("click", function(e){
@@ -2497,28 +2529,15 @@ desenharCarrinho();
     return r.json();
   }).then(function(data){
     var produtos = (data && data.products || []).filter(function(p){ return p && p.id && p.active !== false; });
-    if(!produtos.length) return;
+    prontos = produtos;
     produtos.forEach(function(p){
       var meta = [p.duration, p.format].filter(Boolean).join(" · ");
       registrarPronto(p.id, p.name, (Number(p.priceCents) || 0) / 100, meta, p);
     });
-    window.__readyCardsHTML = produtos.map(function(p){
-      var preco = (Number(p.priceCents) || 0) / 100;
-      var meta = [p.duration, p.format].filter(Boolean).join(" · ");
-      var capaHtml = p.coverUrl
-        ? '<div class="cover has"><img src="'+esc(p.coverUrl)+'" alt="Capa de '+esc(p.name)+'"></div>'
-        : '<div class="cover"><span>Espaço da capa<br>(16:9)</span></div>';
-      return '<article class="card glass">' + capaHtml +
-        '<div class="info"><h3>'+esc(p.name)+'</h3>' +
-        (meta ? '<span class="meta">'+esc(meta)+'</span>' : '') +
-        '<span class="price">'+brl(preco)+'</span></div>' +
-        '<div class="btns"><button class="btn glassbtn" type="button" data-open-ready="'+esc(p.id)+'" data-tab="d">Ver detalhes</button>' +
-        '<button class="btn" type="button" data-add-id="'+esc(p.id)+'">+ Sacola</button></div></article>';
-    }).join("");
-    // Grade própria, sempre visível: produto ativo do admin aparece na loja
-    // e não some quando a grade de categorias é redesenhada/trocada.
-    grid.innerHTML = window.__readyCardsHTML;
-    box.hidden = false;
+    // Grade própria: produto ativo do admin aparece em "Todos" e na
+    // categoria escolhida no admin, com a contagem dos chips atualizada.
+    atualizarContagens();
+    desenhar();
     desenharCarrinho();
   }).catch(function(){ /* catálogo visual continua */ });
 })();

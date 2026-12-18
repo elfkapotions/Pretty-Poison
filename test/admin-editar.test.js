@@ -136,8 +136,8 @@ test('cadastrar com mesmo nome não duplica; produto antigo sem minutagem contin
 
 test('loja: card do admin sempre visível, com capa de verdade e minutagem/tipo', () => {
   const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.ok(index.includes('grid.innerHTML = window.__readyCardsHTML'));
-  assert.ok(index.includes('box.hidden = false'));
+  assert.ok(index.includes('var prontosVisiveis = desenharProntos()'));
+  assert.ok(index.includes('box.hidden = visiveis.length === 0'));
   assert.ok(!index.includes('insertAdjacentHTML("afterbegin", window.__readyCardsHTML)'));
   assert.ok(index.includes('p.coverUrl'));
   assert.ok(index.includes('[p.duration, p.format].filter(Boolean).join(" · ")'));

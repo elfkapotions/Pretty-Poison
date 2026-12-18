@@ -157,6 +157,7 @@ html body .wrap .lib-title::before{
 .fmt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
 .fmt-chips button{flex:1;min-height:48px;padding:10px 6px;border:1.5px solid #e8c4d4;border-radius:999px;background:#fff7fa;color:#7a1e3c;font:600 .92rem Poppins,sans-serif;cursor:pointer}
 .fmt-chips button[aria-pressed="true"]{background:#262326;color:#fff;border-color:#262326}
+.cat-chips button{flex:1 1 30%}
 </style>
 </head>
 <body>
@@ -199,6 +200,17 @@ html body .wrap .lib-title::before{
     <label>Benefícios (um por linha)</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="benefits"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="benefits"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="benefits">Grifado</button></div><div class="rich-editor" id="benefits" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Benefícios (um por linha)"></div><p class="rich-hint">Um benefício por linha. Selecione uma frase para deixar em negrito, itálico ou grifada.</p></div>
     <label>Como ouvir</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="usage"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="usage"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="usage">Grifado</button></div><div class="rich-editor" id="usage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Como ouvir"></div><p class="rich-hint">Selecione uma frase e toque em Negrito, Itálico ou Grifado.</p></div>
     <label>Preço em reais <input id="price" inputmode="decimal" placeholder="29,90"></label>
+    <label>Categoria na loja (toca para escolher)</label>
+    <div class="fmt-chips cat-chips" id="categoryChips" aria-label="Categoria do áudio">
+      <button type="button" data-cat-chip="Paixão" aria-pressed="false">Paixão</button>
+      <button type="button" data-cat-chip="Prosperidade" aria-pressed="false">Prosperidade</button>
+      <button type="button" data-cat-chip="Glamour" aria-pressed="false">Glamour</button>
+      <button type="button" data-cat-chip="Mentalidade" aria-pressed="false">Mentalidade</button>
+      <button type="button" data-cat-chip="Beleza" aria-pressed="false">Beleza</button>
+      <button type="button" data-cat-chip="Outros" aria-pressed="false">Outros</button>
+      <button type="button" data-cat-chip="" aria-pressed="true">Sem categoria</button>
+    </div>
+    <p class="rich-hint">O áudio aparece em “Todos” e na categoria que você escolher aqui. Sem categoria, ele aparece só em “Todos”.</p>
     <div class="dupla">
       <label>Duração / minutagem <input id="duration" placeholder="ex.: 5min54" autocomplete="off"></label>
       <label>Tipo / formato <input id="format" placeholder="ex.: MP4" autocomplete="off" autocapitalize="characters"></label>
@@ -314,6 +326,7 @@ function erroAmigavel(error) {
     capa_grande: 'A capa passou de 8 MB. Escolhe a mesma imagem em tamanho menor.',
     invalid_name: 'O nome não foi aceito: confere se ele não ficou vazio nem longo demais.',
     invalid_price: 'O preço não foi aceito: escreve só o valor, por exemplo 20 ou 29,90.',
+    invalid_category: 'Essa categoria não existe na loja. Escolhe uma das categorias dos botões e salva de novo.',
     invalid_product_id: 'O ID não foi aceito: usa só letras sem acento, números e hífen, ou deixa o ID vazio que eu crio sozinho.',
     invalid_file_type: 'O tipo do arquivo não foi aceito: precisa ser MP4, MOV, MP3, M4A ou WAV.',
     invalid_file_size: 'O tamanho do arquivo não foi aceito (máximo de 250 MB).',
@@ -344,6 +357,18 @@ function chaveEnvio(file) { return [file.name, file.size, file.lastModified].joi
 
 let produtosCache = [];
 let editandoId = '';
+let categoriaSelecionada = '';
+function marcarCategorias() {
+  document.querySelectorAll('[data-cat-chip]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.catChip === categoriaSelecionada));
+  });
+}
+document.querySelectorAll('[data-cat-chip]').forEach((b) => {
+  b.addEventListener('click', () => {
+    categoriaSelecionada = b.dataset.catChip;
+    marcarCategorias();
+  });
+});
 
 function mostrarAba(qual) {
   const lista = qual === 'list';
@@ -365,6 +390,7 @@ function limparFormulario() {
   setEditor('benefits', '');
   setEditor('usage', '');
   $('price').value = '';
+  categoriaSelecionada = ''; marcarCategorias();
   $('duration').value = ''; delete $('duration').dataset.auto;
   $('format').value = ''; delete $('format').dataset.auto; marcarChips();
   $('file').value = '';
@@ -396,6 +422,7 @@ function carregarParaEditar(p) {
   setEditor('benefits', Array.isArray(p.benefits) ? p.benefits.join('\n') : p.benefits);
   setEditor('usage', p.usage);
   $('price').value = (p.priceCents / 100).toFixed(2).replace('.', ',');
+  categoriaSelecionada = p.category || ''; marcarCategorias();
   $('duration').value = p.duration || ''; delete $('duration').dataset.auto;
   $('format').value = p.format || (String(p.file?.pathname || '').split('.').pop() || '').toUpperCase();
   delete $('format').dataset.auto; marcarChips();
@@ -472,6 +499,7 @@ async function loadProducts() {
     meta.className = 'prod-meta';
     meta.textContent = money(p.priceCents)
       + ([p.duration, p.format].filter(Boolean).length ? ' · ' + [p.duration, p.format].filter(Boolean).join(' · ') : '')
+      + ' · ' + (p.category ? 'categoria: ' + p.category : 'sem categoria')
       + ' · ' + (p.cover?.pathname ? 'com capa' : 'sem capa') + ' · ' + p.id;
     const status = document.createElement('span');
     status.className = 'prod-status ' + (p.active ? 'on' : 'off');
@@ -674,7 +702,9 @@ $('save').addEventListener('click', async () => {
       const precoDigitado = $('price').value;
       const durDigitada = $('duration').value;
       const fmtDigitado = $('format').value;
+      const catDigitada = categoriaSelecionada;
       carregarParaEditar(mesmoNome);
+      if (catDigitada) { categoriaSelecionada = catDigitada; marcarCategorias(); }
       if (precoDigitado.trim()) $('price').value = precoDigitado;
       if (durDigitada.trim()) $('duration').value = durDigitada;
       if (fmtDigitado.trim()) { $('format').value = fmtDigitado; marcarChips(); }
@@ -771,6 +801,7 @@ $('save').addEventListener('click', async () => {
         benefits: benefitsList(),
         usage: editorHtml('usage'),
         priceCents,
+        category: categoriaSelecionada,
         duration: $('duration').value.trim(),
         format: $('format').value.trim(),
         active: $('active').checked,
