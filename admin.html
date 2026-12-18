@@ -234,7 +234,12 @@ async function api(path, options = {}) {
     headers: { 'content-type': 'application/json' }, ...options,
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'erro');
+  if (!response.ok) {
+    const error = new Error(data.error || 'erro');
+    error.data = data;
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 
@@ -319,6 +324,9 @@ function erroAmigavel(error) {
     product_not_found: 'Esse áudio não foi encontrado na loja (pode ter sido excluído). Nada foi criado nem duplicado: volta para a aba "Áudios da loja" e toca em Editar no áudio certo.',
     product_already_exists: 'Já existe um áudio com esse ID na loja, então nada foi duplicado. Para mudar esse áudio, volta para a lista e toca em Editar nele.',
     product_name_exists: 'Já existe um áudio com esse mesmo nome na loja, então nada foi duplicado. Volta para a lista e toca em Editar nele para mudar o que quiser.',
+    product_has_purchases: 'Esse áudio já foi comprado. Nada foi excluído ainda.',
+    blob_delete_failed: 'Não consegui apagar o arquivo do Blob, então nada foi excluído: o áudio continua na loja do mesmo jeito. Tenta de novo daqui a pouco.',
+    delete_check_failed: 'Não consegui conferir se esse áudio já foi comprado, então nada foi excluído, por segurança. Tenta de novo daqui a pouco.',
   };
   if (mapa[codigo]) return mapa[codigo];
   if (/network|fetch|load failed|offline/i.test(codigo)) {
@@ -495,16 +503,53 @@ async function loadProducts() {
     btnExcluir.type = 'button';
     btnExcluir.className = 'btn-excluir';
     btnExcluir.textContent = 'Excluir';
-    btnExcluir.addEventListener('click', () => {
+    btnExcluir.addEventListener('click', async () => {
+      // Excluir é de vez, inclusive do Blob, como ela pediu. Só tirar da
+      // loja sem apagar é o botão Indisponibilizar.
       const ok = window.confirm(
-        'Excluir "' + p.name + '" da loja?\n\n'
-        + 'Ele sai do catálogo e desta lista, e não dá para desfazer por aqui.\n'
-        + 'Quem já comprou continua com o áudio na coleção.',
+        'Excluir de vez "' + p.name + '"?\n\n'
+        + 'Ele sai da loja e o arquivo e a capa são apagados do Blob, liberando o espaço.\n'
+        + 'Não dá para desfazer.\n\n'
+        + 'Se você só quer tirar da loja sem apagar nada, cancela e usa o botão Indisponibilizar.',
       );
       if (!ok) return;
       btnExcluir.disabled = true;
-      if (editandoId === p.id) limparFormulario();
-      acaoProduto({ action: 'delete', id: p.id }, '"' + p.name + '" foi excluído da loja.');
+      $('listStatus').textContent = 'Excluindo de vez…';
+      try {
+        let resultado;
+        try {
+          resultado = await api('/api/admin/products', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'delete', id: p.id }),
+          });
+        } catch (error) {
+          if (error?.message !== 'product_has_purchases') throw error;
+          const quantas = Number(error.data?.paidPurchases) || 0;
+          const certeza = window.confirm(
+            'ATENÇÃO: esse áudio já foi comprado ' + quantas
+            + (quantas === 1 ? ' vez.\n\n' : ' vezes.\n\n')
+            + 'Se excluir de vez do Blob, quem comprou PERDE esse áudio da coleção e não consegue mais baixar.\n\n'
+            + 'Tem certeza absoluta que quer excluir mesmo assim?',
+          );
+          if (!certeza) {
+            $('listStatus').textContent = 'Nada foi excluído. O áudio continua na loja do mesmo jeito.';
+            btnExcluir.disabled = false;
+            return;
+          }
+          resultado = await api('/api/admin/products', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'delete', id: p.id, confirmPurchases: true }),
+          });
+        }
+        if (editandoId === p.id) limparFormulario();
+        $('listStatus').textContent = resultado?.product?.keptSharedFiles
+          ? '"' + p.name + '" foi excluído de vez. O arquivo ficou no Blob porque outro áudio da loja usa o mesmo arquivo.'
+          : '"' + p.name + '" foi excluído de vez, arquivo apagado do Blob.';
+        await loadProducts();
+      } catch (error) {
+        $('listStatus').textContent = erroAmigavel(error);
+        btnExcluir.disabled = false;
+      }
     });
 
     acoes.append(btnEditar, btnAlternar, btnExcluir);

@@ -73,19 +73,23 @@ test('indisponibilizar tira da loja e bloqueia compra; reativar volta; coleção
   assert.equal((await listPublicProducts(store, config)).length, 1);
 });
 
-test('excluir apaga só o cadastro; coleção e download de quem comprou continuam', async () => {
-  const { store, account, order } = await setup();
-  const deleted = await deleteProduct({ store, config, id: 'audio-a' });
+test('excluir é de vez do Blob; com compra paga, só com confirmação reforçada', async () => {
+  const { store } = await setup();
+  // Sem confirmação reforçada, compra paga barra a exclusão e nada some.
+  await assert.rejects(
+    deleteProduct({ store, config, id: 'audio-a' }),
+    (error) => error.code === 'product_has_purchases' && error.details?.paidPurchases === 1,
+  );
+  assert.equal((await listPublicProducts(store, config)).length, 1);
+  assert.ok(await store.headFile('products/a.mp3'));
+  const deleted = await deleteProduct({ store, config, id: 'audio-a', confirmPurchases: true });
   assert.equal(deleted.id, 'audio-a');
+  assert.equal(deleted.deletedFromBlob, true);
   assert.equal(JSON.stringify(deleted).includes('products/'), false);
   assert.equal((await listPublicProducts(store, config)).length, 0);
-  const items = await listCustomerCollection({ store, account });
-  assert.equal(items.length, 1);
-  assert.equal(items[0].name, 'Áudio A');
-  const download = await createCollectionDownload({
-    store, config, account, orderId: order.id, productId: 'audio-a',
-  });
-  assert.match(download.url, /^\/api\/download\?token=/);
+  // Arquivo e capa apagados de vez do Blob.
+  assert.equal(await store.headFile('products/a.mp3'), null);
+  assert.equal(await store.headFile('products/covers/a.jpg'), null);
   await assert.rejects(deleteProduct({ store, config, id: 'audio-a' }), /product_not_found/);
 });
 
@@ -119,9 +123,18 @@ test('ações do admin exigem login; logada, indisponibiliza e exclui pelo endpo
   assert.equal(JSON.parse(resOff.body).product.active, false);
   assert.equal(resOff.body.includes('products/'), false);
 
+  const resSemConfirmar = fakeRes();
+  await adminProductsHandler({ method: 'POST', url: '/api/admin/products', headers,
+    body: { action: 'delete', id: 'audio-a' } }, resSemConfirmar, ctx);
+  assert.equal(resSemConfirmar.statusCode, 409);
+  assert.equal(JSON.parse(resSemConfirmar.body).error, 'product_has_purchases');
+  assert.equal(JSON.parse(resSemConfirmar.body).paidPurchases, 1);
+  assert.equal(resSemConfirmar.body.includes('@exemplo.com'), false);
   const resDel = fakeRes();
   await adminProductsHandler({ method: 'POST', url: '/api/admin/products', headers,
-    body: { action: 'delete', id: 'audio-a' } }, resDel, ctx);
+    body: { action: 'delete', id: 'audio-a', confirmPurchases: true } }, resDel, ctx);
   assert.equal(resDel.statusCode, 200);
   assert.equal(JSON.parse(resDel.body).deleted, true);
+  assert.equal(JSON.parse(resDel.body).deletedFromBlob, true);
+  assert.equal(await store.headFile('products/a.mp3'), null);
 });
