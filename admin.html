@@ -138,6 +138,25 @@ html body .wrap .lib-title::before{
 .olhinho .olho-fechado{display:none}
 .olhinho[aria-pressed="true"] .olho-aberto{display:none}
 .olhinho[aria-pressed="true"] .olho-fechado{display:block}
+/* Editar sem reenviar arquivo, fácil no celular */
+.edit-banner{border:1.5px solid #e8c4d4;background:#fff0f6;border-radius:18px;padding:14px 16px;margin:0 0 14px;color:#7a1e3c}
+.edit-banner b{display:block;font-size:1.02rem;line-height:1.35;overflow-wrap:anywhere}
+.edit-banner p{margin:6px 0 0;line-height:1.45}
+.atual-box{display:flex;align-items:center;gap:10px;border:1.5px dashed #e8c4d4;background:#fff7fa;border-radius:14px;padding:10px 12px;margin:0 0 8px;color:#7a1e3c;font-weight:600;line-height:1.4}
+.atual-box img{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid #e8c4d4}
+#productId[readonly]{background:#fff0f6;color:#7a1e3c;font-weight:600}
+.prod-acoes button{min-height:48px}
+.admin-tabs button{min-height:52px}
+#tabForm input,#tabForm .rich-editor{font-size:16px}
+.save-bar{position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(255,240,246,0),#fff0f6 22%);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));margin-top:8px}
+.save-bar .btn-meio{margin:0}
+.save-bar .btn{min-height:56px;font-size:1.05rem}
+.btn-cancelar{display:block;margin:10px auto 0;padding:12px 22px;min-height:48px;border:1.5px solid #e3b7c6;border-radius:999px;background:#fff;color:#b03060;font:600 .92rem Poppins,sans-serif;cursor:pointer}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.dupla{grid-template-columns:1fr 1fr;gap:10px}}
+.fmt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.fmt-chips button{flex:1;min-height:48px;padding:10px 6px;border:1.5px solid #e8c4d4;border-radius:999px;background:#fff7fa;color:#7a1e3c;font:600 .92rem Poppins,sans-serif;cursor:pointer}
+.fmt-chips button[aria-pressed="true"]{background:#262326;color:#fff;border-color:#262326}
 </style>
 </head>
 <body>
@@ -169,17 +188,38 @@ html body .wrap .lib-title::before{
     </div>
     <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm" hidden>
     <h2 id="formTitle">Cadastrar / editar produto pronto</h2>
-    <label>ID (opcional; deixe vazio para criar) <input id="productId" placeholder="ex.: emagrecimento"></label>
+    <div class="edit-banner" id="editBanner" hidden>
+      <b id="editBannerTitle">Editando</b>
+      <p>Você está editando este áudio — ele <strong>não</strong> vira um produto novo e <strong>não duplica</strong>. O arquivo e a capa atuais ficam mantidos: muda só o que você quiser (preço, nome, descrição…) e toca em <strong>Salvar alterações</strong>.</p>
+      <button type="button" class="btn-cancelar" id="cancelEdit">Cancelar edição e voltar para a lista</button>
+    </div>
+    <label><span id="idLabel">ID (opcional; deixe vazio para criar)</span> <input id="productId" placeholder="ex.: emagrecimento"></label>
     <label>Nome <input id="name"></label>
     <label>Descrição</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="description"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="description"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="description">Grifado</button></div><div class="rich-editor" id="description" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Descrição"></div><p class="rich-hint">Selecione uma frase e toque em Negrito, Itálico ou Grifado. Pode usar todos juntos.</p></div>
     <label>Benefícios (um por linha)</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="benefits"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="benefits"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="benefits">Grifado</button></div><div class="rich-editor" id="benefits" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Benefícios (um por linha)"></div><p class="rich-hint">Um benefício por linha. Selecione uma frase para deixar em negrito, itálico ou grifada.</p></div>
     <label>Como ouvir</label><div class="rich-wrap"><div class="rich-bar"><button type="button" data-fmt="bold" data-target="usage"><b>Negrito</b></button><button type="button" data-fmt="italic" data-target="usage"><i>Itálico</i></button><button type="button" data-fmt="mark" data-target="usage">Grifado</button></div><div class="rich-editor" id="usage" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Como ouvir"></div><p class="rich-hint">Selecione uma frase e toque em Negrito, Itálico ou Grifado.</p></div>
     <label>Preço em reais <input id="price" inputmode="decimal" placeholder="29,90"></label>
-    <label>Arquivo MP4/MOV/MP3/M4A/WAV (ao editar, deixe vazio para manter o atual) <input id="file" type="file" accept="video/mp4,video/quicktime,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,.mp4,.mov,.mp3,.m4a,.wav"></label>
-    <label>Capa oficial (JPG, PNG ou WEBP, até 8 MB; ao editar, deixe vazio para manter a atual) <input id="cover" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>
+    <div class="dupla">
+      <label>Duração / minutagem <input id="duration" placeholder="ex.: 5min54" autocomplete="off"></label>
+      <label>Tipo / formato <input id="format" placeholder="ex.: MP4" autocomplete="off" autocapitalize="characters"></label>
+    </div>
+    <div class="fmt-chips" id="formatChips" aria-label="Formatos rápidos">
+      <button type="button" data-fmt-chip="MP4">MP4</button>
+      <button type="button" data-fmt-chip="MP3">MP3</button>
+      <button type="button" data-fmt-chip="MOV">MOV</button>
+      <button type="button" data-fmt-chip="M4A">M4A</button>
+      <button type="button" data-fmt-chip="WAV">WAV</button>
+    </div>
+    <p class="rich-hint">A minutagem e o tipo aparecem no anúncio, embaixo do nome (ex.: 5min54 · MP4). Ao escolher o arquivo, eu tento preencher sozinho — você pode corrigir.</p>
+    <div class="atual-box" id="arquivoAtual" hidden></div>
+    <label><span id="fileLabel">Arquivo MP4/MOV/MP3/M4A/WAV</span> <input id="file" type="file" accept="video/mp4,video/quicktime,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,.mp4,.mov,.mp3,.m4a,.wav"></label>
+    <div class="atual-box" id="capaAtual" hidden></div>
+    <label><span id="coverLabel">Capa oficial (JPG, PNG ou WEBP, até 8 MB)</span> <input id="cover" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>
     <label><input id="active" type="checkbox" style="width:auto" checked> Ativo no catálogo (aparece na loja)</label>
-    <div class="btn-meio"><button class="btn" id="save">Salvar</button></div>
-    <p id="saveStatus" role="status"></p>
+    <div class="save-bar">
+      <div class="btn-meio"><button class="btn" id="save">Salvar</button></div>
+      <p id="saveStatus" role="status"></p>
+    </div>
     </div>
   </section>
 </main><footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p></footer></div>
@@ -276,6 +316,9 @@ function erroAmigavel(error) {
     product_file_not_found: 'O arquivo não chegou inteiro ao armazenamento. Toca em Salvar de novo que eu reenvio.',
     product_cover_not_found: 'A capa não chegou inteira ao armazenamento. Toca em Salvar de novo.',
     unauthorized: 'Sua entrada no admin venceu. Recarrega a página, entra de novo e salva — o que você preencheu continua aqui se não fechar a aba.',
+    product_not_found: 'Esse áudio não foi encontrado na loja (pode ter sido excluído). Nada foi criado nem duplicado: volta para a aba "Áudios da loja" e toca em Editar no áudio certo.',
+    product_already_exists: 'Já existe um áudio com esse ID na loja, então nada foi duplicado. Para mudar esse áudio, volta para a lista e toca em Editar nele.',
+    product_name_exists: 'Já existe um áudio com esse mesmo nome na loja, então nada foi duplicado. Volta para a lista e toca em Editar nele para mudar o que quiser.',
   };
   if (mapa[codigo]) return mapa[codigo];
   if (/network|fetch|load failed|offline/i.test(codigo)) {
@@ -307,32 +350,77 @@ $('tabBtnForm').addEventListener('click', () => mostrarAba('form'));
 function limparFormulario() {
   editandoId = '';
   $('productId').value = '';
+  $('productId').readOnly = false;
+  $('idLabel').textContent = 'ID (opcional; deixe vazio para criar)';
   $('name').value = '';
   setEditor('description', '');
   setEditor('benefits', '');
   setEditor('usage', '');
   $('price').value = '';
+  $('duration').value = ''; delete $('duration').dataset.auto;
+  $('format').value = ''; delete $('format').dataset.auto; marcarChips();
   $('file').value = '';
   $('cover').value = '';
   $('active').checked = true;
   $('formTitle').textContent = 'Cadastrar novo áudio';
+  $('editBanner').hidden = true;
+  $('arquivoAtual').hidden = true;
+  $('arquivoAtual').textContent = '';
+  $('capaAtual').hidden = true;
+  $('capaAtual').textContent = '';
+  $('fileLabel').textContent = 'Arquivo MP4/MOV/MP3/M4A/WAV';
+  $('coverLabel').textContent = 'Capa oficial (JPG, PNG ou WEBP, até 8 MB)';
+  $('save').textContent = 'Salvar';
   mostrarStatus('');
 }
 $('newProduct').addEventListener('click', () => { limparFormulario(); mostrarAba('form'); });
+$('cancelEdit').addEventListener('click', () => { limparFormulario(); mostrarAba('list'); });
 
 function carregarParaEditar(p) {
+  // Modo edição inequívoco: o ID fica travado e é ele (não o campo digitado)
+  // que manda no salvar, então editar nunca vira produto novo nem duplica.
   editandoId = p.id || '';
   $('productId').value = p.id || '';
+  $('productId').readOnly = true;
+  $('idLabel').textContent = 'ID deste áudio (travado na edição, para não duplicar)';
   $('name').value = p.name || '';
   setEditor('description', p.description);
   setEditor('benefits', Array.isArray(p.benefits) ? p.benefits.join('\n') : p.benefits);
   setEditor('usage', p.usage);
   $('price').value = (p.priceCents / 100).toFixed(2).replace('.', ',');
+  $('duration').value = p.duration || ''; delete $('duration').dataset.auto;
+  $('format').value = p.format || (String(p.file?.pathname || '').split('.').pop() || '').toUpperCase();
+  delete $('format').dataset.auto; marcarChips();
   $('file').value = '';
   $('cover').value = '';
   $('active').checked = Boolean(p.active);
   $('formTitle').textContent = 'Editar áudio';
-  mostrarStatus('Editando "' + (p.name || '') + '". Não precisa enviar o arquivo de novo: é só mudar o que quiser e tocar em Salvar.');
+  $('editBannerTitle').textContent = 'Editando: ' + (p.name || '');
+  $('editBanner').hidden = false;
+  const ext = String(p.file?.pathname || '').split('.').pop()?.toUpperCase();
+  const mb = p.file?.sizeBytes ? Math.max(1, Math.round(p.file.sizeBytes / 1024 / 1024)) : null;
+  $('arquivoAtual').textContent = '✓ Arquivo atual mantido'
+    + (ext ? ' (' + ext + (mb ? ', ' + mb + ' MB' : '') + ')' : '')
+    + ' — não precisa escolher o áudio de novo.';
+  $('arquivoAtual').hidden = false;
+  $('fileLabel').textContent = 'Trocar o arquivo (só se você quiser; vazio mantém o atual)';
+  const capaBox = $('capaAtual');
+  capaBox.textContent = '';
+  if (p.cover?.pathname) {
+    const img = document.createElement('img');
+    img.alt = 'Capa atual';
+    img.src = '/api/admin/products?action=cover&productId=' + encodeURIComponent(p.id);
+    const txt = document.createElement('span');
+    txt.textContent = '✓ Capa atual mantida — não precisa escolher de novo.';
+    capaBox.append(img, txt);
+    $('coverLabel').textContent = 'Trocar a capa (só se você quiser; vazio mantém a atual)';
+  } else {
+    capaBox.textContent = 'Este áudio ainda não tem capa. Se quiser, escolhe uma abaixo.';
+    $('coverLabel').textContent = 'Capa oficial (JPG, PNG ou WEBP, até 8 MB)';
+  }
+  capaBox.hidden = false;
+  $('save').textContent = 'Salvar alterações';
+  mostrarStatus('');
   mostrarAba('form');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -374,7 +462,9 @@ async function loadProducts() {
     nome.textContent = p.name || '';
     const meta = document.createElement('span');
     meta.className = 'prod-meta';
-    meta.textContent = money(p.priceCents) + ' · ' + (p.cover?.pathname ? 'com capa' : 'sem capa') + ' · ' + p.id;
+    meta.textContent = money(p.priceCents)
+      + ([p.duration, p.format].filter(Boolean).length ? ' · ' + [p.duration, p.format].filter(Boolean).join(' · ') : '')
+      + ' · ' + (p.cover?.pathname ? 'com capa' : 'sem capa') + ' · ' + p.id;
     const status = document.createElement('span');
     status.className = 'prod-status ' + (p.active ? 'on' : 'off');
     status.textContent = p.active ? 'Disponível na loja' : 'Indisponível';
@@ -424,6 +514,50 @@ async function loadProducts() {
   }
 }
 
+// Minutagem e tipo: botões rápidos de formato e preenchimento automático
+// ao escolher o arquivo, sem apagar o que ela digitou à mão.
+function marcarChips() {
+  const atual = $('format').value.trim().toUpperCase();
+  document.querySelectorAll('[data-fmt-chip]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.fmtChip === atual));
+  });
+}
+document.querySelectorAll('[data-fmt-chip]').forEach((b) => {
+  b.addEventListener('click', () => {
+    $('format').value = b.dataset.fmtChip;
+    delete $('format').dataset.auto;
+    marcarChips();
+  });
+});
+$('format').addEventListener('input', () => { delete $('format').dataset.auto; marcarChips(); });
+$('duration').addEventListener('input', () => { delete $('duration').dataset.auto; });
+$('file').addEventListener('change', () => {
+  const escolhido = $('file').files[0];
+  if (!escolhido) return;
+  const ext = (escolhido.name.split('.').pop() || '').toUpperCase();
+  if (ext && (!$('format').value.trim() || $('format').dataset.auto)) {
+    $('format').value = ext;
+    $('format').dataset.auto = '1';
+    marcarChips();
+  }
+  if ($('duration').value.trim() && !$('duration').dataset.auto) return;
+  const url = URL.createObjectURL(escolhido);
+  const midia = document.createElement(ext === 'MP3' || ext === 'M4A' || ext === 'WAV' ? 'audio' : 'video');
+  midia.preload = 'metadata';
+  midia.onloadedmetadata = () => {
+    const total = Math.round(midia.duration || 0);
+    if (total > 0 && (!$('duration').value.trim() || $('duration').dataset.auto)) {
+      const min = Math.floor(total / 60);
+      const seg = String(total % 60).padStart(2, '0');
+      $('duration').value = min + 'min' + seg;
+      $('duration').dataset.auto = '1';
+    }
+    URL.revokeObjectURL(url);
+  };
+  midia.onerror = () => URL.revokeObjectURL(url);
+  midia.src = url;
+});
+
 // Olhinho: mostra/esconde a senha só neste aparelho, sem enviar para lugar nenhum.
 $('verSenha').addEventListener('click', () => {
   const campo = $('password');
@@ -463,11 +597,46 @@ $('save').addEventListener('click', async () => {
   const botao = $('save');
   const file = $('file').files[0];
   const coverFile = $('cover').files[0];
+  // Em edição, quem manda é o ID travado do áudio que ela abriu no Editar:
+  // salvar atualiza esse mesmo produto, sem exigir arquivo e sem duplicar.
+  const editando = Boolean(editandoId);
   // ID digitado com acento/espaço vira ID válido sozinho, sem travar o salvar.
   const idDigitado = $('productId').value.trim();
-  const idAtual = produtosCache.some((p) => p.id === idDigitado) ? idDigitado : slugId(idDigitado);
-  if (idAtual !== idDigitado) $('productId').value = idAtual;
-  const jaExiste = Boolean(idAtual) && produtosCache.some((p) => p.id === idAtual);
+  const idAtual = editando
+    ? editandoId
+    : (produtosCache.some((p) => p.id === idDigitado) ? idDigitado : slugId(idDigitado));
+  if (!editando && idAtual !== idDigitado) $('productId').value = idAtual;
+  const jaExiste = editando
+    || (Boolean(idAtual) && produtosCache.some((p) => p.id === idAtual));
+  // Anti-duplicação: cadastrar com o mesmo nome de um áudio que já está na
+  // loja não cria outro. Oferece editar o que já existe, aproveitando o
+  // preço/minutagem/tipo que ela acabou de digitar.
+  if (!editando) {
+    const nomeNorm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const mesmoNome = produtosCache.find((p) => nomeNorm(p.name) === nomeNorm($('name').value) && p.id !== idAtual);
+    if (mesmoNome) {
+      const querEditar = window.confirm(
+        'Já existe um áudio com esse mesmo nome na loja.\n\n'
+        + 'Para não duplicar, quer editar o que já existe?\n'
+        + 'OK = editar o existente (nada duplica)\n'
+        + 'Cancelar = voltar sem salvar',
+      );
+      if (!querEditar) {
+        mostrarStatus('Nada foi salvo nem duplicado. Se quiser mudar esse áudio, toca em Editar nele na lista.', 'erro');
+        return;
+      }
+      const precoDigitado = $('price').value;
+      const durDigitada = $('duration').value;
+      const fmtDigitado = $('format').value;
+      carregarParaEditar(mesmoNome);
+      if (precoDigitado.trim()) $('price').value = precoDigitado;
+      if (durDigitada.trim()) $('duration').value = durDigitada;
+      if (fmtDigitado.trim()) { $('format').value = fmtDigitado; marcarChips(); }
+      mostrarStatus('Agora você está editando o áudio que já existia — nada foi duplicado. Confere e toca em Salvar alterações.', 'ok');
+      return;
+    }
+  }
 
   // Conferir TUDO antes de enviar qualquer arquivo: se faltar algo, avisa
   // na hora, sem ela esperar o vídeo inteiro subir para descobrir.
@@ -550,30 +719,34 @@ $('save').addEventListener('click', async () => {
     await api('/api/admin/products', {
       method: 'POST',
       body: JSON.stringify({
+        action: editando ? 'update' : 'create',
         id: idAtual || undefined,
         name: nome,
         description: editorHtml('description'),
         benefits: benefitsList(),
         usage: editorHtml('usage'),
         priceCents,
+        duration: $('duration').value.trim(),
+        format: $('format').value.trim(),
         active: $('active').checked,
         ...(arquivo ? { file: arquivo } : {}),
         ...(cover ? { cover } : {}),
       }),
     });
+    const estavaAtivo = $('active').checked;
     mostrarStatus('Produto salvo. ♡', 'ok');
-    $('file').value = '';
-    $('cover').value = '';
     await loadProducts();
+    limparFormulario();
     mostrarAba('list');
-    $('listStatus').textContent = '"' + nome + '" salvo'
-      + ($('active').checked ? ' e disponível na loja. ♡' : ' como indisponível (não aparece na loja).');
+    $('listStatus').textContent = '"' + nome + '" '
+      + (editando ? 'atualizado' : 'salvo')
+      + (estavaAtivo ? ' e disponível na loja. ♡' : ' como indisponível (não aparece na loja).');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (error) {
     mostrarStatus(erroAmigavel(error), 'erro');
   } finally {
     botao.disabled = false;
-    botao.textContent = 'Salvar';
+    botao.textContent = editandoId ? 'Salvar alterações' : 'Salvar';
   }
 });
 </script>

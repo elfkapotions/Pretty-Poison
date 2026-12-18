@@ -2283,7 +2283,7 @@ $("#grid").innerHTML = P.map(function(x,i){
   '<div class="btns"><button class="btn glassbtn" data-open="'+i+'" data-tab="d">Ver detalhes</button><button class="btn" data-add="'+i+'">+ Sacola</button></div></article>';
 }).join("");
 
-if(filtro === "Todos" && window.__readyCardsHTML){ $("#grid").insertAdjacentHTML("afterbegin", window.__readyCardsHTML); }
+/* cards do admin vivem em #readyGrid, sempre visíveis */
 if(!$("#grid").innerHTML.trim()){ $("#grid").innerHTML = '<p class="vazio">Ainda não há áudios nesta categoria. Volte em breve.</p>'; }
 document.querySelectorAll("#cats .chip").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.cat === filtro); });
 }
@@ -2377,8 +2377,10 @@ document.addEventListener("click", function(e){
   $("#mt").textContent = a.n;
   $("#mm").textContent = a.t || "";
   $("#mp").textContent = brl(a.p);
-  $("#mcover").className = "cover";
-  $("#mcover").innerHTML = capa({capa:"", n:a.n});
+  $("#mcover").className = "cover" + (a.coverUrl ? " has" : "");
+  $("#mcover").innerHTML = a.coverUrl
+    ? '<img src="'+esc(a.coverUrl)+'" alt="Capa de '+esc(a.n)+'">'
+    : capa({capa:"", n:a.n});
   preencherDetalhes(a);
   irPagar($("#mCheckout"), [a.id]);
   $("#modal").classList.add("open");
@@ -2496,19 +2498,27 @@ desenharCarrinho();
   }).then(function(data){
     var produtos = (data && data.products || []).filter(function(p){ return p && p.id && p.active !== false; });
     if(!produtos.length) return;
-    produtos.forEach(function(p){ registrarPronto(p.id, p.name, (Number(p.priceCents) || 0) / 100, "", p); });
+    produtos.forEach(function(p){
+      var meta = [p.duration, p.format].filter(Boolean).join(" · ");
+      registrarPronto(p.id, p.name, (Number(p.priceCents) || 0) / 100, meta, p);
+    });
     window.__readyCardsHTML = produtos.map(function(p){
       var preco = (Number(p.priceCents) || 0) / 100;
-      return '<article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div>' +
-        '<div class="info"><h3>'+esc(p.name)+'</h3><span class="price">'+brl(preco)+'</span></div>' +
+      var meta = [p.duration, p.format].filter(Boolean).join(" · ");
+      var capaHtml = p.coverUrl
+        ? '<div class="cover has"><img src="'+esc(p.coverUrl)+'" alt="Capa de '+esc(p.name)+'"></div>'
+        : '<div class="cover"><span>Espaço da capa<br>(16:9)</span></div>';
+      return '<article class="card glass">' + capaHtml +
+        '<div class="info"><h3>'+esc(p.name)+'</h3>' +
+        (meta ? '<span class="meta">'+esc(meta)+'</span>' : '') +
+        '<span class="price">'+brl(preco)+'</span></div>' +
         '<div class="btns"><button class="btn glassbtn" type="button" data-open-ready="'+esc(p.id)+'" data-tab="d">Ver detalhes</button>' +
         '<button class="btn" type="button" data-add-id="'+esc(p.id)+'">+ Sacola</button></div></article>';
     }).join("");
-    // Mesma grade dos demais áudios: fileiras de 3 alinhadas no PC.
-    if(typeof filtro === "undefined" || filtro === "Todos"){
-      document.querySelector("#grid").insertAdjacentHTML("afterbegin", window.__readyCardsHTML);
-    }
-    box.hidden = true;
+    // Grade própria, sempre visível: produto ativo do admin aparece na loja
+    // e não some quando a grade de categorias é redesenhada/trocada.
+    grid.innerHTML = window.__readyCardsHTML;
+    box.hidden = false;
     desenharCarrinho();
   }).catch(function(){ /* catálogo visual continua */ });
 })();
