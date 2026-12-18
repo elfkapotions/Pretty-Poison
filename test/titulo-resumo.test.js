@@ -56,3 +56,13 @@ test('descrição completa renderiza formatação sanitizada, nunca tags cruas',
   assert.ok(colecao.includes('richInto(li, text);'));
   assert.ok(colecao.includes('richInto(p, item.usage);'));
 });
+
+test('capa maior na hora de pagar, só no PC, em 16:9', () => {
+  assert.ok(checkout.includes('@media (min-width:761px){html body .wrap main #products .pp-row{grid-template-columns:220px'));
+  assert.ok(checkout.includes('.pp-cover{position:relative;aspect-ratio:16/9'));
+  // Celular mantém a capa proporcional de antes.
+  assert.ok(checkout.includes('grid-template-columns:104px minmax(0,1fr) auto'));
+  assert.ok(checkout.includes('grid-template-columns:84px minmax(0,1fr) auto'));
+  // Sacola no PC também ganha capa 16:9 maior, sem corte quadrado.
+  assert.ok(index.includes('html body #cart .ccover{width:128px;height:72px'));
+});
