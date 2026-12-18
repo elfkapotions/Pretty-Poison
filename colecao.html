@@ -2370,18 +2370,19 @@ html body .wrap #sobre .onca-title::before{width:min(100vw,640px)!important;heig
 <script>document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/a partir de R\$|entrega em 2 a 7 dias/i.test(e.textContent))e.style.display='none'})</script><script>(function(){document.querySelectorAll('a,button').forEach(e=>{if(/minha coleção|abrir minha coleção/i.test(e.textContent)&&e.closest('[class*=menu],[id*=menu],nav'))e.style.display='none'});var d=document.createElement('div');d.style.cssText='display:none;position:fixed;right:24px;top:72px;z-index:9999;background:#fff7fa;border:1px solid #e8c4d4;border-radius:16px;padding:16px';d.innerHTML='<b>Oi!</b><br><a href="colecao.html">Abrir minha coleção</a>';document.body.appendChild(d);document.addEventListener('click',e=>{var t=e.target.closest('button');if(t&&/^conta$/i.test(t.textContent.trim())){d.style.display=d.style.display==='none'?'block':'none'}})})()</script><p style="text-align:center;padding:18px 12px 26px;margin:0"><a href="/?termos=1" style="color:#b43f78;font-size:.85rem;text-decoration:underline">TERMOS E CONDIÇÕES</a></p></body>
 
 <style id="pp-detalhes-pc">
-/* Detalhe da Minha coleção no PC (correção dela, 2026-12-18): mesmo
+/* Detalhe da Minha coleção no PC (correções dela, 2026-12-18): mesmo
    arranjo do Ver detalhes da loja — capa em cima e título embaixo dela,
-   à esquerda; conteúdo alto e legível à direita, desde o topo.
-   Celular intacto. */
+   à esquerda, em fluxo normal sem sobreposição (a capa encolhe com a
+   altura da janela para o título nunca ficar escondido atrás dela);
+   conteúdo alto e legível à direita, desde o topo. Celular intacto. */
 @media (min-width:1024px){
-  html body dialog.lib-detail{width:min(1080px,calc(100vw - 48px));height:min(88dvh,760px);max-height:min(88dvh,760px);border-radius:30px}
-  html body dialog.lib-detail .lib-detail-scroll{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"capa corpo" "titulo corpo";grid-template-rows:auto minmax(0,1fr);column-gap:40px;padding:32px 36px 10px;overflow:hidden}
-  html body dialog.lib-detail #detailCover{grid-area:capa;align-self:start;margin:0;border-radius:22px;box-shadow:0 18px 40px rgba(150,45,95,.22)}
-  html body dialog.lib-detail h2#detailTitle{grid-area:titulo;align-self:start;margin:22px 0 0;padding:0 4px;text-align:left;font-size:2rem!important;line-height:1.18!important}
+  html body dialog.lib-detail{width:min(1080px,calc(100vw - 48px));height:min(94dvh,740px);max-height:min(94dvh,740px);border-radius:30px}
+  html body dialog.lib-detail .lib-detail-scroll{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"capa corpo" "titulo corpo";grid-template-rows:auto minmax(0,1fr);column-gap:36px;row-gap:0;padding:28px 34px 10px;overflow:hidden}
+  html body dialog.lib-detail #detailCover{grid-area:capa;align-self:start;justify-self:center;width:min(100%,calc((94dvh - 360px)*16/9));min-width:180px;margin:0;border-radius:22px;box-shadow:0 18px 40px rgba(150,45,95,.22)}
+  html body dialog.lib-detail h2#detailTitle{grid-area:titulo;align-self:start;margin:18px 0 0;padding:0 4px;text-align:left;font-size:min(1.9rem,4.4dvh)!important;line-height:1.16!important}
   html body dialog.lib-detail #detailBody{grid-area:corpo;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 16px 2px;font-size:1.02rem;line-height:1.65;scrollbar-width:thin;scrollbar-color:rgba(209,77,134,.45) transparent}
   html body dialog.lib-detail .lib-sec h3,html body dialog.lib-detail .lib-sec p{text-align:left}
-  html body dialog.lib-detail .lib-detail-foot{display:flex;justify-content:flex-end;padding:12px 36px 24px}
+  html body dialog.lib-detail .lib-detail-foot{display:flex;justify-content:flex-end;padding:12px 34px 22px}
   html body dialog.lib-detail .lib-detail-foot .btn{width:min(100%,320px)}
   html body dialog.lib-detail .lib-x{top:18px;right:18px}
 }
