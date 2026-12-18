@@ -8,33 +8,36 @@ const checkout = ler('checkout.html');
 const colecao = ler('colecao.html');
 const admin = ler('admin.html');
 
-// Pedido dela (2026-12-18): anúncios no mesmo tipo de fonte da
-// Victoria's Secret/PINK — sem serifa normal e fina, categoria/minutagem
-// pequena em maiúsculas espaçadas e preço forte embaixo. Fonte gratuita
-// parecida (Inter), sem copiar arquivo proprietário da marca. A identidade
-// do site (cabeçalho, títulos de seção, frase inicial) continua como ela
-// aprovou, e sem linha rosa de promoção.
-test('anúncios tipo Victoria\'s Secret em todas as telas', () => {
+// Correção dela (2026-12-18): a fonte nova normal/fina, no tipo da
+// referência Victoria's Secret/PINK, é somente para o título do áudio.
+// Minutagem, letrinha de cima, descrição e preço voltam a ser como eram
+// antes dessa mudança. Fonte gratuita parecida (Inter) só no título, sem
+// copiar arquivo proprietário da marca. A identidade do site (cabeçalho,
+// títulos de seção, frase inicial) continua como ela aprovou.
+test('fonte nova somente no título; resto do anúncio como antes', () => {
   for (const html of [index, checkout, colecao, admin]) {
-    assert.ok(html.includes("tipo Victoria's Secret/PINK"));
+    assert.ok(html.includes('somente no título do áudio'));
     assert.ok(html.includes('family=Inter:wght@300;400;500;600;700'));
   }
-  // Vitrine: nome fino, categoria espaçada acima, minutagem espaçada, preço forte.
+  // Título do áudio na fonte nova: vitrine, combos, Ver detalhes, sacola e busca.
   assert.match(index, /\.card \.info h3,html body \.wrap \.combo2 h3,html body #modal \.mh h2#mt\{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important/);
-  assert.match(index, /\.card \.info \.catline,html body \.wrap \.card \.info \.meta,[^{]*\{font-family:Inter,[^{]*font-weight:400!important;font-size:\.68rem!important;letter-spacing:\.16em!important;text-transform:uppercase!important\}/);
-  assert.match(index, /\.card \.info \.price,[^{]*#cart \.cpreco,[^{]*\{font-family:Inter,[^{]*font-weight:700!important/);
-  // Categoria aparece no anúncio, do Admin e dos cards fixos.
-  assert.ok(index.includes('class="catline">\'+esc(p.category)+\'</span>'));
-  assert.ok(index.includes('class="catline">\'+esc(x.cat)+\'</span>'));
-  // Comprar "Seus áudios": nome fino, descrição fina, preço e total fortes.
+  assert.match(index, /#cart \.cinfo b,html body #ppHead \.pp-rt b\{font-family:Inter,[^{]*font-weight:400!important/);
+  // Minutagem, descrição e letrinhas como antes (Poppins fina, sem maiúsculas espaçadas).
+  assert.match(index, /\.card \.info \.meta,[^{]*\{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important\}/);
+  assert.ok(!index.includes('catline'));
+  assert.ok(!index.includes('letter-spacing:.16em!important;text-transform:uppercase'));
+  // Preço como antes, sem o negrito forte da rodada anterior.
+  assert.match(index, /\.card \.info \.price,[^{]*#cart \.cpreco,[^{]*\{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important/);
+  // Comprar "Seus áudios": nome na fonte nova; descrição, preço e total como antes.
   assert.match(checkout, /\.pp-name,\.obrigada \.nome\{font-family:Inter,[^{]*font-weight:400!important/);
-  assert.match(checkout, /\.pp-desc\{font-family:Inter,[^{]*font-weight:300!important\}/);
-  assert.match(checkout, /\.pp-price,\.pp-total b\{font-family:Inter,[^{]*font-weight:700!important/);
-  // Minha coleção e detalhe.
+  assert.match(checkout, /\.pp-desc\{font-family:Poppins,system-ui,sans-serif!important;font-weight:300!important\}/);
+  assert.match(checkout, /\.pp-price,\.pp-total b\{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important\}/);
+  // Minha coleção e detalhe: título na fonte nova, resto como antes.
   assert.match(colecao, /\.lib-info h3,html body dialog\.lib-detail h2#detailTitle\{font-family:Inter,[^{]*font-weight:400!important/);
-  // Lista do Admin.
+  assert.match(colecao, /\.lib-info small,html body dialog\.lib-detail #detailBody\{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important\}/);
+  // Lista do Admin: nome na fonte nova, meta como antes.
   assert.match(admin, /\.prod-info b,\.edit-banner b\{font-family:Inter,[^}]*font-weight:400/);
-  assert.match(admin, /\.prod-meta\{font-family:Inter,[^}]*letter-spacing:\.16em;text-transform:uppercase\}/);
+  assert.match(admin, /\.prod-meta\{font-family:Poppins,system-ui,sans-serif;font-weight:300\}/);
 });
 
 test('identidade do site continua estilizada fora dos anúncios', () => {
