@@ -4419,12 +4419,15 @@ html.tc-lock,html.tc-lock body{overflow:hidden}
    que encolhia com a altura da janela e a capa (16:9) transbordava por
    cima do título. Agora a coluna esquerda é fluxo normal, sem
    sobreposição: capa, título, minutagem, preço e Fechar em linhas
-   próprias, e a capa encolhe com a altura da janela para tudo caber.
+   próprias. A capa ocupa a largura da coluna esquerda, alinhada com o
+   título; ela só encolhe um pouco em janela bem baixa (a reserva de
+   altura é só a do título/minutagem/preço/Fechar, sem exagero — a
+   reserva anterior deixava a capa pequenininha na tela dela).
    Só computador: o celular fica exatamente como estava. */
 @media (min-width:1024px){
   html body #modal{padding:20px!important}
-  html body #modal .box{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"capa direita" "cab direita" "fechar direita";grid-template-rows:auto auto minmax(0,1fr);column-gap:36px;row-gap:0;width:min(1120px,94vw)!important;height:min(94dvh,700px)!important;max-height:min(94dvh,700px)!important;padding:28px 34px 24px!important;border-radius:30px;overflow:hidden!important}
-  html body #modal #mcover{grid-area:capa;align-self:start;justify-self:center;width:min(100%,calc((94dvh - 420px)*16/9));min-width:180px;margin:0!important;border-radius:22px;box-shadow:0 18px 40px rgba(150,45,95,.22)}
+  html body #modal .box{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"capa direita" "cab direita" "fechar direita";grid-template-rows:auto auto minmax(0,1fr);column-gap:36px;row-gap:0;width:min(1120px,94vw)!important;height:min(94dvh,700px)!important;max-height:min(94dvh,700px)!important;padding:28px 34px 24px!important;border-radius:30px;overflow:hidden!important}
+  html body #modal #mcover{grid-area:capa;align-self:start;justify-self:start;width:min(100%,calc((94dvh - 330px)*16/9));min-width:280px;margin:0!important;border-radius:22px;box-shadow:0 18px 40px rgba(150,45,95,.22)}
   html body #modal .mh{grid-area:cab;align-self:start;padding:18px 4px 0!important;text-align:left}
   html body #modal .mh h2#mt{font-size:min(1.9rem,4.2dvh)!important;line-height:1.16!important}
   html body #modal #mm{margin-top:10px!important}
@@ -4442,8 +4445,8 @@ html.tc-lock,html.tc-lock body{overflow:hidden}
   /* anúncios placeholder (mesma janela de detalhes) no mesmo arranjo,
      também sem sobreposição: capa e título à esquerda em fluxo normal,
      descrição alta à direita desde o topo */
-  html body .smodal:not(#cart) .box{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"capa painel" "cab painel";grid-template-rows:auto minmax(0,1fr);column-gap:36px;row-gap:0;width:min(1040px,94vw)!important;height:min(94dvh,700px)!important;max-height:min(94dvh,700px)!important;padding:28px 34px 24px!important;border-radius:30px;overflow:hidden!important}
-  html body .smodal:not(#cart) .box .cover{grid-area:capa;align-self:start;justify-self:center;width:min(100%,calc((94dvh - 300px)*16/9));min-width:180px;margin:0!important;border-radius:22px}
+  html body .smodal:not(#cart) .box{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"capa painel" "cab painel";grid-template-rows:auto minmax(0,1fr);column-gap:36px;row-gap:0;width:min(1040px,94vw)!important;height:min(94dvh,700px)!important;max-height:min(94dvh,700px)!important;padding:28px 34px 24px!important;border-radius:30px;overflow:hidden!important}
+  html body .smodal:not(#cart) .box .cover{grid-area:capa;align-self:start;justify-self:start;width:min(100%,calc((94dvh - 270px)*16/9));min-width:280px;margin:0!important;border-radius:22px}
   html body .smodal:not(#cart) .mh{grid-area:cab;align-self:start;padding:18px 4px 0!important;text-align:left}
   html body .smodal:not(#cart) .mh h2{font-size:min(1.8rem,4.4dvh)!important;line-height:1.16!important}
   html body .smodal:not(#cart) .panel{grid-area:painel;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 16px 2px!important;font-size:1.02rem;line-height:1.65;scrollbar-width:thin;scrollbar-color:rgba(209,77,134,.45) transparent}
