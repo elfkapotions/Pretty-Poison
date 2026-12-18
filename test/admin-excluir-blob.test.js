@@ -57,3 +57,17 @@ test('falha ao apagar no Blob não finge sucesso e mantém o cadastro', async ()
   assert.equal((await listPublicProducts(store, config)).length, 1);
   assert.ok(await store.headFile('products/a.mp3'));
 });
+
+test('salvar áudio novo já nasce disponível na loja; desmarcar é escolha dela', async () => {
+  const store = new MemoryStore({ __files: files });
+  const { active, ...semActive } = base;
+  await upsertProduct({ store, config, input: { ...semActive, id: 'audio-novo', name: 'Áudio Novo',
+    file: { pathname: 'products/b.mp3', contentType: 'audio/mpeg', sizeBytes: 10 } } });
+  assert.deepEqual((await listPublicProducts(store, config)).map((p) => p.id), ['audio-novo']);
+  // Editar sem mandar active não esconde nem reativa sozinho.
+  await upsertProduct({ store, config, input: { ...semActive, id: 'audio-novo', name: 'Áudio Novo', priceCents: 1990 } });
+  assert.equal((await listPublicProducts(store, config)).length, 1);
+  // Só fica indisponível se ela desmarcar de propósito.
+  await upsertProduct({ store, config, input: { ...base, active: false, id: 'audio-novo', name: 'Áudio Novo' } });
+  assert.equal((await listPublicProducts(store, config)).length, 0);
+});
