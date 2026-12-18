@@ -1486,6 +1486,8 @@ html body .wrap main #collectionCard.lib{background:none;border:0;box-shadow:non
 .lib-cover .mark{width:34%;max-width:120px;margin:0;opacity:.9}
 .lib-info{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:center}
 .lib-info h3{margin:0;font-size:1.45rem;line-height:1.2;overflow-wrap:anywhere}
+/* Título longo: inteiro no PC, resumido em 2 linhas no celular */
+@media (max-width:720px){html body .wrap .lib-info h3.titulo-resumo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important;text-overflow:ellipsis;padding-bottom:0!important}}
 .lib-info small{font:400 .8rem Poppins,system-ui,sans-serif;color:var(--muted)}
 .lib-actions{position:relative;display:grid;gap:8px}
 .lib-item .btn{width:100%;min-height:48px;margin:0;text-align:center;justify-content:center}
@@ -1954,7 +1956,9 @@ function buildItem(item) {
   const info = document.createElement('div');
   info.className = 'lib-info';
   const name = document.createElement('h3');
+  name.className = 'titulo-resumo';
   name.textContent = item.name;
+  name.title = item.name;
   const date = document.createElement('small');
   date.textContent = `${t('Comprado em')} ${new Date(item.paidAt).toLocaleDateString(LOCALE)}`;
   info.append(name, date);

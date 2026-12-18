@@ -1116,6 +1116,8 @@ html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Disp
 /* integração pronta entrega */
 #readyProducts .card .desc{font-size:.9rem;line-height:1.45;opacity:.82;margin:6px 0}
 #readyProducts{margin-bottom:22px}
+/* Título longo: inteiro no PC, resumido em 2 linhas no celular */
+@media (max-width:720px){html body .wrap .card .info h3.titulo-resumo,html body #cart .cinfo b.titulo-resumo,html body #ppHead .pp-rt b.titulo-resumo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important;text-overflow:ellipsis;padding-bottom:0!important}}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
 #cartDrawer .btn,#cart .btn,.cart-actions .btn{min-height:52px!important;margin:2px 0!important}#cart{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;max-height:100dvh!important}#cart .btn{min-height:52px!important;margin:1px 0!important;width:100%!important}@media (max-width:720px){#cart{max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}#cart .btn{margin:1px 0!important}}#mDesc mark,#mBenefits mark,#mUsage mark{background:#ffd6e7;color:inherit;padding:0 3px;border-radius:4px}</style>
 <style>
@@ -1913,7 +1915,7 @@ function row(it,n){
   var b=mk('button','pp-r');b.type='button';b.id='ppr'+n;b.setAttribute('role','option');b.setAttribute('aria-selected','false');
   var ic=mk('span','pp-ri');ic.setAttribute('aria-hidden','true');
   ic.innerHTML='<svg viewBox="0 0 24 24">'+ICON[it.type]+'</svg>';
-  var tx=mk('span','pp-rt');tx.appendChild(mk('b',null,it.label));
+  var tx=mk('span','pp-rt');var rotulo=mk('b','titulo-resumo',it.label);rotulo.title=it.label;tx.appendChild(rotulo);
   if(it.sub)tx.appendChild(mk('small',null,it.sub));
   b.appendChild(ic);b.appendChild(tx);
   if(it.meta)b.appendChild(mk('span','pp-rm',it.meta));
@@ -2294,7 +2296,7 @@ function desenharProntos(){
       ? '<div class="cover has"><img src="'+esc(p.coverUrl)+'" alt="Capa de '+esc(p.name)+'"></div>'
       : '<div class="cover"><span>Espaço da capa<br>(16:9)</span></div>';
     return '<article class="card glass">' + capaHtml +
-      '<div class="info"><h3>'+esc(p.name)+'</h3>' +
+      '<div class="info"><h3 class="titulo-resumo" title="'+esc(p.name)+'">'+esc(p.name)+'</h3>' +
       (meta ? '<span class="meta">'+esc(meta)+'</span>' : '') +
       '<span class="price">'+brl(preco)+'</span></div>' +
       '<div class="btns"><button class="btn glassbtn" type="button" data-open-ready="'+esc(p.id)+'" data-tab="d">Ver detalhes</button>' +
@@ -2310,7 +2312,7 @@ function desenhar(){
 $("#grid").innerHTML = P.map(function(x,i){
   if(filtro !== "Todos" && x.cat !== filtro) return "";
   return '<article class="card glass"><div class="cover'+(x.capa?' has':'')+'">'+capa(x)+'</div>'+
-  '<div class="info"><h3>'+x.n+'</h3><span class="meta">'+x.t+' · MP3</span><span class="price">'+brl(x.p)+'</span></div>'+
+  '<div class="info"><h3 class="titulo-resumo" title="'+esc(x.n)+'">'+esc(x.n)+'</h3><span class="meta">'+x.t+' · MP3</span><span class="price">'+brl(x.p)+'</span></div>'+
   '<div class="btns"><button class="btn glassbtn" data-open="'+i+'" data-tab="d">Ver detalhes</button><button class="btn" data-add="'+i+'">+ Sacola</button></div></article>';
 }).join("");
 
@@ -2494,7 +2496,7 @@ function desenharCarrinho(){
   $("#cartList").innerHTML = CART.map(function(id){
     var a = READY[id] || {n:"Áudio selecionado", t:"", p:0};
     var capa = a.coverUrl ? '<img class="ccover" src="'+esc(a.coverUrl)+'" alt="">' : '<span class="ccover ccover-vazia" aria-hidden="true">♡</span>';
-    return '<div class="citem">'+capa+'<div class="cinfo"><b>'+esc(a.n)+'</b><small>'+esc(a.t)+'</small></div><span class="cpreco">'+(a.p ? brl(a.p) : "")+'</span><button type="button" class="crm" data-rm="'+esc(id)+'" aria-label="Remover '+esc(a.n)+'">×</button></div>';
+    return '<div class="citem">'+capa+'<div class="cinfo"><b class="titulo-resumo" title="'+esc(a.n)+'">'+esc(a.n)+'</b><small>'+esc(a.t)+'</small></div><span class="cpreco">'+(a.p ? brl(a.p) : "")+'</span><button type="button" class="crm" data-rm="'+esc(id)+'" aria-label="Remover '+esc(a.n)+'">×</button></div>';
   }).join("");
   $("#cartTotal").textContent = brl(total());
   irPagar($("#cartCheckout"), CART);

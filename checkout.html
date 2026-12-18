@@ -1507,6 +1507,8 @@ html body .wrap main #products .pp-row input{position:absolute;opacity:0;width:1
 .pp-info{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0}
 .pp-name{font:500 1rem/1.25 Poppins,system-ui,sans-serif;font-style:normal;color:var(--ink);overflow-wrap:anywhere;padding-bottom:.08em}
 .pp-desc{font:400 .76rem/1.35 Poppins,system-ui,sans-serif;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Título longo: inteiro no PC, resumido em 2 linhas no celular */
+@media (max-width:720px){.pp-name,.obrigada .nome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis}}
 .pp-price{margin-top:3px;font:600 .98rem Lora,Georgia,serif;color:var(--deep)}
 .pp-check{position:relative;flex:none;width:30px;height:30px;margin-left:10px;border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.4));border:1px solid #fff;
@@ -1800,6 +1802,14 @@ const t = (pt) => (TEXTS[LANG] && TEXTS[LANG][pt]) || pt;
 })();
 
 const money = (cents) => (cents / 100).toLocaleString(LOCALE, { style: 'currency', currency: 'BRL' });
+// Resumo da descrição sem os caracteres de formatação do editor rico:
+// as tags viram texto limpo, entidades são decodificadas.
+function textoLimpo(v) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = String(v || '');
+  tpl.content.querySelectorAll('script,style').forEach((el) => el.remove());
+  return (tpl.content.textContent || '').replace(/\s+/g, ' ').trim();
+}
 const params = new URLSearchParams(window.location.search);
 const preselected = new Set((params.get('produtos') || params.get('produto') || '').split(',').map((id) => id.trim()).filter(Boolean));
 let orderId = params.get('order');
@@ -1879,10 +1889,11 @@ async function loadProducts() {
     input.checked = preselected.has(p.id);
     const info = document.createElement('span');
     info.className = 'pp-info';
-    const name = document.createElement('span'); name.className = 'pp-name'; name.textContent = p.name;
+    const name = document.createElement('span'); name.className = 'pp-name'; name.textContent = p.name; name.title = p.name;
     info.append(name);
-    if (p.description) {
-      const desc = document.createElement('span'); desc.className = 'pp-desc'; desc.textContent = p.description;
+    const resumo = textoLimpo(p.description);
+    if (resumo) {
+      const desc = document.createElement('span'); desc.className = 'pp-desc'; desc.textContent = resumo;
       info.append(desc);
     }
     const price = document.createElement('span'); price.className = 'pp-price'; price.textContent = money(p.priceCents);
@@ -1937,7 +1948,7 @@ async function showDownloads() {
   $('downloads').innerHTML = '';
   for (const d of downloads) {
     const box = document.createElement('div'); box.className = 'item-baixar';
-    const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = d.name;
+    const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = d.name; nome.title = d.name;
     const a = document.createElement('a'); a.className = 'btn baixar'; a.href = d.url; a.download = ''; a.textContent = t('↓ Baixar meu áudio');
     const dados = document.createElement('div'); dados.className = 'dados';
     for (const [titulo, valor] of [

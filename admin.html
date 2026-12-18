@@ -110,6 +110,8 @@ html body .wrap .lib-title::before{
 .prod-cover-vazia{display:grid;place-items:center;font-size:1.4rem;color:#d14d86}
 .prod-info{flex:1;min-width:0}
 .prod-info b{display:block;line-height:1.3;overflow-wrap:anywhere}
+/* Título longo: inteiro no PC, resumido em 2 linhas no celular */
+@media (max-width:720px){.prod-info b.titulo-resumo,.edit-banner b.titulo-resumo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis}}
 .prod-meta{display:block;margin-top:2px;color:#9a5a76;font-size:.88rem}
 .prod-status{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;font:600 .74rem Poppins,sans-serif}
 .prod-status.on{background:#ffe3ee;color:#a83770}
@@ -190,7 +192,7 @@ html body .wrap .lib-title::before{
     <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm" hidden>
     <h2 id="formTitle">Cadastrar / editar produto pronto</h2>
     <div class="edit-banner" id="editBanner" hidden>
-      <b id="editBannerTitle">Editando</b>
+      <b id="editBannerTitle" class="titulo-resumo">Editando</b>
       <p>Você está editando este áudio — ele <strong>não</strong> vira um produto novo e <strong>não duplica</strong>. O arquivo e a capa atuais ficam mantidos: muda só o que você quiser (preço, nome, descrição…) e toca em <strong>Salvar alterações</strong>.</p>
       <button type="button" class="btn-cancelar" id="cancelEdit">Cancelar edição e voltar para a lista</button>
     </div>
@@ -494,7 +496,9 @@ async function loadProducts() {
     const info = document.createElement('div');
     info.className = 'prod-info';
     const nome = document.createElement('b');
+    nome.className = 'titulo-resumo';
     nome.textContent = p.name || '';
+    nome.title = p.name || '';
     const meta = document.createElement('span');
     meta.className = 'prod-meta';
     meta.textContent = money(p.priceCents)
