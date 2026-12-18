@@ -1448,7 +1448,7 @@ html body #loginBox .campo input{margin:0;padding-right:54px}
 #loginBox .olho{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--deep);cursor:pointer}
 #loginBox .olho svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #loginBox .olho[aria-pressed="true"] .risco{display:none}
-#detailBody mark{background:#ffd6e7;color:inherit;padding:0 3px;border-radius:4px}</style>
+#detailBody mark{background:#ffd6e7;color:inherit;padding:0 3px;border-radius:4px}#detailBody b,#detailBody strong{font-weight:700!important}#detailBody i,#detailBody em{font-style:italic!important}</style>
 <style id="biblioteca-css">
 /* ===== Minha coleção — biblioteca pessoal (Liquid Glass) =====
    Tudo com prefixo lib- para não brigar com o tema do resto da loja. */
@@ -1489,9 +1489,10 @@ html body .wrap main #collectionCard.lib{background:none;border:0;box-shadow:non
 /* Título longo: inteiro no PC, resumido em 2 linhas no celular */
 @media (max-width:720px){html body .wrap .lib-info h3.titulo-resumo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important;text-overflow:ellipsis;padding-bottom:0!important}}
 /* Anúncios: fonte nova normal/fina somente no título do áudio (correção dela, 2026-12-18); minutagem, letrinha, descrição e preço como eram antes */
-html body .wrap .lib-info h3,html body dialog.lib-detail h2#detailTitle{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;line-height:1.35!important}
+html body .wrap .lib-info h3{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;line-height:1.35!important}
 html body .wrap .lib-info h3{font-size:1.05rem!important}
-html body dialog.lib-detail h2#detailTitle{font-size:1.3rem!important}
+/* Detalhe na coleção: título volta à fonte estilizada rosa de antes, pedido dela 2026-12-18 */
+html body dialog.lib-detail h2#detailTitle{font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:800!important;font-size:1.9rem!important;letter-spacing:0!important;line-height:1.15!important;background:linear-gradient(180deg,#e56a9f,#b43f78)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#c9457f!important}
 html body .wrap .lib-info small,html body dialog.lib-detail #detailBody{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important}
 .lib-info small{font:400 .8rem Poppins,system-ui,sans-serif;color:var(--muted)}
 .lib-actions{position:relative;display:grid;gap:8px}
