@@ -86,8 +86,6 @@ h2{font-size:clamp(1.9rem,5vw,2.6rem)}
 @media (max-width:720px){.sobre{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:14px;padding:12px;margin-top:48px}.sobre h2{font-size:1.5rem;margin-bottom:6px}.sobre p{font-size:.88rem;margin-bottom:8px}.sobre .btn{padding:9px 16px;font-size:.9rem}.foto{border-radius:14px;font-size:.75rem}}
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:0 0 44px;margin-top:72px}
 footer::before{content:"";display:block;width:min(260px,60%);height:1px;margin:0 auto 36px;background:linear-gradient(90deg,transparent,var(--rose2),transparent)}
-#modal{position:fixed;inset:0;background:rgba(60,20,28,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-#modal.open{display:flex}
 .box{width:min(540px,100%);max-height:100%;overflow:auto;padding:16px;background:var(--glass-strong)}
 .box .cover{margin-bottom:14px}
 .mh{padding:0 8px}
@@ -1121,9 +1119,7 @@ html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Disp
 /* Anúncios: fonte nova normal/fina somente no título do áudio (correção dela, 2026-12-18); minutagem, letrinha, descrição e preço como eram antes */
 html body .wrap .card .info h3,html body .wrap .combo2 h3{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;line-height:1.4!important}
 html body .wrap .combo2 h3{font-size:1.4rem!important;-webkit-text-fill-color:var(--deep,#b43f78)!important;color:var(--deep,#b43f78)!important}
-/* Detalhes (Ver detalhes): título volta à fonte estilizada rosa de antes, pedido dela 2026-12-18; anúncios/pagar seguem fonte normal */
-html body #modal .mh h2#mt{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:1.75rem!important;font-size-adjust:.47;letter-spacing:.005em!important;line-height:1.15!important;background:linear-gradient(180deg,#e56a9f,#b43f78)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#c9457f!important}
-html body .wrap .card .info .meta,html body .wrap .card .desc,html body .wrap .combo2 .desc,html body #cart .cinfo small,html body #ppHead .pp-rt small,html body #modal #mm,html body #modal #mDesc,html body #modal #mBenefits,html body #modal #mUsage{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important}
+html body .wrap .card .info .meta,html body .wrap .card .desc,html body .wrap .combo2 .desc,html body #cart .cinfo small,html body #ppHead .pp-rt small{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important}
 html body #cart .cinfo b,html body #ppHead .pp-rt b{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;line-height:1.4!important}
 html body .wrap .card .info .price,html body .wrap .combo2 .invest .price,html body #cart .cpreco,html body #cart .ctotal strong{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
@@ -2233,34 +2229,45 @@ applyLang();
   <button class="btn glassbtn" id="zclose">Fechar</button>
 </div>
 
-<div class="smodal" id="a0"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>45 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a1"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>60 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a2"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>50 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a3"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>40 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a4"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>30 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a5"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>55 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="smodal" id="a0"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>45 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a1"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>60 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a2"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>50 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a3"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>40 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a4"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>30 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a5"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>55 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><!-- Ver detalhes (janela) - Pretty Poison. Substitui o HTML e as regras #modal do index.html. Os IDs foram mantidos. -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box glass">
-    <div class="cover" id="mcover"></div>
-    <div class="mh"><h2 id="mt">{nome aqui}</h2><p id="mm"></p></div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="t1" aria-selected="true" data-tab="d">Descrição</button>
-      <button class="tab" role="tab" id="t2" aria-selected="false" data-tab="c">Comprar</button>
+    <div class="left">
+      <div class="cover" id="mcover"></div>
+      <div class="mh"><h2 id="mt">{nome aqui}</h2><p id="mm"></p></div>
     </div>
 
-    <div class="panel" id="pd" role="tabpanel" aria-labelledby="t1">
-      <p id="mDesc">{descrição do áudio aqui}</p>
-      <h3>Benefícios</h3>
-      <ul id="mBenefits">
-        <li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li>
-        <li>{benefício 4}</li><li>{benefício 5}</li>
-      </ul>
-      <h3>Como ouvir</h3>
-      <p id="mUsage">{instruções de uso aqui}</p>
-      <div class="stack"><button class="btn block" data-tab="c">Comprar este áudio</button><button class="btn glassbtn block" id="mAdd" type="button">Adicionar à sacola</button></div>
-    </div>
+    <div class="side">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="t1" aria-selected="true" data-tab="d">Descrição</button>
+        <button class="tab" role="tab" id="t2" aria-selected="false" data-tab="c">Comprar</button>
+      </div>
 
-    <div class="panel" id="pc" role="tabpanel" aria-labelledby="t2" hidden>
-      <div class="price" id="mp"></div>
-      <ol><li>Toque em <b>Ir para o pagamento</b>. Você será levado(a) à página do Pix.</li><li>Copie o código (ou escaneie o QR Code) e pague no app do seu banco.</li><li>Aguarde a confirmação nessa página, sem precisar enviar comprovante.</li><li>Seu áudio é liberado automaticamente em <b>Minha coleção</b>.</li></ol>
-      <div class="stack"><a class="btn block" id="mCheckout" href="/checkout.html">Ir para o pagamento</a></div>
-    </div>
+      <div class="panel" id="pd" role="tabpanel" aria-labelledby="t1">
+        <p id="mDesc">{descrição do áudio aqui}</p>
+        <h3>Benefícios</h3>
+        <ul id="mBenefits"><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul>
+        <h3>Como ouvir</h3>
+        <p id="mUsage">{instruções de uso aqui}</p>
+      </div>
 
-    <div class="stack" style="padding:0 8px 8px"><button class="btn glassbtn block" id="fechar">Fechar</button></div>
+      <div class="panel" id="pc" role="tabpanel" aria-labelledby="t2" hidden>
+        <div class="price" id="mp"></div>
+        <ol><li>Toque em <b>Ir para o pagamento</b>. Você será levado(a) à página do Pix.</li><li>Copie o código (ou escaneie o QR Code) e pague no app do seu banco.</li><li>Aguarde a confirmação nessa página, sem precisar enviar comprovante.</li><li>Seu áudio é liberado automaticamente em <b>Minha coleção</b>.</li></ol>
+      </div>
+
+      <!-- Rodapé: todos os botões na mesma linha, com o Fechar -->
+      <div class="foot">
+        <div class="acts stack" data-for="d">
+          <button class="btn block" data-tab="c">Comprar este áudio</button>
+          <button class="btn glassbtn block" id="mAdd" type="button">Adicionar à sacola</button>
+        </div>
+        <div class="acts stack" data-for="c">
+          <a class="btn block" id="mCheckout" href="/checkout.html">Ir para o pagamento</a>
+        </div>
+        <div class="fw stack"><button class="btn glassbtn block" id="fechar" type="button">Fechar</button></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3755,10 +3762,6 @@ html body .wrap .meta{color:#96637a!important}
 html body .toast{top:calc(88px + env(safe-area-inset-top,0px));bottom:auto}
 /* feedbacks: caixa mais justa ao print */
 html body .wrap .print{flex-basis:min(200px,58vw);aspect-ratio:9/14}
-/* modal de detalhes: preço visível e × no cantinho */
-html body #modal .box{position:relative}
-html body #modal .mprice{margin:6px 0 0;font:700 1.25rem Poppins,system-ui,sans-serif;color:#b8326b}
-html body #modal .mx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,214,230,.75));box-shadow:0 6px 16px rgba(214,90,140,.28);color:#8a2c57;font:600 1.15rem/1 Poppins,system-ui,sans-serif;cursor:pointer}
 html body section[id]{scroll-margin-top:96px}
 /* combos alinhados: preço e botão sempre na mesma altura nos 3 cards */
 html body .wrap #combos .combos{align-items:stretch}
@@ -4011,20 +4014,19 @@ new MutationObserver(up).observe(n,{subtree:true,characterData:true,childList:tr
 <style id="pp-fix-final">
 /* ===== CORREÇÕES FINAIS (carrinho, janelas e botões) ===== */
 /* 1) janelas (carrinho e detalhes do áudio) ficam ACIMA do cabeçalho fixo e ocupam a tela toda */
-html body .smodal,html body #modal{z-index:200!important;padding:12px!important;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
+html body .smodal{z-index:200!important;padding:12px!important;padding-top:max(12px,env(safe-area-inset-top))!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
 html body #cart{max-height:none!important;height:auto!important;overflow:hidden!important}
 html body .toast{z-index:300!important}
 /* 2) a caixa rola por dentro, mostra tudo e termina com folga embaixo */
-html body .smodal .box,html body #modal .box{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
-@supports not (height:100dvh){html body .smodal .box,html body #modal .box{max-height:calc(100vh - 24px)!important}}
+html body .smodal .box{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+@supports not (height:100dvh){html body .smodal .box{max-height:calc(100vh - 24px)!important}}
 /* 3) botões mais juntos e alinhados */
 html body .stack{gap:8px!important;margin-top:12px!important}
 html body #cart .panel{padding-bottom:0!important}
 html body #cart .panel .stack{margin-top:12px!important}
 html body #cart .box>.stack{margin-top:8px!important;padding:0 8px!important}
-html body #cart .btn,html body #modal .btn{margin:0!important;min-height:50px}
-html body .smodal .panel .stack:last-child,html body #modal .panel .stack:last-child{margin-bottom:0!important}
-html body #modal .box>.stack{margin-top:8px!important;padding:0 8px!important}
+html body #cart .btn{margin:0!important;min-height:50px}
+html body .smodal .panel .stack:last-child{margin-bottom:0!important}
 html body .hero-btns{gap:10px!important}
 html body .hero-btns .btn{margin:0!important}
 /* capa decorativa de oncinha no início (frase principal) e no rodapé */
@@ -4412,39 +4414,64 @@ html.tc-lock,html.tc-lock body{overflow:hidden}
 
 <style>@media (hover:hover) and (min-width:1024px){#ppAcct:hover #ppAcctPanel{display:block!important}}</style><script>(function(){if(location.search.includes('termos=1')){var t=setInterval(function(){var b=document.getElementById('tcOpen');if(b){b.click();clearInterval(t)}},300);setTimeout(function(){clearInterval(t)},5000)}})()</script></body>
 
-<style id="pp-detalhes-pc">
-/* Ver detalhes no PC (correções dela, 2026-12-18): título embaixo da capa,
-   à esquerda, e Descrição/Comprar no topo da direita. O título chegou a
-   ficar escondido atrás da capa porque a capa ocupava uma linha da grade
-   que encolhia com a altura da janela e a capa (16:9) transbordava por
-   cima do título. Agora a coluna esquerda é fluxo normal, sem
-   sobreposição: capa, título, minutagem, preço e Fechar em linhas
-   próprias. A capa ocupa a largura da coluna esquerda, alinhada com o
-   título; ela só encolhe um pouco em janela bem baixa (a reserva de
-   altura é só a do título/minutagem/preço/Fechar, sem exagero — a
-   reserva anterior deixava a capa pequenininha na tela dela).
-   Só computador: o celular fica exatamente como estava. */
-@media (min-width:1024px){
-  html body #modal{padding:20px!important}
-  html body #modal .box{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"capa direita" "cab direita" "fechar direita";grid-template-rows:auto auto minmax(0,1fr);column-gap:36px;row-gap:0;width:min(1120px,94vw)!important;height:min(94dvh,700px)!important;max-height:min(94dvh,700px)!important;padding:28px 34px 24px!important;border-radius:30px;overflow:hidden!important}
-  html body #modal #mcover{grid-area:capa;align-self:start;justify-self:start;width:min(100%,calc((94dvh - 330px)*16/9));min-width:280px;margin:0!important;border-radius:22px;box-shadow:0 18px 40px rgba(150,45,95,.22)}
-  html body #modal .mh{grid-area:cab;align-self:start;padding:18px 4px 0!important;text-align:left}
-  html body #modal .mh h2#mt{font-size:min(1.9rem,4.2dvh)!important;line-height:1.16!important}
-  html body #modal #mm{margin-top:10px!important}
-  html body #modal .mprice{margin-top:8px!important}
-  html body #modal .tabs{grid-area:direita;align-self:start;position:relative;z-index:2;margin:0 54px 0 0!important}
-  html body #modal .panel{grid-area:direita;align-self:start;min-height:0;height:calc(100% - 64px);margin-top:64px;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 16px 2px!important;font-size:1.02rem;line-height:1.65;scrollbar-width:thin;scrollbar-color:rgba(209,77,134,.45) transparent}
-  html body #modal .panel[hidden]{display:none!important}
-  /* aba Comprar: "Ir para o pagamento" na mesma altura do Fechar,
-     alinhado embaixo (pedido dela, 2026-12-18) */
-  html body #modal #pc:not([hidden]){display:flex;flex-direction:column;padding-bottom:0!important}
-  html body #modal #pc .stack{margin-top:auto!important;padding:16px 0 0!important}
-  html body #modal .panel h3:first-child{margin-top:4px}
-  html body #modal .box>.stack{grid-area:fechar;align-self:end;margin-top:16px!important;padding:0!important}
+<style>
+/* ===== Vale para celular e PC (igual ao que já era) ===== */
+#modal{position:fixed;inset:0;background:rgba(60,20,28,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px;z-index:200;overscroll-behavior:contain}
+#modal.open{display:flex}
+.tabs{display:flex;gap:4px;margin:16px 8px;padding:4px;border-radius:999px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.85)}
+.tab{flex:1;border:0;border-radius:999px;padding:9px;background:none;font:500 1rem Poppins,sans-serif;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--glass-strong);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge),0 4px 12px var(--shade)}
+.mh{padding:0 8px}.mh p{margin:2px 0 0;color:var(--muted)}
+/* título (a regra antiga estava sem a chave de fechamento) */
+html body #modal .mh h2#mt{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:1.75rem!important;font-size-adjust:.47;letter-spacing:.005em!important;line-height:1.15!important;background:linear-gradient(180deg,#e56a9f,#b43f78)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#c9457f!important}
+html body #modal #mm,html body #modal #mDesc,html body #modal #mBenefits,html body #modal #mUsage{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important}
+html body #modal .box{position:relative;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+html body #modal .mprice{margin:6px 0 0;font:700 1.25rem Poppins,system-ui,sans-serif;color:#b8326b}
+html body #modal .mx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,214,230,.75));box-shadow:0 6px 16px rgba(214,90,140,.28);color:#8a2c57;font:600 1.15rem/1 Poppins,system-ui,sans-serif;cursor:pointer}
+html body #modal .btn{margin:0!important;min-height:50px}
+#modal .panel[hidden]{display:none!important}
+
+/* ===== Celular: botões voltam a aparecer na mesma ordem de antes ===== */
+#modal .acts{display:none}
+@media (max-width:899px){
+  #modal .left,#modal .side,#modal .foot{display:contents}
+  #modal #pd:not([hidden])~.foot .acts[data-for="d"],#modal #pc:not([hidden])~.foot .acts[data-for="c"]{display:flex;flex-direction:column;gap:10px;margin:14px 8px 0}
+  #modal .fw{display:flex;flex-direction:column;margin:8px 8px 0;padding:0}
+}
+
+/* ===== SÓ PC (900px ou mais) ===== */
+@media (min-width:900px){
+  #modal{--h:min(580px,92dvh);padding:20px}
+  html body #modal .mh h2#mt{font-size:min(2rem,4.4dvh)!important;line-height:1.16!important;margin:0;padding:0 .12em .1em 0}
   html body #modal .mx{top:18px;right:18px}
-  /* anúncios placeholder (mesma janela de detalhes) no mesmo arranjo,
-     também sem sobreposição: capa e título à esquerda em fluxo normal,
-     descrição alta à direita desde o topo */
+  html body #modal .box{display:grid!important;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);column-gap:40px;width:min(1120px,94vw)!important;height:var(--h)!important;max-height:none!important;padding:28px 34px!important;border-radius:30px;overflow:hidden!important}
+  #modal .left{display:flex;flex-direction:column;min-height:0;min-width:0}
+  #modal #mcover{width:min(100%,calc((var(--h) - 56px - 150px)*16/9));aspect-ratio:16/9;margin:0!important;border-radius:22px;box-shadow:0 18px 40px rgba(150,45,95,.22);background-size:cover;background-position:center}
+  #modal #mcover img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+  /* título embaixo da capa, com preço, minutos e mp4 */
+  #modal .mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:20px 4px 0!important;text-align:left}
+  #modal .mh h2{flex:0 0 100%;order:0}
+  #modal .mh .mprice{order:1;margin:0}
+  #modal .mh #mm{order:2;margin:0}
+  #modal .side{display:flex;flex-direction:column;min-height:0;min-width:0}
+  #modal .tabs{flex:none;margin:0 54px 0 0!important}
+  #modal .panel{flex:1 1 auto;min-height:0;margin-top:18px;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 4px 2px!important;font-size:1.02rem;line-height:1.65;scrollbar-width:thin;scrollbar-color:rgba(209,77,134,.45) transparent}
+  #modal .panel h3:first-child{margin-top:4px}
+  /* botões na mesma linha, sem sombra */
+  #modal .foot{flex:none;display:flex;align-items:stretch;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(180,63,120,.14)}
+  #modal #pd:not([hidden])~.foot .acts[data-for="d"],#modal #pc:not([hidden])~.foot .acts[data-for="c"]{display:contents}
+  #modal .fw{display:contents}
+  html body #modal .foot .btn{flex:1 1 0;min-width:0;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:.95rem;text-decoration:none;box-shadow:none!important;text-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent}
+  html body #modal .foot .btn::before,html body #modal .foot .btn::after{content:none!important}
+  html body #modal .foot #fechar{flex:0 0 104px}
+  #modal .foot .btn:focus{outline:none}
+  #modal .foot .btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+}
+</style>
+
+<style>
+/* Anúncios placeholder no PC: mesmo arranjo de antes, sem mexer */
+@media (min-width:1024px){
   html body .smodal:not(#cart) .box{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"capa painel" "cab painel";grid-template-rows:auto minmax(0,1fr);column-gap:36px;row-gap:0;width:min(1040px,94vw)!important;height:min(94dvh,700px)!important;max-height:min(94dvh,700px)!important;padding:28px 34px 24px!important;border-radius:30px;overflow:hidden!important}
   html body .smodal:not(#cart) .box .cover{grid-area:capa;align-self:start;justify-self:start;width:min(100%,calc((94dvh - 270px)*16/9));min-width:280px;margin:0!important;border-radius:22px}
   html body .smodal:not(#cart) .mh{grid-area:cab;align-self:start;padding:18px 4px 0!important;text-align:left}
@@ -4452,4 +4479,5 @@ html.tc-lock,html.tc-lock body{overflow:hidden}
   html body .smodal:not(#cart) .panel{grid-area:painel;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 16px 2px!important;font-size:1.02rem;line-height:1.65;scrollbar-width:thin;scrollbar-color:rgba(209,77,134,.45) transparent}
 }
 </style>
+
 </html>
