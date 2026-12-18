@@ -33,6 +33,9 @@ test('Ver detalhes no PC: título inteiro embaixo da capa, sem sobreposição', 
   assert.match(css, /#modal \.panel\{grid-area:direita;align-self:start;min-height:0;height:calc\(100% - 64px\);margin-top:64px;overflow-y:auto/);
   assert.match(css, /#modal \.panel\[hidden\]\{display:none!important\}/);
   assert.match(css, /#modal \.box>\.stack\{grid-area:fechar;align-self:end/);
+  // "Ir para o pagamento" alinhado com o Fechar, na mesma altura.
+  assert.match(css, /#modal #pc:not\(\[hidden\]\)\{display:flex;flex-direction:column;padding-bottom:0!important\}/);
+  assert.match(css, /#modal #pc \.stack\{margin-top:auto!important/);
   assert.match(css, /\.smodal:not\(#cart\) \.box\{display:grid!important;grid-template-columns:minmax\(0,\.92fr\) minmax\(0,1\.08fr\);grid-template-areas:"capa painel" "cab painel";grid-template-rows:auto minmax\(0,1fr\)/);
   assert.match(css, /\.smodal:not\(#cart\) \.box \.cover\{grid-area:capa;align-self:start;justify-self:center;width:min\(100%,calc\(\(94dvh - 300px\)\*16\/9\)\)/);
   assert.ok(!/\.smodal \.box\{display:grid/.test(css));

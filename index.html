@@ -4432,6 +4432,10 @@ html.tc-lock,html.tc-lock body{overflow:hidden}
   html body #modal .tabs{grid-area:direita;align-self:start;position:relative;z-index:2;margin:0 54px 0 0!important}
   html body #modal .panel{grid-area:direita;align-self:start;min-height:0;height:calc(100% - 64px);margin-top:64px;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 16px 2px!important;font-size:1.02rem;line-height:1.65;scrollbar-width:thin;scrollbar-color:rgba(209,77,134,.45) transparent}
   html body #modal .panel[hidden]{display:none!important}
+  /* aba Comprar: "Ir para o pagamento" na mesma altura do Fechar,
+     alinhado embaixo (pedido dela, 2026-12-18) */
+  html body #modal #pc:not([hidden]){display:flex;flex-direction:column;padding-bottom:0!important}
+  html body #modal #pc .stack{margin-top:auto!important;padding:16px 0 0!important}
   html body #modal .panel h3:first-child{margin-top:4px}
   html body #modal .box>.stack{grid-area:fechar;align-self:end;margin-top:16px!important;padding:0!important}
   html body #modal .mx{top:18px;right:18px}
