@@ -343,7 +343,7 @@ h2{font-weight:600}
 footer::before{content:"";display:block;width:min(240px,60%);height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,rgba(200,100,140,.4),transparent);letter-spacing:0}
 .chips .chip{font-weight:500}
 
-.combo2 h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;font-size:1.9rem;line-height:1.1;letter-spacing:0;background:linear-gradient(180deg,#e56a9f,#b43f78);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#c9457f}
+html body .wrap .combo2 h3{font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:800!important;font-size:1.9rem;line-height:1.1;letter-spacing:0!important;font-size-adjust:none;background:linear-gradient(180deg,#e56a9f,#b43f78);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#c9457f}
 
 /* títulos chamativos em todo o site */
 h1,h2,.todos h3,.info h3,.logo{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;letter-spacing:0;text-transform:none;background:linear-gradient(180deg,#e56a9f,#b43f78);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#c9457f}
@@ -481,7 +481,7 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 }
 @media (max-width:380px){#sobre.sobre h2{font-size:1.15rem!important}#sobre.sobre p{font-size:.76rem!important}}
 /* ===== Títulos em serifa fina (Cormorant Garamond) + Poppins no corpo ===== */
-h1,h2,h3,.made-name,.hero .by,.cover-head .by,.combo2 h3,.todos h3,.info h3,.how h3,.mh h2{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size-adjust:.47;letter-spacing:.005em!important}
+h1,h2,h3,.made-name,.hero .by,.cover-head .by,.todos h3,.info h3,.how h3,.mh h2{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size-adjust:.47;letter-spacing:.005em!important}
 .hero h1{font-weight:600!important}
 .logo{font-size:1.25rem}
 /* ===== Cabeçalho (menu + abertura): ritmo e alinhamento mais harmônicos ===== */
@@ -1117,8 +1117,7 @@ html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Disp
 /* Título longo: inteiro no PC, resumido em 2 linhas no celular */
 @media (max-width:720px){html body .wrap .card .info h3.titulo-resumo,html body #cart .cinfo b.titulo-resumo,html body #ppHead .pp-rt b.titulo-resumo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important;text-overflow:ellipsis;padding-bottom:0!important}}
 /* Anúncios: fonte nova normal/fina somente no título do áudio (correção dela, 2026-12-18); minutagem, letrinha, descrição e preço como eram antes */
-html body .wrap .card .info h3,html body .wrap .combo2 h3{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;line-height:1.4!important}
-html body .wrap .combo2 h3{font-size:1.4rem!important;-webkit-text-fill-color:var(--deep,#b43f78)!important;color:var(--deep,#b43f78)!important}
+html body .wrap .card .info h3{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;line-height:1.4!important}
 html body .wrap .card .info .meta,html body .wrap .card .desc,html body .wrap .combo2 .desc,html body #cart .cinfo small,html body #ppHead .pp-rt small{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important}
 html body #cart .cinfo b,html body #ppHead .pp-rt b{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;line-height:1.4!important}
 html body .wrap .card .info .price,html body .wrap .combo2 .invest .price,html body #cart .cpreco,html body #cart .ctotal strong{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important}

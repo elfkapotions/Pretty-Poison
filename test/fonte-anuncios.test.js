@@ -19,8 +19,11 @@ test('fonte nova somente no título; resto do anúncio como antes', () => {
     assert.ok(html.includes('somente no título do áudio'));
     assert.ok(html.includes('family=Inter:wght@300;400;500;600;700'));
   }
-  // Título do áudio na fonte nova: vitrine, combos, sacola e busca.
-  assert.match(index, /\.card \.info h3,html body \.wrap \.combo2 h3\{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important/);
+  // Título do áudio na fonte nova: vitrine, sacola e busca (combos não: letra original, pedido dela 2026-12-21).
+  assert.match(index, /\.card \.info h3\{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important/);
+  assert.ok(!index.includes('.card .info h3,html body .wrap .combo2 h3{font-family:Inter'));
+  // Títulos dos combos como eram: Playfair Display itálica peso 800 com degradê rosa.
+  assert.match(index, /html body \.wrap \.combo2 h3\{font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:800!important[^}]*background:linear-gradient\(180deg,#e56a9f,#b43f78\)/);
   // Ver detalhes: título volta à fonte estilizada rosa de antes (pedido dela, 2026-12-18).
   assert.match(index, /#modal \.mh h2#mt\{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:1\.75rem!important[^}]*background:linear-gradient\(180deg,#e56a9f,#b43f78\)!important/);
   assert.match(index, /#cart \.cinfo b,html body #ppHead \.pp-rt b\{font-family:Inter,[^{]*font-weight:400!important/);
