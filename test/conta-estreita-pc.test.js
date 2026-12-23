@@ -12,7 +12,7 @@ test('conta estreita e vertical só no PC, em Comprar e Minha coleção', () => 
   for (const [nome, html] of [['checkout', checkout], ['colecao', colecao]]) {
     assert.ok(html.includes('/* Entrar e criar conta estreitos e proporcionais no PC */'), nome);
     assert.ok(html.includes('@media (min-width:1024px){\n  html body #loginBox{width:min(460px,calc(100vw - 48px));padding:36px 38px 32px;border-radius:36px}'), nome);
-    assert.ok(html.includes('html body #loginBox form{display:block;width:100%}'), nome);
+    assert.ok(html.includes('html body #loginBox form{display:flex;flex-direction:column;width:100%}'), nome);
     assert.ok(html.includes('html body #loginBox .abas{width:100%;margin:0 0 22px}'), nome);
     assert.ok(html.includes('html body #loginBox input{min-height:54px;padding:14px 18px}'), nome);
     assert.ok(html.includes('html body #loginBox form .btn{width:100%;min-height:56px;margin-top:2px}'), nome);
