@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#ffe9f2;--bg2:#ffc8de;--blob1:#ff9ec6;--blob2:#ffd9ea;--blob3:#f77fb1;
 --ink:#4d1f35;--muted:#935068;--glass:rgba(255,255,255,.48);--glass-strong:rgba(255,255,255,.72);--edge:rgba(255,255,255,.85);--shade:rgba(214,70,130,.25);
@@ -1116,11 +1116,12 @@ html body .wrap #feedbacks .mr-titulo.mr-long{font:400 .84rem/1.4 "Playfair Disp
 #readyProducts{margin-bottom:22px}
 /* Título longo: inteiro no PC, resumido em 2 linhas no celular */
 @media (max-width:720px){html body .wrap .card .info h3.titulo-resumo,html body #cart .cinfo b.titulo-resumo,html body #ppHead .pp-rt b.titulo-resumo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important;text-overflow:ellipsis;padding-bottom:0!important}}
-/* Anúncios: fonte nova normal/fina somente no título do áudio (correção dela, 2026-12-18); minutagem, letrinha, descrição e preço como eram antes */
+/* Anúncios: fonte nova normal/fina somente no título do áudio (correção dela, 2026-12-18); minutagem, letrinha e descrição como eram antes. Valores em Manrope (escolha dela, 2026-12-23), só nos preços. */
 html body .wrap .card .info h3{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;line-height:1.4!important}
 html body .wrap .card .info .meta,html body .wrap .card .desc,html body .wrap .combo2 .desc,html body #cart .cinfo small,html body #ppHead .pp-rt small{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important}
 html body #cart .cinfo b,html body #ppHead .pp-rt b{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;line-height:1.4!important}
-html body .wrap .card .info .price,html body .wrap .combo2 .invest .price,html body #cart .cpreco,html body #cart .ctotal strong{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important}
+html body .wrap .card .info .price,html body .wrap .combo2 .invest .price,html body #cart .cpreco,html body .addnote b.money-value,html body .combo2 .rows b.money-value{font-family:Manrope,system-ui,sans-serif!important;font-style:normal!important;font-weight:600!important;letter-spacing:0!important;font-variant-numeric:tabular-nums}
+html body #cart .ctotal strong{font-family:Manrope,system-ui,sans-serif!important;font-style:normal!important;font-weight:700!important;letter-spacing:0!important;font-variant-numeric:tabular-nums}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
 #cartDrawer .btn,#cart .btn,.cart-actions .btn{min-height:52px!important;margin:2px 0!important}#cart{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;max-height:100dvh!important}#cart .btn{min-height:52px!important;margin:1px 0!important;width:100%!important}@media (max-width:720px){#cart{max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}#cart .btn{margin:1px 0!important}}#mDesc mark,#mBenefits mark,#mUsage mark{background:#ffd6e7;color:inherit;padding:0 3px;border-radius:4px}#mDesc b,#mDesc strong,#mBenefits b,#mBenefits strong,#mUsage b,#mUsage strong{font-weight:700!important}#mDesc i,#mDesc em,#mBenefits i,#mBenefits em,#mUsage i,#mUsage em{font-style:italic!important}</style>
 <style>
@@ -2046,11 +2047,11 @@ applyLang();
     <p class="sub">Toque em <b>Ver detalhes</b> para conhecer os benefícios, ou em <b>+ Sacola</b> para separar o seu.</p>
     <div class="chips" id="cats" role="tablist" aria-label="Categorias"></div>
     <div id="readyProducts" hidden><div class="grid" id="readyGrid"></div></div>
-    <div class="grid" id="grid"><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">45 min · MP3</span><span class="price">R$ 29,90</span></div><div class="btns"><a class="btn glassbtn" href="#a0">Ver detalhes</a><a class="btn" href="#catalogo">+ Sacola</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">60 min · MP3</span><span class="price">R$ 34,90</span></div><div class="btns"><a class="btn glassbtn" href="#a1">Ver detalhes</a><a class="btn" href="#catalogo">+ Sacola</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">50 min · MP3</span><span class="price">R$ 29,90</span></div><div class="btns"><a class="btn glassbtn" href="#a2">Ver detalhes</a><a class="btn" href="#catalogo">+ Sacola</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">40 min · MP3</span><span class="price">R$ 27,90</span></div><div class="btns"><a class="btn glassbtn" href="#a3">Ver detalhes</a><a class="btn" href="#catalogo">+ Sacola</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">30 min · MP3</span><span class="price">R$ 24,90</span></div><div class="btns"><a class="btn glassbtn" href="#a4">Ver detalhes</a><a class="btn" href="#catalogo">+ Sacola</a></div></article><article class="card glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="info"><h3>{nome aqui}</h3><span class="meta">55 min · MP3</span><span class="price">R$ 32,90</span></div><div class="btns"><a class="btn glassbtn" href="#a5">Ver detalhes</a><a class="btn" href="#catalogo">+ Sacola</a></div></article></div>
+    <div class="grid" id="grid"></div>
   </section>
 
   <div class="divline sep"></div>
-  <section class="combos-sec" id="combos"><header class="sec-head" data-tab="combos"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span><h2 class="onca-title">Combos Personalizados</h2><p class="sec-lead">Escolha o pacote e conte o seu objetivo: eu escrevo as afirmações sob medida para você.</p></header><div class="divline"></div><div class="combos"><article class="combo2"><span class="pilltag">Combo essencial</span><h3 id="m-temptation">Sweet Poison</h3><p class="pkg">Essential package</p><p class="desc">A porta de entrada perfeita: simples, direto e feito para o seu objetivo.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>5 benefícios</b></span></li><li><i>✓</i><span><b>25 afirmações</b> por benefício (125 afirmações)</span></li><li><i>✓</i><span>Metodologia padrão</span></li><li><i>✓</i><span>Sons de chuva/água</span></li><li><i>✓</i><span>Entrega em até <b>7 dias</b></span></li><li><i>✓</i><span>Áudio M4A de alta qualidade, pronto para baixar</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 14,90</div></div><a class="btn block combo-btn" data-combo="essencial" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo avançado</span><h3 id="m-venomous">Venomous X</h3><p class="pkg">Advanced package</p><p class="desc">Mais benefícios, mais afirmações e o Venomous Booster, com brinde gratuito.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>10 benefícios</b></span></li><li><i>✓</i><span><b>30 afirmações</b> por benefício (300 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia padrão</span></li><li><i>✓</i><span>Venomous Booster (acelerador)</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Escolha de imagem para visualização</span></li><li><i>✓</i><span>Entrega em até <b>4 dias</b></span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito a <b>1 brinde</b> gratuito</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 24,90</div></div><a class="btn block combo-btn" data-combo="avancado" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo supremo</span><h3 id="m-hypnotic">Fatal Alchemy</h3><p class="pkg">Ultimate package</p><p class="desc">A experiência completa: os melhores métodos e prioridade total.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>20 benefícios</b></span></li><li><i>✓</i><span><b>35 afirmações</b> por benefício (700 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia super avançada com os melhores métodos</span></li><li><i>✓</i><span>Fórmula DRAC-888 + Venomous Booster</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Escolha de imagem para visualização</span></li><li><i>✓</i><span>Entrega em até <b>2 dias</b></span></li><li><i>✓</i><span>Prioridade na produção</span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito de escolher <b>2 entre 3 brindes</b> gratuitos</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 39,90</div></div><a class="btn block combo-btn" data-combo="supremo" href="#" target="_blank" rel="noopener">Quero este combo</a></article></div><div class="addnote"><i>i</i><span>Você pode adicionar benefícios extras além do limite do combo. Cada benefício adicional tem o valor de <b>R$ 3,00</b>.</span></div><div class="formula-cta"><span class="fc-kicker">Fórmula exclusiva</span><h3 id="m-poderoso">Por que o seu áudio é tão poderoso?</h3><p>Conheça a Fórmula DRAC-888 e as técnicas secretas que fazem cada áudio trabalhar por você.</p><a class="fbtn" id="abreFormula" href="#formula">Conheça a Fórmula</a></div><div class="todos"><span class="pilltag">Todos os áudios possuem</span><h3 id="m-incluso">Incluído em todos</h3><p class="lead2">Seja qual for o combo escolhido, o seu áudio sempre conta com:</p><div class="todos-grid"><div class="item"><i class="hc">✓</i><div><h4>Afirmações detalhadas</h4><p>Afirmações detalhadas e positivas para alcançar o seu objetivo com urgência.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Aformações</h4><p>Aformação é a técnica de desenvolvimento pessoal e reprogramação mental de Noah St. John, que consiste em fazer perguntas sobre algo desejado.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Frequência Hz</h4><p>Frequência Hz desejada ou escolhida por mim.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>CCOS (conversa com o subconsciente)</h4><p>É como se você estivesse conversando com o seu próprio subconsciente, agindo como quem já tem o que deseja e, além disso, confirmando para si mesmo a eficácia das afirmações subliminares.</p></div></div></div><div class="addnote"><i>✓</i><span>Tudo isso foi combinado de forma estratégica para atingir os seus resultados. E o combo <b>Fatal Alchemy</b> conta com a <b>melhor fórmula</b>: a <b>Fórmula DRAC-888</b>, exclusiva dele.</span></div></div></section>
+  <section class="combos-sec" id="combos"><header class="sec-head" data-tab="combos"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span><h2 class="onca-title">Combos Personalizados</h2><p class="sec-lead">Escolha o pacote e conte o seu objetivo: eu escrevo as afirmações sob medida para você.</p></header><div class="divline"></div><div class="combos"><article class="combo2"><span class="pilltag">Combo essencial</span><h3 id="m-temptation">Sweet Poison</h3><p class="pkg">Essential package</p><p class="desc">A porta de entrada perfeita: simples, direto e feito para o seu objetivo.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>5 benefícios</b></span></li><li><i>✓</i><span><b>25 afirmações</b> por benefício (125 afirmações)</span></li><li><i>✓</i><span>Metodologia padrão</span></li><li><i>✓</i><span>Sons de chuva/água</span></li><li><i>✓</i><span>Entrega em até <b>7 dias</b></span></li><li><i>✓</i><span>Áudio M4A de alta qualidade, pronto para baixar</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 14,90</div></div><a class="btn block combo-btn" data-combo="essencial" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo avançado</span><h3 id="m-venomous">Venomous X</h3><p class="pkg">Advanced package</p><p class="desc">Mais benefícios, mais afirmações e o Venomous Booster, com brinde gratuito.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>10 benefícios</b></span></li><li><i>✓</i><span><b>30 afirmações</b> por benefício (300 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia padrão</span></li><li><i>✓</i><span>Venomous Booster (acelerador)</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Escolha de imagem para visualização</span></li><li><i>✓</i><span>Entrega em até <b>4 dias</b></span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito a <b>1 brinde</b> gratuito</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 24,90</div></div><a class="btn block combo-btn" data-combo="avancado" href="#" target="_blank" rel="noopener">Quero este combo</a></article><article class="combo2"><span class="pilltag">Combo supremo</span><h3 id="m-hypnotic">Fatal Alchemy</h3><p class="pkg">Ultimate package</p><p class="desc">A experiência completa: os melhores métodos e prioridade total.</p><ul class="rows"><li><i>✓</i><span>Limite de até <b>20 benefícios</b></span></li><li><i>✓</i><span><b>35 afirmações</b> por benefício (700 afirmações)</span></li><li><i>✓</i><span>Escolha de música ou sons de preferência</span></li><li><i>✓</i><span>Metodologia super avançada com os melhores métodos</span></li><li><i>✓</i><span>Fórmula DRAC-888 + Venomous Booster</span></li><li><i>✓</i><span>Personalização com nomes</span></li><li><i>✓</i><span>Escolha de imagem para visualização</span></li><li><i>✓</i><span>Entrega em até <b>2 dias</b></span></li><li><i>✓</i><span>Prioridade na produção</span></li><li><i>✓</i><span>Áudio M4A e vídeo em alta qualidade, prontos para baixar</span></li><li><i>✓</i><span>Direito de escolher <b>2 entre 3 brindes</b> gratuitos</span></li></ul><div class="invest"><div><small>Investimento</small><span>Pagamento único por pedido</span></div><div class="price">R$ 39,90</div></div><a class="btn block combo-btn" data-combo="supremo" href="#" target="_blank" rel="noopener">Quero este combo</a></article></div><div class="addnote"><i>i</i><span>Você pode adicionar benefícios extras além do limite do combo. Cada benefício adicional tem o valor de <b class="money-value">R$ 3,00</b>.</span></div><div class="formula-cta"><span class="fc-kicker">Fórmula exclusiva</span><h3 id="m-poderoso">Por que o seu áudio é tão poderoso?</h3><p>Conheça a Fórmula DRAC-888 e as técnicas secretas que fazem cada áudio trabalhar por você.</p><a class="fbtn" id="abreFormula" href="#formula">Conheça a Fórmula</a></div><div class="todos"><span class="pilltag">Todos os áudios possuem</span><h3 id="m-incluso">Incluído em todos</h3><p class="lead2">Seja qual for o combo escolhido, o seu áudio sempre conta com:</p><div class="todos-grid"><div class="item"><i class="hc">✓</i><div><h4>Afirmações detalhadas</h4><p>Afirmações detalhadas e positivas para alcançar o seu objetivo com urgência.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Aformações</h4><p>Aformação é a técnica de desenvolvimento pessoal e reprogramação mental de Noah St. John, que consiste em fazer perguntas sobre algo desejado.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>Frequência Hz</h4><p>Frequência Hz desejada ou escolhida por mim.</p></div></div><div class="item"><i class="hc">✓</i><div><h4>CCOS (conversa com o subconsciente)</h4><p>É como se você estivesse conversando com o seu próprio subconsciente, agindo como quem já tem o que deseja e, além disso, confirmando para si mesmo a eficácia das afirmações subliminares.</p></div></div></div><div class="addnote"><i>✓</i><span>Tudo isso foi combinado de forma estratégica para atingir os seus resultados. E o combo <b>Fatal Alchemy</b> conta com a <b>melhor fórmula</b>: a <b>Fórmula DRAC-888</b>, exclusiva dele.</span></div></div></section>
 
   <div class="divline sep"></div>
   <section class="cc-sec" id="carbon"><header class="sec-head" data-tab="carbon"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><h2 class="onca-title">Carbon Copy</h2><p class="sec-lead">Envie a sua inspiração e receba um áudio para ter o rosto, o corpo ou os dois idênticos a ela.</p></header><div class="divline"></div>
@@ -2070,7 +2071,7 @@ applyLang();
         <div class="invest"><div><small>Valor fixo</small><span>Pagamento único</span></div><div class="price">R$ 35</div></div>
         <a class="btn block" id="cc2" href="#" target="_blank" rel="noopener">Quero o Total Copy</a></article>
       <article class="combo2"><span class="pilltag">Parcial</span><h3 id="m-partial">Partial Copy</h3><p class="pkg">Por parte do corpo ou rosto</p><p class="desc">Escolha a parte específica do corpo ou rosto que deseja ter igual da sua inspiração.</p>
-        <ul class="rows"><li><i>✓</i><span><b>R$ 4,50</b> por cada parte do corpo ou rosto</span></li><li><i>✓</i><span><b>Afirmações detalhadas</b></span></li><li><i>✓</i><span><b>Metodologia super avançada</b></span></li><li><i>✓</i><span><b>Fórmula exclusiva DRAC-888</b></span></li></ul>
+        <ul class="rows"><li><i>✓</i><span><b class="money-value">R$ 4,50</b> por cada parte do corpo ou rosto</span></li><li><i>✓</i><span><b>Afirmações detalhadas</b></span></li><li><i>✓</i><span><b>Metodologia super avançada</b></span></li><li><i>✓</i><span><b>Fórmula exclusiva DRAC-888</b></span></li></ul>
         <div class="invest"><div><small>Valor por parte</small><span>Pagamento único</span></div><div class="price">R$ 4,50</div></div>
         <a class="btn block" id="cc3" href="#" target="_blank" rel="noopener">Quero o Partial Copy</a></article>
     </div>
@@ -2228,12 +2229,12 @@ applyLang();
   <button class="btn glassbtn" id="zclose">Fechar</button>
 </div>
 
-<div class="smodal" id="a0"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>45 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a1"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>60 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a2"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>50 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a3"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>40 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a4"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>30 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><div class="smodal" id="a5"><div class="box glass"><div class="cover"><span>Espaço da capa<br>(16:9)</span></div><div class="mh"><h2>{nome aqui}</h2><p>55 min · MP3</p></div><div class="panel"><h3>Descrição</h3><p>{descrição do áudio aqui}</p><h3>Benefícios</h3><ul><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul><h3>Como ouvir</h3><p>{instruções de uso aqui}</p><a class="btn glassbtn block" href="#catalogo" aria-disabled="true">Em breve</a><div class="stack"><a class="btn glassbtn block" href="#catalogo">Fechar</a></div></div></div></div><!-- Ver detalhes (janela) - Pretty Poison. Substitui o HTML e as regras #modal do index.html. Os IDs foram mantidos. -->
+<!-- Ver detalhes (janela) - Pretty Poison. Substitui o HTML e as regras #modal do index.html. Os IDs foram mantidos. -->
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box glass">
     <div class="left">
       <div class="cover" id="mcover"></div>
-      <div class="mh"><h2 id="mt">{nome aqui}</h2><p id="mm"></p></div>
+      <div class="mh"><h2 id="mt"></h2><p id="mm"></p></div>
     </div>
 
     <div class="side">
@@ -2243,11 +2244,11 @@ applyLang();
       </div>
 
       <div class="panel" id="pd" role="tabpanel" aria-labelledby="t1">
-        <p id="mDesc">{descrição do áudio aqui}</p>
+        <p id="mDesc"></p>
         <h3>Benefícios</h3>
-        <ul id="mBenefits"><li>{benefício 1}</li><li>{benefício 2}</li><li>{benefício 3}</li><li>{benefício 4}</li><li>{benefício 5}</li></ul>
+        <ul id="mBenefits"></ul>
         <h3>Como ouvir</h3>
-        <p id="mUsage">{instruções de uso aqui}</p>
+        <p id="mUsage"></p>
       </div>
 
       <div class="panel" id="pc" role="tabpanel" aria-labelledby="t2" hidden>
@@ -2272,26 +2273,14 @@ applyLang();
 
 <script>
 var WHATSAPP = "5511932716435"; // troque pelo seu número, com 55 + DDD
-// capa: coloque aqui a imagem da capa (formato 16:9). Vazio = mostra o espaço reservado.
-// id: ID do produto cadastrado no admin (/admin.html). Vazio = ainda em preparação (não vende).
-var P = [
- {id:"",n:"{nome aqui}",p:29.9,t:"45 min",cat:"Paixão",capa:""},{id:"",n:"{nome aqui}",p:34.9,t:"60 min",cat:"Prosperidade",capa:""},
- {id:"",n:"{nome aqui}",p:29.9,t:"50 min",cat:"Glamour",capa:""},{id:"",n:"{nome aqui}",p:27.9,t:"40 min",cat:"Mentalidade",capa:""},
- {id:"",n:"{nome aqui}",p:24.9,t:"30 min",cat:"Outros",capa:""},{id:"",n:"{nome aqui}",p:32.9,t:"55 min",cat:"Paixão",capa:""}
-];
-P.forEach(function(x,i){ if(!x.id) x.id = "local-" + i; });
+// Vitrine: somente produtos reais ativos cadastrados no Admin (/api/products).
 var $ = function(s){return document.querySelector(s)};
 var brl = function(v){return "R$ " + v.toFixed(2).replace(".", ",")};
-function capa(x){
-  return x.capa ? '<img src="'+x.capa+'" alt="Capa do áudio '+x.n+'">' : '<span>Espaço da capa<br>(16:9)</span>';
-}
 var CATS = ["Todos","Paixão","Prosperidade","Glamour","Mentalidade","Beleza","Outros"];
 var filtro = "Todos";
 var prontos = []; // produtos ativos vindos do admin (/api/products)
 function contar(c){
-  var fixos = c === "Todos" ? P.length : P.filter(function(x){ return x.cat === c }).length;
-  var doAdmin = c === "Todos" ? prontos.length : prontos.filter(function(p){ return p.category === c }).length;
-  return fixos + doAdmin;
+  return c === "Todos" ? prontos.length : prontos.filter(function(p){ return p.category === c }).length;
 }
 function atualizarContagens(){
   document.querySelectorAll("#cats .chip").forEach(function(b){
@@ -2308,7 +2297,7 @@ function desenharProntos(){
     var meta = [p.duration, p.format].filter(Boolean).join(" · ");
     var capaHtml = p.coverUrl
       ? '<div class="cover has"><img src="'+esc(p.coverUrl)+'" alt="Capa de '+esc(p.name)+'"></div>'
-      : '<div class="cover"><span>Espaço da capa<br>(16:9)</span></div>';
+      : '<div class="cover" aria-hidden="true"><span>♡</span></div>';
     return '<article class="card glass">' + capaHtml +
       '<div class="info"><h3 class="titulo-resumo" title="'+esc(p.name)+'">'+esc(p.name)+'</h3>' +
       (meta ? '<span class="meta">'+esc(meta)+'</span>' : '') +
@@ -2323,17 +2312,9 @@ $("#cats").innerHTML = CATS.map(function(c){
   return '<button class="chip" role="tab" data-cat="'+c+'" aria-selected="'+(c===filtro)+'">'+c+' <span class="cnt">'+contar(c)+'</span></button>';
 }).join("");
 function desenhar(){
-$("#grid").innerHTML = P.map(function(x,i){
-  if(filtro !== "Todos" && x.cat !== filtro) return "";
-  return '<article class="card glass"><div class="cover'+(x.capa?' has':'')+'">'+capa(x)+'</div>'+
-  '<div class="info"><h3 class="titulo-resumo" title="'+esc(x.n)+'">'+esc(x.n)+'</h3><span class="meta">'+x.t+' · MP3</span><span class="price">'+brl(x.p)+'</span></div>'+
-  '<div class="btns"><button class="btn glassbtn" data-open="'+i+'" data-tab="d">Ver detalhes</button><button class="btn" data-add="'+i+'">+ Sacola</button></div></article>';
-}).join("");
-
-/* cards do admin vivem em #readyGrid, filtrados pela categoria escolhida */
-var prontosVisiveis = desenharProntos();
-if(!$("#grid").innerHTML.trim() && prontosVisiveis === 0){ $("#grid").innerHTML = '<p class="vazio">Ainda não há áudios nesta categoria. Volte em breve.</p>'; }
-document.querySelectorAll("#cats .chip").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.cat === filtro); });
+  var prontosVisiveis = desenharProntos();
+  $("#grid").innerHTML = prontosVisiveis === 0 ? '<p class="vazio">Ainda não há áudios nesta categoria. Volte em breve.</p>' : "";
+  document.querySelectorAll("#cats .chip").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.cat === filtro); });
 }
 document.addEventListener("click", function(e){
   var c = e.target.closest("[data-cat]");
@@ -2396,22 +2377,8 @@ function tab(k){
   $("#t1").setAttribute("aria-selected", d); $("#t2").setAttribute("aria-selected", !d);
 }
 document.addEventListener("click", function(e){
-  var el = e.target.closest("[data-open],[data-tab]");
-  if(!el) return;
-  if(el.dataset.open !== undefined){
-    atual = +el.dataset.open;
-    var a = P[atual];
-    modalAtualId = a.id || null;
-    restaurarDetalhes();
-    $("#mt").textContent = a.n;
-    $("#mm").textContent = a.t + " · MP3";
-    $("#mp").textContent = brl(a.p);
-    $("#mcover").className = "cover" + (a.capa ? " has" : "");
-    $("#mcover").innerHTML = capa(a);
-    irPagar($("#mCheckout"), [a.id]);
-    $("#modal").classList.add("open");
-  }
-  tab(el.dataset.tab);
+  var el = e.target.closest("[data-tab]");
+  if(el) tab(el.dataset.tab);
 });
 $("#fechar").onclick = function(){$("#modal").classList.remove("open")};
 $("#modal").addEventListener("click", function(e){ if(e.target.id === "modal") $("#modal").classList.remove("open") });
@@ -2428,7 +2395,7 @@ document.addEventListener("click", function(e){
   $("#mcover").className = "cover" + (a.coverUrl ? " has" : "");
   $("#mcover").innerHTML = a.coverUrl
     ? '<img src="'+esc(a.coverUrl)+'" alt="Capa de '+esc(a.n)+'">'
-    : capa({capa:"", n:a.n});
+    : '<span aria-hidden="true">♡</span>';
   preencherDetalhes(a);
   irPagar($("#mCheckout"), [a.id]);
   $("#modal").classList.add("open");
@@ -2491,14 +2458,9 @@ function registrarPronto(id, nome, preco, meta, detalhes){
     coverUrl: detalhes && detalhes.coverUrl || ""
   };
 }
-P.forEach(function(x){ registrarPronto(x.id, x.n, x.p, x.t + " · MP3"); });
-var atual = 0, CART = [];
+var CART = [];
 try{
-  CART = (JSON.parse(localStorage.getItem("pp_ready_cart") || "[]") || []).filter(function(id){ return typeof id === "string" && id; });
-  if(!CART.length){
-    var legado = JSON.parse(localStorage.getItem("swan_cart") || "[]") || [];
-    CART = legado.map(function(i){ return P[i] && P[i].id; }).filter(Boolean);
-  }
+  CART = (JSON.parse(localStorage.getItem("pp_ready_cart") || "[]") || []).filter(function(id){ return typeof id === "string" && id && id.indexOf("local-") !== 0; });
 }catch(e){ CART = []; }
 function total(){ return CART.reduce(function(t,id){ return t + (READY[id] ? READY[id].p : 0); }, 0); }
 function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -2524,12 +2486,11 @@ function adicionarId(id){
 function abrirCarrinho(){ $("#cart").classList.add("open"); }
 function fecharCarrinho(){ $("#cart").classList.remove("open"); }
 document.addEventListener("click", function(e){
-  var a = e.target.closest("[data-add]"), ai = e.target.closest("[data-add-id]"), r = e.target.closest("[data-rm]");
+  var ai = e.target.closest("[data-add-id]"), r = e.target.closest("[data-rm]");
   if(ai){ adicionarId(ai.dataset.addId); }
-  else if(a){ var item = P[+a.dataset.add]; adicionarId(item && item.id); }
   else if(r){ CART = CART.filter(function(id){ return id !== r.dataset.rm; }); desenharCarrinho(); }
   else if(e.target.closest("[data-soon]")){ aviso("Em breve."); }
-  else if(e.target.closest("#mAdd")){ var atualItem = P[atual]; adicionarId(modalAtualId || (atualItem && atualItem.id)); }
+  else if(e.target.closest("#mAdd")){ adicionarId(modalAtualId); }
   else if(e.target.closest("#cartBtn")){ abrirCarrinho(); }
   else if(e.target.id === "cart" || e.target.id === "cclose"){ fecharCarrinho(); }
 });
@@ -2552,6 +2513,7 @@ desenharCarrinho();
     });
     // Grade própria: produto ativo do admin aparece em "Todos" e na
     // categoria escolhida no admin, com a contagem dos chips atualizada.
+    CART = CART.filter(function(id){ return !!READY[id]; });
     atualizarContagens();
     desenhar();
     desenharCarrinho();
@@ -2804,8 +2766,6 @@ Toque em|Tap
 para conhecer os benefícios, ou em|to see the benefits, or
 para separar o seu.|to set yours aside.
 para ir direto ao pagamento.|to go straight to payment.
-Espaço da capa|Cover space
-{nome aqui}|{name here}
 A partir de R$ 14,90|From R$ 14,90
 Entrega em 2 a 7 dias|Delivery in 2 to 7 days
 Fórmula exclusiva|Exclusive formula
@@ -3003,15 +2963,8 @@ Enviar pelo WhatsApp|Send via WhatsApp
 Enviar pelo Instagram|Send via Instagram
 Fechar|Close
 Descrição|Description
-{descrição do áudio aqui}|{audio description here}
 Benefícios|Benefits
-{benefício 1}|{benefit 1}
-{benefício 2}|{benefit 2}
-{benefício 3}|{benefit 3}
-{benefício 4}|{benefit 4}
-{benefício 5}|{benefit 5}
 Como ouvir|How to listen
-{instruções de uso aqui}|{instructions here}
 Copie a chave Pix abaixo e faça o pagamento.|Copy the Pix key below and make the payment.
 Envie o comprovante pelo WhatsApp.|Send the receipt via WhatsApp.
 Receba o seu áudio.|Get your audio.
@@ -3190,8 +3143,6 @@ Toca
 para ver los beneficios, o
 para apartar el tuyo.
 para ir directo al pago.
-Espacio de la portada
-{nombre aquí}
 Desde R$ 14,90
 Entrega en 2 a 7 días
 Fórmula exclusiva
@@ -3389,15 +3340,8 @@ Enviar por WhatsApp
 Enviar por Instagram
 Cerrar
 Descripción
-{descripción del audio aquí}
 Beneficios
-{beneficio 1}
-{beneficio 2}
-{beneficio 3}
-{beneficio 4}
-{beneficio 5}
 Cómo escuchar
-{instrucciones de uso aquí}
 Copia la clave Pix de abajo y haz el pago.
 Envía el comprobante por WhatsApp.
 Recibe tu audio.
@@ -4425,7 +4369,7 @@ html.tc-lock,html.tc-lock body{overflow:hidden}
 html body #modal .mh h2#mt{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:1.75rem!important;font-size-adjust:.47;letter-spacing:.005em!important;line-height:1.15!important;background:linear-gradient(180deg,#e56a9f,#b43f78)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#c9457f!important}
 html body #modal #mm,html body #modal #mDesc,html body #modal #mBenefits,html body #modal #mUsage{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important}
 html body #modal .box{position:relative;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
-html body #modal .mprice{margin:6px 0 0;font:700 1.25rem Poppins,system-ui,sans-serif;color:#b8326b}
+html body #modal .mprice,html body #modal #mp{margin:6px 0 0;font:700 1.25rem Manrope,system-ui,sans-serif;color:#b8326b;font-variant-numeric:tabular-nums}
 html body #modal .mx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,214,230,.75));box-shadow:0 6px 16px rgba(214,90,140,.28);color:#8a2c57;font:600 1.15rem/1 Poppins,system-ui,sans-serif;cursor:pointer}
 html body #modal .btn{margin:0!important;min-height:50px}
 #modal .panel[hidden]{display:none!important}
@@ -4468,15 +4412,5 @@ html body #modal .btn{margin:0!important;min-height:50px}
 }
 </style>
 
-<style>
-/* Anúncios placeholder no PC: mesmo arranjo de antes, sem mexer */
-@media (min-width:1024px){
-  html body .smodal:not(#cart) .box{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"capa painel" "cab painel";grid-template-rows:auto minmax(0,1fr);column-gap:36px;row-gap:0;width:min(1040px,94vw)!important;height:min(94dvh,700px)!important;max-height:min(94dvh,700px)!important;padding:28px 34px 24px!important;border-radius:30px;overflow:hidden!important}
-  html body .smodal:not(#cart) .box .cover{grid-area:capa;align-self:start;justify-self:start;width:min(100%,calc((94dvh - 270px)*16/9));min-width:280px;margin:0!important;border-radius:22px}
-  html body .smodal:not(#cart) .mh{grid-area:cab;align-self:start;padding:18px 4px 0!important;text-align:left}
-  html body .smodal:not(#cart) .mh h2{font-size:min(1.8rem,4.4dvh)!important;line-height:1.16!important}
-  html body .smodal:not(#cart) .panel{grid-area:painel;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 16px 2px!important;font-size:1.02rem;line-height:1.65;scrollbar-width:thin;scrollbar-color:rgba(209,77,134,.45) transparent}
-}
-</style>
 
 </html>

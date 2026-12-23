@@ -46,8 +46,10 @@ test('Ver detalhes: versão feita por ela (TELINHA_CORRIGIDA.html), aprovada na 
   // Título rosa estilizado e negrito reconhecido continuam.
   assert.match(index, /#modal \.mh h2#mt\{font-family:"Cormorant Garamond"[^}]*background:linear-gradient\(180deg,#e56a9f,#b43f78\)!important/);
   assert.match(index, /#mDesc b,#mDesc strong,[^}]*\{font-weight:700!important\}/);
-  // Placeholders no PC como estavam.
-  assert.match(index, /\.smodal:not\(#cart\) \.box\{display:grid!important/);
+  // Produtos de exemplo removidos a pedido dela (2026-12-23): sem
+  // modais placeholder a0-a5 nem CSS morto deles no PC.
+  assert.ok(!index.includes('class="smodal" id="a0"'));
+  assert.ok(!index.includes('.smodal:not(#cart) .box{display:grid!important'));
 });
 
 test('detalhe da Minha coleção no PC: título embaixo da capa, sem sobreposição', () => {
