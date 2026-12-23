@@ -3506,7 +3506,7 @@ function show(){if(!mq.matches)return;clearTimeout(t);var r=btn.getBoundingClien
  box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-current',b.dataset.l===lang)});
  m.classList.add('on');m.style.top=r.bottom+'px';m.style.left=Math.max(8,Math.min(r.left+r.width/2-m.offsetWidth/2,document.documentElement.clientWidth-m.offsetWidth-8))+'px'}
 function hide(){clearTimeout(t);m.classList.remove('on')}
-function later(){clearTimeout(t);t=setTimeout(hide,200)}
+function later(){clearTimeout(t);t=setTimeout(hide,550)}
 [btn,m].forEach(function(el){el.addEventListener('mouseenter',show);el.addEventListener('mouseleave',later)});
 btn.addEventListener('focus',function(){if(btn.matches(':focus-visible'))show()});
 btn.addEventListener('click',hide);
@@ -3575,12 +3575,16 @@ window.addEventListener('scroll',hide,{passive:true});
   #ppHead .pp-acct-panel{position:fixed;top:calc(var(--pp-r1) + env(safe-area-inset-top,0px) + 8px);left:12px;right:12px;width:auto}
   #ppHead .pp-acct::after{display:none!important}
 }
+/* PC: ponte invisível entre o botão e o painel, para o cursor atravessar sem fechar */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  #ppHead .pp-acct-panel::before{content:"";position:absolute;left:0;right:0;top:-15px;height:15px}
+}
 @media (prefers-reduced-motion:reduce){#ppHead .pp-acct-panel{animation:none}}
 </style>
 <script>
 /* Conta: painel próprio (nome, Minha coleção, Sair). O menu fica só com a navegação do site. */
 (function(){
-  var btn=document.getElementById("userBtn"),panel=document.getElementById("ppAcctPanel");
+  var btn=document.getElementById("userBtn"),panel=document.getElementById("ppAcctPanel"),wrap=document.getElementById("ppAcct");
   var out=document.getElementById("acctOut"),inn=document.getElementById("acctIn");
   var av=document.getElementById("acctAv"),nomeEl=document.getElementById("acctNome"),mailEl=document.getElementById("acctEmail");
   var sair=document.getElementById("acctSair"),burger=document.getElementById("burger");
@@ -3608,23 +3612,61 @@ window.addEventListener('scroll',hide,{passive:true});
     btn.setAttribute("aria-label","Abrir minha conta");
   }
   function aberto(){return !panel.hidden}
+  /* Hover inteligente só no PC com mouse fino: abre ao passar o cursor,
+     continua aberto no botão, na ponte e dentro do painel, e só fecha
+     depois de 550ms fora de tudo. Voltar cancela o fechamento. */
+  var mqHover=window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)");
+  var timerFechar=null,dentroHover=false,fixadoClique=false,bloquearHover=false;
+  function cancelarFechamento(){if(timerFechar){clearTimeout(timerFechar);timerFechar=null}}
   function abrir(){
+    cancelarFechamento();
     if(typeof window.fechaMenu==="function")window.fechaMenu();
     panel.hidden=false;btn.setAttribute("aria-expanded","true");
   }
   function fechar(devolveFoco){
+    cancelarFechamento();fixadoClique=false;
     if(panel.hidden)return;
     panel.hidden=true;btn.setAttribute("aria-expanded","false");
     if(devolveFoco)btn.focus();
   }
-  btn.addEventListener("click",function(e){e.stopPropagation();aberto()?fechar():abrir()});
+  function agendarFechamento(){
+    cancelarFechamento();
+    if(!aberto()||fixadoClique||dentroHover)return;
+    if(wrap&&wrap.contains(document.activeElement))return;
+    timerFechar=setTimeout(function(){timerFechar=null;fechar()},550);
+  }
+  if(wrap){
+    wrap.addEventListener("pointerenter",function(e){
+      if(!mqHover.matches||e.pointerType==="touch")return;
+      dentroHover=true;cancelarFechamento();
+      if(!bloquearHover)abrir();
+    });
+    wrap.addEventListener("pointerleave",function(e){
+      if(e.pointerType==="touch")return;
+      dentroHover=false;bloquearHover=false;agendarFechamento();
+    });
+    wrap.addEventListener("focusin",function(){
+      cancelarFechamento();
+      if(mqHover.matches&&!bloquearHover&&(panel.contains(document.activeElement)||btn.matches(":focus-visible")))abrir();
+    });
+    wrap.addEventListener("focusout",function(e){
+      if(e.relatedTarget&&wrap.contains(e.relatedTarget))return;
+      if(!dentroHover)bloquearHover=false;
+      agendarFechamento();
+    });
+  }
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(aberto()){bloquearHover=dentroHover;fechar()}
+    else{bloquearHover=false;abrir();fixadoClique=true}
+  });
   panel.addEventListener("click",function(e){e.stopPropagation();if(e.target.closest("a"))fechar()});
-  document.addEventListener("click",function(){fechar()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar(true)});
+  document.addEventListener("click",function(){bloquearHover=dentroHover;fechar()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&aberto()){bloquearHover=true;fechar(true)}});
   if(burger)burger.addEventListener("click",function(){fechar()},true);
   var busca=document.getElementById("ppSearch");
   if(busca)busca.addEventListener("focusin",function(){fechar()});
-  window.addEventListener("resize",function(){fechar()});
+  window.addEventListener("resize",function(){dentroHover=false;bloquearHover=false;fechar()});
   if(window.MutationObserver)new MutationObserver(pintar).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
   /* mudar senha: usa o link de redefinição por e-mail que o site já tem */
@@ -4355,7 +4397,7 @@ html.tc-lock,html.tc-lock body{overflow:hidden}
 })();
 </script>
 
-<style>@media (hover:hover) and (min-width:1024px){#ppAcct:hover #ppAcctPanel{display:block!important}}</style><script>(function(){if(location.search.includes('termos=1')){var t=setInterval(function(){var b=document.getElementById('tcOpen');if(b){b.click();clearInterval(t)}},300);setTimeout(function(){clearInterval(t)},5000)}})()</script></body>
+<script>(function(){if(location.search.includes('termos=1')){var t=setInterval(function(){var b=document.getElementById('tcOpen');if(b){b.click();clearInterval(t)}},300);setTimeout(function(){clearInterval(t)},5000)}})()</script></body>
 
 <style>
 /* ===== Vale para celular e PC (igual ao que já era) ===== */
