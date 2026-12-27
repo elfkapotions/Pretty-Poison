@@ -305,6 +305,13 @@ html body .wrap .lib-title::before{
       <p id="listStatus" role="status"></p>
       <div id="products"></div>
       <button class="btn" id="newProduct" type="button">+ Cadastrar novo áudio</button>
+      <div id="blobBox" style="margin-top:28px">
+        <h3>Espaço da loja (Blob)</h3>
+        <p class="muted">Veja o que está pesando e esvazie só o lixo: cópias antigas e arquivos que nenhum áudio nem compra usa. Seus áudios, capas, clientes e pedidos ficam intactos ♡</p>
+        <button class="btn" id="blobCheck" type="button">Ver o que está pesando</button>
+        <p id="blobStatus" role="status"></p>
+        <div id="blobResult"></div>
+      </div>
     </div>
     <div id="tabClientes" role="tabpanel" aria-labelledby="tabBtnClientes" hidden>
       <h2>Clientes</h2>
@@ -1556,6 +1563,33 @@ $('save').addEventListener('click', async () => {
   menu.querySelectorAll('.admin-tabs button').forEach(function(b){b.addEventListener('click',function(){atual.textContent=b.textContent.trim();menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');});});
   document.addEventListener('click',function(e){if(!menu.contains(e.target)){menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');}});
 })();
+
+const fmtMB = (b) => (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+document.getElementById('blobCheck')?.addEventListener('click', async () => {
+  const status = document.getElementById('blobStatus');
+  const box = document.getElementById('blobResult');
+  status.textContent = 'Conferindo o espaço…';
+  box.innerHTML = '';
+  try {
+    const { inventario } = await api('/api/admin/products?action=blob-inventory');
+    const linha = (i) => '<li>' + fmtMB(i.sizeBytes) + ' — ' + i.pathname.split('/').pop() + '</li>';
+    status.textContent = 'Total guardado: ' + fmtMB(inventario.totalBytes) + ' em ' + inventario.totalArquivos + ' arquivos.';
+    box.innerHTML =
+      '<p><strong>Em uso (não mexe):</strong></p><ul>' + inventario.emUso.map(linha).join('') + '</ul>' +
+      '<p>Dados da loja (contas, pedidos, cupons): ' + fmtMB(inventario.dadosBytes) + '</p>' +
+      (inventario.orfaos.length
+        ? '<p><strong>Lixo sem uso: ' + fmtMB(inventario.orfaosBytes) + '</strong></p><ul>' + inventario.orfaos.map(linha).join('') + '</ul>' +
+          '<button class="btn" id="blobClean" type="button">Esvaziar o lixo (' + fmtMB(inventario.orfaosBytes) + ')</button>'
+        : '<p>Nenhum lixo sem uso. Está tudo limpinho ♡</p>');
+    document.getElementById('blobClean')?.addEventListener('click', async () => {
+      if (!confirm('Esvaziar só o lixo sem uso? Seus áudios, capas, clientes e pedidos ficam intactos.')) return;
+      status.textContent = 'Esvaziando…';
+      const r = await api('/api/admin/products', { method: 'POST', body: JSON.stringify({ action: 'blob-cleanup' }) });
+      status.textContent = 'Pronto! Liberou ' + fmtMB(r.liberadoBytes) + ' (' + r.apagados.length + ' arquivos de lixo).';
+      box.innerHTML = '';
+    });
+  } catch (e) { status.textContent = 'Não consegui conferir agora. Tenta de novo daqui a pouco.'; }
+});
 </script>
 <style id="admin-organizado">
 html body{--vinho:#7a1e3c;--rosa:#b43f78;--linha:#f0d0de;--tinta:#2b2226;background:#fbf1f5!important;color:var(--tinta);overflow-x:hidden}
