@@ -185,6 +185,7 @@ html body .wrap .lib-title::before{
     <div class="admin-tabs" role="tablist" aria-label="Áreas do admin">
       <button type="button" role="tab" id="tabBtnList" aria-selected="true" aria-controls="tabList">Áudios da loja</button>
       <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm">Cadastrar / editar</button>
+      <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes">Clientes</button>
     </div>
     <div id="tabList" role="tabpanel" aria-labelledby="tabBtnList">
       <h2>Áudios da loja</h2>
@@ -192,6 +193,12 @@ html body .wrap .lib-title::before{
       <p id="listStatus" role="status"></p>
       <div id="products"></div>
       <button class="btn" id="newProduct" type="button">+ Cadastrar novo áudio</button>
+    </div>
+    <div id="tabClientes" role="tabpanel" aria-labelledby="tabBtnClientes" hidden>
+      <h2>Clientes</h2>
+      <p class="muted">Todas as pessoas que têm conta na loja, com as compras de cada uma.</p>
+      <p id="clientesStatus" role="status"></p>
+      <div id="clientes"></div>
     </div>
     <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm" hidden>
     <h2 id="formTitle">Cadastrar / editar produto pronto</h2>
@@ -377,14 +384,58 @@ document.querySelectorAll('[data-cat-chip]').forEach((b) => {
 });
 
 function mostrarAba(qual) {
-  const lista = qual === 'list';
-  $('tabList').hidden = !lista;
-  $('tabForm').hidden = lista;
-  $('tabBtnList').setAttribute('aria-selected', String(lista));
-  $('tabBtnForm').setAttribute('aria-selected', String(!lista));
+  $('tabList').hidden = qual !== 'list';
+  $('tabForm').hidden = qual !== 'form';
+  $('tabClientes').hidden = qual !== 'clientes';
+  $('tabBtnList').setAttribute('aria-selected', String(qual === 'list'));
+  $('tabBtnForm').setAttribute('aria-selected', String(qual === 'form'));
+  $('tabBtnClientes').setAttribute('aria-selected', String(qual === 'clientes'));
+  if (qual === 'clientes') carregarClientes();
 }
 $('tabBtnList').addEventListener('click', () => mostrarAba('list'));
 $('tabBtnForm').addEventListener('click', () => mostrarAba('form'));
+$('tabBtnClientes').addEventListener('click', () => mostrarAba('clientes'));
+
+function dataBR(iso) {
+  const d = new Date(iso || '');
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR');
+}
+async function carregarClientes() {
+  const caixa = $('clientes');
+  $('clientesStatus').textContent = 'Carregando clientes…';
+  try {
+    const { customers } = await api('/api/admin/products?action=customers');
+    caixa.innerHTML = '';
+    if (!customers.length) {
+      $('clientesStatus').textContent = 'Nenhuma cliente com conta ainda.';
+      return;
+    }
+    $('clientesStatus').textContent = customers.length === 1 ? '1 cliente com conta.' : customers.length + ' clientes com conta.';
+    for (const c of customers) {
+      const row = document.createElement('div'); row.className = 'prod-row';
+      const info = document.createElement('div'); info.className = 'prod-info';
+      const nome = document.createElement('b'); nome.textContent = c.name || '(sem nome)';
+      const meta = document.createElement('span'); meta.className = 'prod-meta';
+      meta.textContent = c.email + (c.createdAt ? ' · conta criada em ' + dataBR(c.createdAt) : '');
+      info.append(nome, meta);
+      if (!c.purchases.length) {
+        const sem = document.createElement('span'); sem.className = 'prod-meta';
+        sem.textContent = 'Ainda não comprou.';
+        info.append(sem);
+      }
+      for (const compra of c.purchases) {
+        const linha = document.createElement('span'); linha.className = 'prod-meta';
+        const valor = compra.totalCents == null ? '' : ' · ' + (compra.totalCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: compra.currency || 'BRL' });
+        linha.textContent = 'Comprou: ' + (compra.items.join(', ') || 'áudio') + valor + (compra.at ? ' · ' + dataBR(compra.at) : '');
+        info.append(linha);
+      }
+      row.append(info);
+      caixa.append(row);
+    }
+  } catch (e) {
+    $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.';
+  }
+}
 
 function limparFormulario() {
   editandoId = '';
