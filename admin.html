@@ -140,6 +140,24 @@ html body .wrap .lib-title::before{
 .cliente-compra .detalhe{flex:none;color:#9a5a76;font-size:.82rem;font-weight:300;white-space:nowrap}
 .cliente-compra .valor{font-family:Manrope,system-ui,sans-serif;font-weight:600;color:#a83770}
 .cliente-sem{margin-top:9px;color:#9a6a7d;font-size:.88rem;font-weight:300}
+.cliente-add{align-self:flex-start;margin-top:11px;padding:7px 16px;border:1.5px solid #d97ba6;border-radius:999px;background:#fff;color:#a83770;font:600 .82rem Poppins,sans-serif;cursor:pointer}
+.cliente-add:hover{background:#fff0f6}
+.cliente-add:disabled{opacity:.55;cursor:wait}
+.cliente-add-panel{margin-top:11px;padding:13px 14px;border:1.5px dashed #f0c9da;border-radius:14px;background:#fffafd;display:flex;flex-direction:column;gap:8px}
+.cliente-add-panel .titulo{color:#7a3a56;font-size:.88rem;font-weight:600;line-height:1.45}
+.cliente-add-opcao{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 13px;border:1.5px solid #f3d3e0;border-radius:12px;background:#fff;color:#5c3a4a;font-size:.9rem;text-align:left;cursor:pointer}
+.cliente-add-opcao:hover{border-color:#d97ba6;background:#fff7fa}
+.cliente-add-opcao .nome{flex:1;min-width:0;overflow-wrap:anywhere}
+.cliente-add-opcao .escolher{flex:none;color:#a83770;font:600 .78rem Poppins,sans-serif}
+.cliente-add-opcao:disabled{opacity:.5;cursor:default}
+.cliente-add-confirm{display:flex;flex-direction:column;gap:10px}
+.cliente-add-acoes{display:flex;gap:9px;flex-wrap:wrap}
+.cliente-add-acoes button{padding:8px 18px;border-radius:999px;font:600 .82rem Poppins,sans-serif;cursor:pointer}
+.cliente-add-sim{border:0;background:#262326;color:#fff;box-shadow:0 3px 0 #e48fb1}
+.cliente-add-nao{border:1.5px solid #e3b7c6;background:#fff;color:#a83770}
+.cliente-add-acoes button:disabled{opacity:.55;cursor:wait}
+.cliente-add-msg{color:#a83770;font-size:.87rem;font-weight:600;line-height:1.45}
+.cliente-manual{color:#a83770;font-weight:600}
 
 @media (max-width:560px){.prod-row{flex-direction:column}.prod-cover{width:100%;height:120px}.prod-acoes button{flex:1}}
 /* Botões Entrar e Salvar no meio, como ela pediu */
@@ -210,7 +228,7 @@ html body .wrap .lib-title::before{
     </div>
     <div id="tabClientes" role="tabpanel" aria-labelledby="tabBtnClientes" hidden>
       <h2>Clientes</h2>
-      <p class="muted">Todas as pessoas que têm conta na loja, com as compras de cada uma.</p>
+      <p class="muted">Todas as pessoas que têm conta na loja, com as compras de cada uma. Você também pode adicionar um áudio à conta de uma cliente, sem cobrança.</p>
       <p id="clientesStatus" role="status"></p>
       <div id="clientes"></div>
     </div>
@@ -367,6 +385,9 @@ function erroAmigavel(error) {
     product_has_purchases: 'Esse áudio já foi comprado. Nada foi excluído ainda.',
     blob_delete_failed: 'Não consegui apagar o arquivo do Blob, então nada foi excluído: o áudio continua na loja do mesmo jeito. Tenta de novo daqui a pouco.',
     delete_check_failed: 'Não consegui conferir se esse áudio já foi comprado, então nada foi excluído, por segurança. Tenta de novo daqui a pouco.',
+    already_owned: 'Ela já tem esse áudio na coleção, então não adicionei de novo.',
+    customer_not_found: 'Não encontrei a conta dessa cliente. Recarrega a aba Clientes e tenta de novo.',
+    product_file_missing: 'Esse áudio está sem arquivo na loja, então não dá para adicionar ainda.',
   };
   if (mapa[codigo]) return mapa[codigo];
   if (/network|fetch|load failed|offline/i.test(codigo)) {
@@ -414,6 +435,94 @@ function dataBR(iso) {
   const d = new Date(iso || '');
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR');
 }
+// Botão discreto em cada cliente: abre a lista dos áudios da loja para a
+// dona escolher e confirmar. Sem cobrança — entra direto na coleção dela.
+function botaoAdicionarAudio(cliente) {
+  const wrap = document.createElement('div');
+  const botao = document.createElement('button');
+  botao.type = 'button'; botao.className = 'cliente-add';
+  botao.textContent = '♡ Adicionar áudio';
+  const painel = document.createElement('div');
+  painel.className = 'cliente-add-panel'; painel.hidden = true;
+  wrap.append(botao, painel);
+  const jaTem = new Set(cliente.purchases.flatMap((compra) => compra.productIds || []));
+  botao.addEventListener('click', async () => {
+    if (!painel.hidden) { painel.hidden = true; return; }
+    painel.hidden = false;
+    painel.innerHTML = '';
+    const titulo = document.createElement('span'); titulo.className = 'titulo';
+    titulo.textContent = 'Carregando os áudios da loja…';
+    painel.append(titulo);
+    try {
+      if (!produtosCache.length) {
+        const { products } = await api('/api/admin/products');
+        produtosCache = products;
+      }
+      const disponiveis = produtosCache.filter((p) => p.kind === 'ready' && p.file?.pathname);
+      painel.innerHTML = '';
+      const cabeca = document.createElement('span'); cabeca.className = 'titulo';
+      cabeca.textContent = 'Escolhe o áudio para adicionar à conta de '
+        + (cliente.name || cliente.email) + ' (sem cobrança):';
+      painel.append(cabeca);
+      if (!disponiveis.length) {
+        const vazio = document.createElement('span'); vazio.className = 'cliente-add-msg';
+        vazio.textContent = 'Nenhum áudio cadastrado na loja ainda.';
+        painel.append(vazio);
+        return;
+      }
+      for (const produto of disponiveis) {
+        const opcao = document.createElement('button');
+        opcao.type = 'button'; opcao.className = 'cliente-add-opcao';
+        const nome = document.createElement('span'); nome.className = 'nome';
+        nome.textContent = '♡ ' + produto.name;
+        const escolher = document.createElement('span'); escolher.className = 'escolher';
+        escolher.textContent = jaTem.has(produto.id) ? 'já tem' : 'escolher';
+        opcao.disabled = jaTem.has(produto.id);
+        opcao.append(nome, escolher);
+        opcao.addEventListener('click', () => confirmarAdicionarAudio(painel, cliente, produto));
+        painel.append(opcao);
+      }
+    } catch (e) {
+      painel.innerHTML = '';
+      const erro = document.createElement('span'); erro.className = 'cliente-add-msg';
+      erro.textContent = 'Não consegui carregar os áudios agora. Tenta de novo em instantes.';
+      painel.append(erro);
+    }
+  });
+  return wrap;
+}
+function confirmarAdicionarAudio(painel, cliente, produto) {
+  painel.innerHTML = '';
+  const caixa = document.createElement('div'); caixa.className = 'cliente-add-confirm';
+  const texto = document.createElement('span'); texto.className = 'titulo';
+  texto.textContent = 'Adicionar “' + produto.name + '” à conta de '
+    + (cliente.name || cliente.email) + '? Ela não paga nada e o áudio aparece na Minha coleção dela.';
+  const acoes = document.createElement('div'); acoes.className = 'cliente-add-acoes';
+  const sim = document.createElement('button');
+  sim.type = 'button'; sim.className = 'cliente-add-sim'; sim.textContent = 'Sim, adicionar';
+  const nao = document.createElement('button');
+  nao.type = 'button'; nao.className = 'cliente-add-nao'; nao.textContent = 'Cancelar';
+  const msg = document.createElement('span'); msg.className = 'cliente-add-msg';
+  nao.addEventListener('click', () => { painel.hidden = true; painel.innerHTML = ''; });
+  sim.addEventListener('click', async () => {
+    sim.disabled = true; nao.disabled = true;
+    msg.textContent = 'Adicionando…';
+    try {
+      await api('/api/admin/products', {
+        method: 'POST',
+        body: JSON.stringify({ action: 'grant', email: cliente.email, productId: produto.id }),
+      });
+      msg.textContent = 'Pronto! ♡ O áudio já está na coleção dela.';
+      await carregarClientes();
+    } catch (e) {
+      sim.disabled = false; nao.disabled = false;
+      msg.textContent = erroAmigavel(e);
+    }
+  });
+  acoes.append(sim, nao);
+  caixa.append(texto, acoes, msg);
+  painel.append(caixa);
+}
 async function carregarClientes() {
   const caixa = $('clientes');
   $('clientesStatus').textContent = 'Carregando clientes…';
@@ -448,7 +557,11 @@ async function carregarClientes() {
             const audio = document.createElement('span'); audio.className = 'audio';
             audio.textContent = '♡ ' + item;
             const detalhe = document.createElement('span'); detalhe.className = 'detalhe';
-            if (compra.totalCents != null) {
+            if (compra.manual) {
+              const manual = document.createElement('span'); manual.className = 'cliente-manual';
+              manual.textContent = 'adicionado por você';
+              detalhe.append(manual);
+            } else if (compra.totalCents != null) {
               const valor = document.createElement('span'); valor.className = 'valor';
               valor.textContent = (compra.totalCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: compra.currency || 'BRL' });
               detalhe.append(valor);
@@ -460,6 +573,7 @@ async function carregarClientes() {
         }
         row.append(compras);
       }
+      row.append(botaoAdicionarAudio(c));
       caixa.append(row);
     }
   } catch (e) {
