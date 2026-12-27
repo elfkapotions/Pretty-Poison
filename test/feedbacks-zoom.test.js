@@ -42,3 +42,20 @@ test('zoom dos Feedbacks cabe inteiro na tela com Fechar visível', () => {
     assert.ok(fonte.includes('#zclose{flex:none}'));
   }
 });
+
+// Relato dela (2026-12-26 22:08, foto do PC e confirmação no celular): mesmo
+// depois do ajuste de altura, toda imagem alta dos Feedbacks abria com o topo
+// escondido atrás do cabeçalho/menu e não dava para ler completamente.
+// Causa medida renderizando: a imagem cabia na janela (topo em y=33,5 num
+// 1366x768), mas o cabeçalho fixo #ppHead tem z-index 60 e o overlay #zoom
+// tinha z-index 30, então o cabeçalho (122px no PC, 58px no celular) cobria
+// o começo da imagem. As outras janelas já ficam acima do cabeçalho
+// (.smodal/#modal em 200); o zoom tem que ficar acima também.
+test('zoom dos Feedbacks abre acima do cabeçalho fixo', () => {
+  const zoomZ = Number(index.match(/#zoom\{[^}]*z-index:(\d+)/)[1]);
+  const headZ = Number(index.match(/#ppHead\{[^}]*z-index:(\d+)/)[1]);
+  assert.ok(zoomZ > headZ, `zoom z-index ${zoomZ} tem que passar do cabeçalho ${headZ}`);
+  for (const fonte of [index, tema]) {
+    assert.ok(fonte.includes(`padding:16px;z-index:${zoomZ};flex-direction:column;gap:14px}`));
+  }
+});
