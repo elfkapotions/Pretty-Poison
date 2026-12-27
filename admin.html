@@ -259,10 +259,10 @@ html body .wrap .lib-title::before{
   <span class="deco a" aria-hidden="true">✦</span><span class="deco b" aria-hidden="true">✦</span><span class="deco c" aria-hidden="true">♥</span><span class="deco d" aria-hidden="true">✦</span><span class="deco e" aria-hidden="true">✦</span><div class="lib-title"><span class="mark" role="img" aria-label="Logo Pretty Poison"></span><h1 class="lib-h1">Admin</h1><p class="lib-sub">Áudios subliminares · By Elfka</p></div>
 <main>
   
-  <p class="muted">Somente áudios/vídeos de pronta entrega. O arquivo sobe direto para o armazenamento privado.</p>
+  <p class="muted">Seu cantinho para cuidar da loja ♡ Aqui ficam os áudios e vídeos de pronta entrega, guardados com segurança no armazenamento privado.</p>
 
   <section class="card" id="loginCard">
-    <h2>Entrar</h2>
+    <h2>Bem-vinda de volta, Elfka</h2>
     <label>Senha de admin <span class="senha-wrap"><input id="password" type="password" autocomplete="current-password"><button type="button" class="olhinho" id="verSenha" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="olho-aberto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="olho-fechado" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6.5 9.5 6.5a17.6 17.6 0 0 1-3.2 3.7M6.6 7.4A16.9 16.9 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.3 3.3-.7"/></svg></button></span></label>
     <div class="btn-meio"><button class="btn" id="login">Entrar</button></div>
     <p id="loginError" role="alert"></p>
@@ -272,8 +272,8 @@ html body .wrap .lib-title::before{
     <div class="admin-menu" id="adminMenu">
       <button type="button" class="admin-menu-btn" id="adminMenuBtn" aria-haspopup="true" aria-expanded="false"><span class="menu-ico" aria-hidden="true">☰</span><span class="menu-atual">Menu · <span id="adminMenuAtual">Áudios da loja</span></span><span class="menu-seta" aria-hidden="true">▾</span></button>
     <div class="admin-tabs" role="tablist" aria-label="Áreas do admin">
-      <button type="button" role="tab" id="tabBtnList" aria-selected="true" aria-controls="tabList">Áudios da loja</button>
-      <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm">Cadastrar / editar</button>
+      <button type="button" role="tab" id="tabBtnList" aria-selected="true" aria-controls="tabList">Áudios</button>
+      <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm">Cadastrar</button>
       <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes">Clientes</button>
       <button type="button" role="tab" id="tabBtnVendas" aria-selected="false" aria-controls="tabVendas">Vendas</button>
       <button type="button" role="tab" id="tabBtnCupons" aria-selected="false" aria-controls="tabCupons">Cupons</button>
@@ -281,27 +281,27 @@ html body .wrap .lib-title::before{
     </div>
     <div id="tabList" role="tabpanel" aria-labelledby="tabBtnList">
       <h2>Áudios da loja</h2>
-      <p class="muted">Aqui você arruma tudo: edita, indisponibiliza ou exclui cada áudio, sem precisar enviar o arquivo de novo.</p>
+      <p class="muted">Sua vitrine, do seu jeitinho ♡ Edite, pause ou exclua cada áudio sem precisar enviar o arquivo de novo.</p>
       <p id="listStatus" role="status"></p>
       <div id="products"></div>
       <button class="btn" id="newProduct" type="button">+ Cadastrar novo áudio</button>
     </div>
     <div id="tabClientes" role="tabpanel" aria-labelledby="tabBtnClientes" hidden>
       <h2>Clientes</h2>
-      <p class="muted">Todas as pessoas que têm conta na loja, com as compras de cada uma. Você também pode adicionar um áudio à conta de uma cliente, sem cobrança.</p>
+      <p class="muted">Quem confia no seu trabalho, com as compras de cada pessoa ♡ Você também pode adicionar um áudio à conta de uma cliente, sem cobrança.</p>
       <div class="busca-cliente"><span class="lupa" aria-hidden="true">♡</span><input id="buscaCliente" type="search" placeholder="Buscar cliente por nome ou e-mail…" aria-label="Buscar cliente por nome ou e-mail" autocomplete="off"></div>
       <p id="clientesStatus" role="status"></p>
       <div id="clientes"></div>
     </div>
     <div id="tabVendas" role="tabpanel" aria-labelledby="tabBtnVendas" hidden>
       <h2>Vendas</h2>
-      <p class="muted">Quanto a loja vendeu hoje, na semana e no mês — só compras pagas de verdade.</p>
+      <p class="muted">Veja sua loja florescer ♡ Vendas de hoje, da semana e do mês, contando só compras pagas.</p>
       <p id="vendasStatus" role="status"></p>
       <div id="vendas"></div>
     </div>
     <div id="tabCupons" role="tabpanel" aria-labelledby="tabBtnCupons" hidden>
       <h2>Cupons</h2>
-      <p class="muted">Crie um código de desconto para divulgar onde quiser. Só funciona na loja o cupom que estiver <strong>ativo</strong> aqui.</p>
+      <p class="muted">Faça um mimo para suas clientes ♡ Crie um cupom e divulgue onde quiser. Só funciona na loja o cupom que estiver <strong>ativo</strong> aqui.</p>
       <div class="cupom-form">
         <label>Código do cupom <input id="cupomCodigo" placeholder="ex.: PRETTY10" autocomplete="off" autocapitalize="characters" maxlength="30"></label>
         <div class="dupla">
@@ -371,7 +371,7 @@ html body .wrap .lib-title::before{
     </div>
     </div>
   </section>
-</main><footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p></footer></div>
+</main><footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p><a class="insta" href="https://instagram.com/elfkapotions" target="_blank" rel="noopener">♡ @elfkapotions</a></footer></div>
 <script type="module">
 import { uploadPresigned } from 'https://esm.sh/@vercel/blob@2.9.0/client';
 const $ = (id) => document.getElementById(id);
@@ -1413,7 +1413,18 @@ $('save').addEventListener('click', async () => {
   }
 });
 </script>
-<script>document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/a partir de R\$|entrega em 2 a 7 dias/i.test(e.textContent))e.style.display='none'})</script><script>(function(){document.querySelectorAll('a,button').forEach(e=>{if(/minha coleção|abrir minha coleção/i.test(e.textContent)&&e.closest('[class*=menu],[id*=menu],nav'))e.style.display='none'});var d=document.createElement('div');d.style.cssText='display:none;position:fixed;right:24px;top:72px;z-index:9999;background:#fff7fa;border:1px solid #e8c4d4;border-radius:16px;padding:16px';d.innerHTML='<b>Oi!</b><br><a href="colecao.html">Abrir minha coleção</a>';document.body.appendChild(d);document.addEventListener('click',e=>{var t=e.target.closest('button');if(t&&/^conta$/i.test(t.textContent.trim())){d.style.display=d.style.display==='none'?'block':'none'}})})()</script><style id="admin-organizado">
+<script>document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/a partir de R\$|entrega em 2 a 7 dias/i.test(e.textContent))e.style.display='none'})</script><script>(function(){document.querySelectorAll('a,button').forEach(e=>{if(/minha coleção|abrir minha coleção/i.test(e.textContent)&&e.closest('[class*=menu],[id*=menu],nav'))e.style.display='none'});var d=document.createElement('div');d.style.cssText='display:none;position:fixed;right:24px;top:72px;z-index:9999;background:#fff7fa;border:1px solid #e8c4d4;border-radius:16px;padding:16px';d.innerHTML='<b>Oi!</b><br><a href="colecao.html">Abrir minha coleção</a>';document.body.appendChild(d);document.addEventListener('click',e=>{var t=e.target.closest('button');if(t&&/^conta$/i.test(t.textContent.trim())){d.style.display=d.style.display==='none'?'block':'none'}})})()</script>
+
+<script>
+(function(){
+  var menu=document.getElementById('adminMenu'),btn=document.getElementById('adminMenuBtn'),atual=document.getElementById('adminMenuAtual');
+  if(!menu||!btn)return;
+  btn.addEventListener('click',function(){var aberto=menu.classList.toggle('aberto');btn.setAttribute('aria-expanded',String(aberto));});
+  menu.querySelectorAll('.admin-tabs button').forEach(function(b){b.addEventListener('click',function(){atual.textContent=b.textContent.trim();menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');});});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)){menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<style id="admin-organizado">
 html body{--vinho:#7a1e3c;--rosa:#b43f78;--linha:#f0d0de;--tinta:#2b2226;background:#fbf1f5!important;color:var(--tinta);overflow-x:hidden}
 html body .wrap{position:relative}
 html body .wrap .deco{display:block!important;position:absolute!important;margin:0;color:#d9689a;pointer-events:none;line-height:1}
@@ -1428,7 +1439,7 @@ html body .wrap .lib-title{margin:20px 0 4px!important;padding:0!important;text-
 html body .wrap .lib-h1{font-size:1.8rem!important;margin:0!important;text-align:center!important}
 html body .wrap .lib-sub{margin:2px 0!important;text-align:center!important;letter-spacing:.04em!important;text-transform:none!important}
 html body .wrap main{padding:0!important;margin:0!important;max-width:none!important;font-family:Poppins,system-ui,sans-serif}
-html body .wrap main>p.muted{font-size:.85rem;margin:4px 0 14px}
+html body .wrap main>p.muted{font-size:.85rem;margin:4px auto 14px;max-width:560px;text-align:center}
 html body .wrap main .card{background:#fff!important;border:1px solid var(--linha)!important;border-radius:20px!important;padding:18px!important;margin:0!important;box-shadow:0 8px 24px rgba(122,30,60,.07)!important;max-width:none!important}
 html body .wrap main #loginCard{max-width:420px!important;margin:24px auto!important}
 html body .wrap main [hidden]{display:none!important}
@@ -1463,16 +1474,49 @@ html body .wrap main .dupla{display:grid!important;grid-template-columns:repeat(
 }
 html body .wrap .made,html body .wrap .made-name,html body .wrap .mark.foot{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
 html body .wrap .lib-title .mark{display:block!important;width:80px!important;height:80px!important;margin:0 auto 8px!important;background:var(--logo,url("data:image/png;base64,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")) center/contain no-repeat!important}
+html body .wrap .lib-h1,html body .wrap main h2,html body .wrap .made-name{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;color:#8f2652!important;-webkit-text-fill-color:#8f2652!important;background:none!important}
+html body .wrap .lib-h1{font-size:2.8rem!important}
+html body .wrap main h2{font-size:1.9rem!important}
+html body .wrap footer{text-align:center;padding:30px 0 20px}
+html body .wrap footer .made{margin:0!important;font:500 .95rem Poppins,sans-serif!important;color:#4a1a33!important}
+html body .wrap footer .made-name{font-size:2.6rem!important;margin:2px 0!important}
+html body .wrap footer .insta{display:inline-block;margin-top:8px;padding:10px 20px;border-radius:999px;background:#fff;border:1px solid #f0d0de;color:#4a1a33;text-decoration:none;font:500 .9rem Poppins,sans-serif}
 </style>
-
-<script>
-(function(){
-  var menu=document.getElementById('adminMenu'),btn=document.getElementById('adminMenuBtn'),atual=document.getElementById('adminMenuAtual');
-  if(!menu||!btn)return;
-  btn.addEventListener('click',function(){var aberto=menu.classList.toggle('aberto');btn.setAttribute('aria-expanded',String(aberto));});
-  menu.querySelectorAll('.admin-tabs button').forEach(function(b){b.addEventListener('click',function(){atual.textContent=b.textContent.trim();menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');});});
-  document.addEventListener('click',function(e){if(!menu.contains(e.target)){menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');}});
-})();
-</script>
+<style id="menu-pretty">
+:root{--pp:#8f2652;--pp2:#f3d3e0}
+html body .wrap main .card,html body .wrap main #productCard{transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;contain:none!important}
+html body .wrap main #adminMenuBtn{display:none!important}
+html body .wrap main #adminMenu{display:block!important;position:static!important;margin:0!important;max-width:none!important}
+/* nomes dos áudios e clientes no mesmo estilo dos títulos */
+html body .wrap main .prod-info b,html body .wrap main .cliente-nome,html body .wrap main .cupom-codigo,html body .wrap main .vendas-destaque .nome{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:1.4rem!important;line-height:1.2!important;color:var(--pp)!important}
+/* botões */
+html body .wrap main .btn,html body .wrap main .prod-acoes .btn-editar{background:var(--pp)!important;border:1.5px solid var(--pp)!important;color:#fff!important;box-shadow:none!important}
+html body .wrap main .prod-acoes{display:grid!important;grid-template-columns:repeat(3,minmax(0,auto));grid-column:1/-1;gap:8px}
+html body .wrap main .prod-acoes button{min-width:0;width:100%;min-height:42px!important;padding:8px 6px!important;border-radius:999px!important;font:600 .8rem Poppins,sans-serif!important;box-shadow:none!important}
+html body .wrap main .prod-row .prod-info{display:contents}
+html body .wrap main .prod-info>:not(.prod-acoes){grid-column:2}
+html body .wrap main .prod-row{row-gap:4px!important}
+html body .wrap main .prod-row>.prod-cover{grid-column:1;grid-row:1/span 3}
+html body .wrap main .prod-status{justify-self:start}
+html body .wrap main #newProduct{display:flex;margin-left:auto;margin-right:auto}
+/* menu */
+html body .wrap main #adminMenu .admin-tabs{display:grid!important;box-shadow:none}
+html body .wrap main #adminMenu .admin-tabs button::before{display:block;font-size:1.25rem;line-height:1.2}
+#tabBtnList::before{content:"♫"}#tabBtnForm::before{content:"＋"}#tabBtnClientes::before{content:"♡"}#tabBtnVendas::before{content:"✦"}#tabBtnCupons::before{content:"%"}
+@media(max-width:899px){
+ html body .wrap main #adminMenu .admin-tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px;margin:0!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;background:#fff!important;border:0!important;border-top:1px solid var(--pp2)!important;border-radius:20px 20px 0 0!important}
+ html body .wrap main #adminMenu .admin-tabs button{grid-column:auto!important;text-align:center!important;min-height:54px!important;padding:4px 0!important;border:0!important;border-radius:14px!important;background:transparent!important;color:var(--pp)!important;font:600 .7rem Poppins,sans-serif!important;box-shadow:none!important}
+ html body .wrap main #adminMenu .admin-tabs button[aria-selected="true"]{background:#fbe4ee!important}
+ html body .wrap{padding-bottom:110px!important}
+ html body .wrap main .save-bar{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(min-width:900px){
+ html body .wrap main #adminMenu{grid-column:1;grid-row:1;position:sticky!important;top:76px;align-self:start}
+ html body .wrap main #adminMenu .admin-tabs{position:static;grid-template-columns:1fr!important;margin:0!important;padding:0!important;border:0!important}
+ html body .wrap main #adminMenu .admin-tabs button{grid-column:auto!important;display:flex;align-items:center;gap:12px;text-align:left!important;font:600 .92rem Poppins,sans-serif!important;border:1px solid var(--pp2)!important;border-radius:14px!important;background:#fff!important;color:var(--pp)!important;box-shadow:none!important}
+ html body .wrap main #adminMenu .admin-tabs button::before{width:20px;text-align:center}
+ html body .wrap main #adminMenu .admin-tabs button[aria-selected="true"]{background:var(--pp)!important;color:#fff!important}
+}
+</style>
 </body>
 </html>
