@@ -2022,7 +2022,14 @@ function buildItem(item) {
         method: 'POST',
         body: JSON.stringify({ orderId: item.orderId, productId: item.productId }),
       });
-      window.__dl(download.url);
+      // Mesmo jeito da tela de comprar: link de verdade para a rota do
+      // próprio site, que entrega o arquivo como anexo (PC e iPhone).
+      const link = document.createElement('a');
+      link.href = download.url;
+      link.download = download.filename || '';
+      document.body.append(link);
+      link.click();
+      link.remove();
     } catch {
       showDownloadError();
     } finally {
