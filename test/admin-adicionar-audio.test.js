@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { accountPath, grantProductToCustomer, listCustomerCollection } from '../lib/domain.js';
+import {
+  accountPath, deleteCustomer, grantProductToCustomer, listCustomerCollection,
+} from '../lib/domain.js';
 import { adminProductsHandler } from '../lib/handlers.js';
 import { MemoryStore } from '../lib/store.js';
 
@@ -96,4 +98,24 @@ test('endpoint grant exige senha do Admin e aba Clientes tem o botão', async ()
   assert.ok(admin.includes('♡ Adicionar áudio'));
   assert.ok(admin.includes("action: 'grant'"));
   assert.ok(admin.includes('adicionado por você'));
+});
+
+test('remover cliente apaga conta e histórico, sem apagar produtos', async () => {
+  const { store, account } = await lojaComCliente();
+  await grantProductToCustomer({ store, config, email: account.email, productId: 'banho' });
+  // Sem confirmação reforçada, nada é apagado.
+  await assert.rejects(deleteCustomer({ store, email: account.email }), /confirm_required/);
+  assert.ok(await store.getJson(accountPath(account.email)));
+
+  const removed = await deleteCustomer({ store, email: account.email, confirm: true });
+  assert.equal(removed.deletedOrders, 1);
+  assert.equal(await store.getJson(accountPath(account.email)), null);
+  assert.deepEqual(await store.listJsonPaths('system/orders/'), []);
+  assert.deepEqual(await store.listJsonPaths('system/customer-orders/'), []);
+  // Catálogo/produtos intactos.
+  const catalog = await store.getJson('system/catalog.json');
+  assert.equal(catalog.products[0].id, 'banho');
+  assert.ok(admin.includes('Remover cliente'));
+  assert.ok(admin.includes("action: 'delete-customer'"));
+  assert.ok(admin.includes('Tem certeza absoluta?'));
 });

@@ -158,6 +158,14 @@ html body .wrap .lib-title::before{
 .cliente-add-acoes button:disabled{opacity:.55;cursor:wait}
 .cliente-add-msg{color:#a83770;font-size:.87rem;font-weight:600;line-height:1.45}
 .cliente-manual{color:#a83770;font-weight:600}
+.cliente-acoes{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:11px}
+.cliente-acoes .cliente-add{margin-top:0}
+.cliente-remove{border:0;background:none;padding:4px 2px;color:#b98a9e;font:500 .8rem Poppins,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cliente-remove:hover{color:#b03060}
+.cliente-add-wrap{flex:0 1 auto;min-width:0}
+.cliente-remove-wrap{flex:0 1 auto}
+.cliente-acoes:has(.cliente-add-panel:not([hidden])) .cliente-add-wrap,
+.cliente-acoes:has(.cliente-add-panel:not([hidden])) .cliente-remove-wrap{flex-basis:100%}
 
 @media (max-width:560px){.prod-row{flex-direction:column}.prod-cover{width:100%;height:120px}.prod-acoes button{flex:1}}
 /* Botões Entrar e Salvar no meio, como ela pediu */
@@ -388,6 +396,7 @@ function erroAmigavel(error) {
     already_owned: 'Ela já tem esse áudio na coleção, então não adicionei de novo.',
     customer_not_found: 'Não encontrei a conta dessa cliente. Recarrega a aba Clientes e tenta de novo.',
     product_file_missing: 'Esse áudio está sem arquivo na loja, então não dá para adicionar ainda.',
+    delete_customer_failed: 'Não consegui remover essa cliente agora, então nada foi apagado. Tenta de novo daqui a pouco.',
   };
   if (mapa[codigo]) return mapa[codigo];
   if (/network|fetch|load failed|offline/i.test(codigo)) {
@@ -438,7 +447,7 @@ function dataBR(iso) {
 // Botão discreto em cada cliente: abre a lista dos áudios da loja para a
 // dona escolher e confirmar. Sem cobrança — entra direto na coleção dela.
 function botaoAdicionarAudio(cliente) {
-  const wrap = document.createElement('div');
+  const wrap = document.createElement('div'); wrap.className = 'cliente-add-wrap';
   const botao = document.createElement('button');
   botao.type = 'button'; botao.className = 'cliente-add';
   botao.textContent = '♡ Adicionar áudio';
@@ -523,6 +532,64 @@ function confirmarAdicionarAudio(painel, cliente, produto) {
   caixa.append(texto, acoes, msg);
   painel.append(caixa);
 }
+// Botão discreto para remover uma cliente (ex.: conta de teste), com
+// confirmação reforçada em duas etapas. Apaga conta e histórico dela;
+// produtos e arquivos da loja ficam intactos.
+function botaoRemoverCliente(cliente) {
+  const wrap = document.createElement('span'); wrap.className = 'cliente-remove-wrap';
+  const botao = document.createElement('button');
+  botao.type = 'button'; botao.className = 'cliente-remove';
+  botao.textContent = 'Remover cliente';
+  const painel = document.createElement('div');
+  painel.className = 'cliente-add-panel'; painel.hidden = true;
+  wrap.append(botao, painel);
+  const nome = cliente.name || cliente.email;
+  function etapa(texto, rotuloSim, aoConfirmar) {
+    painel.hidden = false;
+    painel.innerHTML = '';
+    const caixa = document.createElement('div'); caixa.className = 'cliente-add-confirm';
+    const aviso = document.createElement('span'); aviso.className = 'titulo';
+    aviso.textContent = texto;
+    const acoes = document.createElement('div'); acoes.className = 'cliente-add-acoes';
+    const sim = document.createElement('button');
+    sim.type = 'button'; sim.className = 'cliente-add-sim'; sim.textContent = rotuloSim;
+    const nao = document.createElement('button');
+    nao.type = 'button'; nao.className = 'cliente-add-nao'; nao.textContent = 'Cancelar';
+    const msg = document.createElement('span'); msg.className = 'cliente-add-msg';
+    nao.addEventListener('click', () => { painel.hidden = true; painel.innerHTML = ''; });
+    sim.addEventListener('click', () => aoConfirmar(sim, nao, msg));
+    acoes.append(sim, nao);
+    caixa.append(aviso, acoes, msg);
+    painel.append(caixa);
+  }
+  botao.addEventListener('click', () => {
+    if (!painel.hidden) { painel.hidden = true; painel.innerHTML = ''; return; }
+    etapa(
+      'Remover ' + nome + ' (' + cliente.email + ')? A conta e todo o histórico de compras dela são apagados. Os áudios da loja não são apagados.',
+      'Continuar',
+      () => etapa(
+        'Tem certeza absoluta? Depois de remover, não tem como voltar atrás.',
+        'Sim, remover de vez',
+        async (sim, nao, msg) => {
+          sim.disabled = true; nao.disabled = true;
+          msg.textContent = 'Removendo…';
+          try {
+            await api('/api/admin/products', {
+              method: 'POST',
+              body: JSON.stringify({ action: 'delete-customer', email: cliente.email, confirm: true }),
+            });
+            await carregarClientes();
+            $('clientesStatus').textContent = nome + ' foi removida. ♡';
+          } catch (e) {
+            sim.disabled = false; nao.disabled = false;
+            msg.textContent = erroAmigavel(e);
+          }
+        },
+      ),
+    );
+  });
+  return wrap;
+}
 async function carregarClientes() {
   const caixa = $('clientes');
   $('clientesStatus').textContent = 'Carregando clientes…';
@@ -573,7 +640,9 @@ async function carregarClientes() {
         }
         row.append(compras);
       }
-      row.append(botaoAdicionarAudio(c));
+      const acoesCliente = document.createElement('div'); acoesCliente.className = 'cliente-acoes';
+      acoesCliente.append(botaoAdicionarAudio(c), botaoRemoverCliente(c));
+      row.append(acoesCliente);
       caixa.append(row);
     }
   } catch (e) {
