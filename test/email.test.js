@@ -298,6 +298,7 @@ test('e-mail do Pix gerado tem valor, produtos, 3 passos e copia e cola nos 3 id
     assert.doesNotMatch(request.body.htmlContent, /<script>/);
     assert.match(request.body.htmlContent, /<meta name="color-scheme" content="light only">/);
     assert.doesNotMatch(JSON.stringify(request.body), /segredo-nao-expor/);
+    assert.doesNotMatch(JSON.stringify(request.body), /Elfka|Cherry Cafe/i);
   }
 });
 
