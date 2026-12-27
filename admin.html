@@ -166,6 +166,27 @@ html body .wrap .lib-title::before{
 .cliente-remove-wrap{flex:0 1 auto}
 .cliente-acoes:has(.cliente-add-panel:not([hidden])) .cliente-add-wrap,
 .cliente-acoes:has(.cliente-add-panel:not([hidden])) .cliente-remove-wrap{flex-basis:100%}
+.busca-cliente{position:relative;margin:4px 0 14px}
+.busca-cliente input{width:100%;box-sizing:border-box;padding:12px 16px 12px 42px;border:1.5px solid #f3d3e0;border-radius:999px;background:#fffafd;color:#3a2430;font-size:.95rem;outline:none}
+.busca-cliente input:focus{border-color:#d97ba6;background:#fff;box-shadow:0 0 0 3px rgba(217,123,166,.15)}
+.busca-cliente .lupa{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#d97ba6;font-size:1rem;pointer-events:none}
+#vendasStatus{color:#a83770;font-weight:600}
+.vendas-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
+.venda-card{padding:16px 14px;border:1.5px solid #f3d3e0;border-radius:18px;background:linear-gradient(180deg,#fff7fa,#fff);box-shadow:0 2px 10px rgba(217,123,166,.08);text-align:center}
+.venda-card .rotulo{display:block;color:#9a5a76;font:600 .72rem Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.venda-card .valor{display:block;margin-top:6px;font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:1.28rem;color:#a83770}
+.venda-card .detalhe{display:block;margin-top:3px;color:#9a6a7d;font-size:.8rem;font-weight:300}
+.vendas-destaque{padding:18px;border:1.5px solid #f0c9da;border-radius:18px;background:linear-gradient(180deg,#ffeef5,#fff);margin-bottom:14px;text-align:center}
+.vendas-destaque .rotulo{color:#9a5a76;font:600 .72rem Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vendas-destaque .nome{display:block;margin-top:7px;font-weight:600;font-size:1.05rem;color:#3a2430;line-height:1.4;overflow-wrap:anywhere}
+.vendas-destaque .detalhe{display:block;margin-top:4px;color:#a83770;font-size:.88rem;font-weight:600}
+.vendas-ranking{padding:6px 18px;border:1.5px solid #f3d3e0;border-radius:18px;background:#fff}
+.vendas-ranking .linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed #f0c9da;color:#5c3a4a;font-size:.92rem;line-height:1.45}
+.vendas-ranking .linha:last-child{border-bottom:0}
+.vendas-ranking .audio{flex:1;min-width:0;overflow-wrap:anywhere}
+.vendas-ranking .detalhe{flex:none;color:#9a5a76;font-size:.82rem;font-weight:300;white-space:nowrap}
+.vendas-ranking .valor{font-family:Manrope,system-ui,sans-serif;font-weight:600;color:#a83770}
+@media (max-width:560px){.vendas-cards{grid-template-columns:1fr}.venda-card{padding:13px}}
 
 @media (max-width:560px){.prod-row{flex-direction:column}.prod-cover{width:100%;height:120px}.prod-acoes button{flex:1}}
 /* Botões Entrar e Salvar no meio, como ela pediu */
@@ -226,6 +247,7 @@ html body .wrap .lib-title::before{
       <button type="button" role="tab" id="tabBtnList" aria-selected="true" aria-controls="tabList">Áudios da loja</button>
       <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm">Cadastrar / editar</button>
       <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes">Clientes</button>
+      <button type="button" role="tab" id="tabBtnVendas" aria-selected="false" aria-controls="tabVendas">Vendas</button>
     </div>
     <div id="tabList" role="tabpanel" aria-labelledby="tabBtnList">
       <h2>Áudios da loja</h2>
@@ -237,8 +259,15 @@ html body .wrap .lib-title::before{
     <div id="tabClientes" role="tabpanel" aria-labelledby="tabBtnClientes" hidden>
       <h2>Clientes</h2>
       <p class="muted">Todas as pessoas que têm conta na loja, com as compras de cada uma. Você também pode adicionar um áudio à conta de uma cliente, sem cobrança.</p>
+      <div class="busca-cliente"><span class="lupa" aria-hidden="true">♡</span><input id="buscaCliente" type="search" placeholder="Buscar cliente por nome ou e-mail…" aria-label="Buscar cliente por nome ou e-mail" autocomplete="off"></div>
       <p id="clientesStatus" role="status"></p>
       <div id="clientes"></div>
+    </div>
+    <div id="tabVendas" role="tabpanel" aria-labelledby="tabBtnVendas" hidden>
+      <h2>Vendas</h2>
+      <p class="muted">Quanto a loja vendeu hoje, na semana e no mês — só compras pagas de verdade.</p>
+      <p id="vendasStatus" role="status"></p>
+      <div id="vendas"></div>
     </div>
     <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm" hidden>
     <h2 id="formTitle">Cadastrar / editar produto pronto</h2>
@@ -431,14 +460,94 @@ function mostrarAba(qual) {
   $('tabList').hidden = qual !== 'list';
   $('tabForm').hidden = qual !== 'form';
   $('tabClientes').hidden = qual !== 'clientes';
+  $('tabVendas').hidden = qual !== 'vendas';
   $('tabBtnList').setAttribute('aria-selected', String(qual === 'list'));
   $('tabBtnForm').setAttribute('aria-selected', String(qual === 'form'));
   $('tabBtnClientes').setAttribute('aria-selected', String(qual === 'clientes'));
+  $('tabBtnVendas').setAttribute('aria-selected', String(qual === 'vendas'));
   if (qual === 'clientes') carregarClientes();
+  if (qual === 'vendas') carregarVendas();
 }
 $('tabBtnList').addEventListener('click', () => mostrarAba('list'));
 $('tabBtnForm').addEventListener('click', () => mostrarAba('form'));
 $('tabBtnClientes').addEventListener('click', () => mostrarAba('clientes'));
+$('tabBtnVendas').addEventListener('click', () => mostrarAba('vendas'));
+
+// Busca de cliente: filtra por nome ou e-mail enquanto digita.
+function aplicarBuscaClientes() {
+  const termo = String($('buscaCliente').value || '').trim().toLowerCase();
+  let visiveis = 0;
+  document.querySelectorAll('#clientes .cliente-row').forEach((row) => {
+    const mostra = !termo || (row.dataset.busca || '').includes(termo);
+    row.hidden = !mostra;
+    if (mostra) visiveis += 1;
+  });
+  if (!termo && $('clientesStatus').dataset.padrao) {
+    $('clientesStatus').textContent = $('clientesStatus').dataset.padrao;
+  } else if (termo) {
+    $('clientesStatus').textContent = visiveis === 0
+      ? 'Nenhuma cliente encontrada para “' + termo + '”.'
+      : visiveis === 1 ? '1 cliente encontrada.' : visiveis + ' clientes encontradas.';
+  }
+}
+$('buscaCliente').addEventListener('input', aplicarBuscaClientes);
+
+// Resumo de vendas: hoje, semana, mês e o áudio que mais vende.
+async function carregarVendas() {
+  const caixa = $('vendas');
+  $('vendasStatus').textContent = 'Carregando vendas…';
+  try {
+    const dados = await api('/api/admin/products?action=sales');
+    caixa.innerHTML = '';
+    $('vendasStatus').textContent = '';
+    const cards = document.createElement('div'); cards.className = 'vendas-cards';
+    for (const [rotulo, periodo] of [['Hoje', dados.today], ['Na semana', dados.week], ['No mês', dados.month]]) {
+      const card = document.createElement('div'); card.className = 'venda-card';
+      const r = document.createElement('span'); r.className = 'rotulo'; r.textContent = rotulo;
+      const v = document.createElement('span'); v.className = 'valor'; v.textContent = money(periodo.totalCents);
+      const d = document.createElement('span'); d.className = 'detalhe';
+      d.textContent = periodo.sales === 0 ? 'nenhuma venda ainda'
+        : periodo.sales === 1 ? '1 venda · ' + periodo.audios + (periodo.audios === 1 ? ' áudio' : ' áudios')
+        : periodo.sales + ' vendas · ' + periodo.audios + ' áudios';
+      card.append(r, v, d);
+      cards.append(card);
+    }
+    caixa.append(cards);
+    if (!dados.bestSeller) {
+      const sem = document.createElement('p'); sem.className = 'muted';
+      sem.textContent = 'Ainda não houve vendas pagas. Quando vender, o áudio que mais vende aparece aqui. ♡';
+      caixa.append(sem);
+      return;
+    }
+    const destaque = document.createElement('div'); destaque.className = 'vendas-destaque';
+    const rotulo = document.createElement('span'); rotulo.className = 'rotulo';
+    rotulo.textContent = '♡ Áudio que mais vende';
+    const nome = document.createElement('span'); nome.className = 'nome';
+    nome.textContent = dados.bestSeller.name;
+    const detalhe = document.createElement('span'); detalhe.className = 'detalhe';
+    detalhe.textContent = dados.bestSeller.quantity + (dados.bestSeller.quantity === 1 ? ' venda' : ' vendas')
+      + ' · ' + money(dados.bestSeller.totalCents);
+    destaque.append(rotulo, nome, detalhe);
+    caixa.append(destaque);
+    if (dados.ranking.length > 1) {
+      const ranking = document.createElement('div'); ranking.className = 'vendas-ranking';
+      for (const audio of dados.ranking) {
+        const linha = document.createElement('div'); linha.className = 'linha';
+        const nomeAudio = document.createElement('span'); nomeAudio.className = 'audio';
+        nomeAudio.textContent = '♡ ' + audio.name;
+        const det = document.createElement('span'); det.className = 'detalhe';
+        const valor = document.createElement('span'); valor.className = 'valor';
+        valor.textContent = money(audio.totalCents);
+        det.append(document.createTextNode(audio.quantity + (audio.quantity === 1 ? ' venda · ' : ' vendas · ')), valor);
+        linha.append(nomeAudio, det);
+        ranking.append(linha);
+      }
+      caixa.append(ranking);
+    }
+  } catch (e) {
+    $('vendasStatus').textContent = 'Não consegui carregar as vendas agora. Tenta de novo em instantes.';
+  }
+}
 
 function dataBR(iso) {
   const d = new Date(iso || '');
@@ -603,8 +712,10 @@ async function carregarClientes() {
     $('clientesStatus').textContent = customers.length === 0
       ? 'Nenhuma cliente no histórico.'
       : customers.length === 1 ? '1 cliente com conta.' : customers.length + ' clientes com conta.';
+    $('clientesStatus').dataset.padrao = $('clientesStatus').textContent;
     for (const c of [...customers, ...(mostrarOcultas ? ocultas : [])]) {
       const row = document.createElement('div'); row.className = 'cliente-row';
+      row.dataset.busca = ((c.name || '') + ' ' + c.email).toLowerCase();
       const nome = document.createElement('span'); nome.className = 'cliente-nome';
       nome.textContent = c.name || '(sem nome)';
       const email = document.createElement('span'); email.className = 'cliente-email';
@@ -659,6 +770,7 @@ async function carregarClientes() {
       });
       caixa.append(alternar);
     }
+    aplicarBuscaClientes();
   } catch (e) {
     $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.';
   }
