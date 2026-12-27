@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  accountPath, deleteCustomer, grantProductToCustomer, listCustomerCollection,
+  accountPath, grantProductToCustomer, listCustomerCollection, setCustomerAdminHidden,
 } from '../lib/domain.js';
 import { adminProductsHandler } from '../lib/handlers.js';
 import { MemoryStore } from '../lib/store.js';
@@ -100,22 +100,19 @@ test('endpoint grant exige senha do Admin e aba Clientes tem o botão', async ()
   assert.ok(admin.includes('adicionado por você'));
 });
 
-test('remover cliente apaga conta e histórico, sem apagar produtos', async () => {
+test('apagar do histórico só oculta: conta, acesso e coleção continuam', async () => {
   const { store, account } = await lojaComCliente();
   await grantProductToCustomer({ store, config, email: account.email, productId: 'banho' });
-  // Sem confirmação reforçada, nada é apagado.
-  await assert.rejects(deleteCustomer({ store, email: account.email }), /confirm_required/);
-  assert.ok(await store.getJson(accountPath(account.email)));
-
-  const removed = await deleteCustomer({ store, email: account.email, confirm: true });
-  assert.equal(removed.deletedOrders, 1);
-  assert.equal(await store.getJson(accountPath(account.email)), null);
-  assert.deepEqual(await store.listJsonPaths('system/orders/'), []);
-  assert.deepEqual(await store.listJsonPaths('system/customer-orders/'), []);
-  // Catálogo/produtos intactos.
-  const catalog = await store.getJson('system/catalog.json');
-  assert.equal(catalog.products[0].id, 'banho');
-  assert.ok(admin.includes('Remover cliente'));
-  assert.ok(admin.includes("action: 'delete-customer'"));
-  assert.ok(admin.includes('Tem certeza absoluta?'));
+  const hidden = await setCustomerAdminHidden({ store, email: account.email, hidden: true });
+  assert.equal(hidden.hidden, true);
+  // Conta continua existindo e a coleção continua com o áudio.
+  const salva = await store.getJson(accountPath(account.email));
+  assert.ok(salva.adminHiddenAt);
+  assert.equal((await listCustomerCollection({ store, account: salva })).length, 1);
+  // Desfazer traz de volta.
+  await setCustomerAdminHidden({ store, email: account.email, hidden: false });
+  assert.equal((await store.getJson(accountPath(account.email))).adminHiddenAt, null);
+  assert.ok(admin.includes('Apagar do histórico'));
+  assert.ok(admin.includes("action: cliente.hidden ? 'unhide-customer' : 'hide-customer'"));
+  assert.ok(!admin.includes('Remover cliente'));
 });

@@ -396,7 +396,7 @@ function erroAmigavel(error) {
     already_owned: 'Ela já tem esse áudio na coleção, então não adicionei de novo.',
     customer_not_found: 'Não encontrei a conta dessa cliente. Recarrega a aba Clientes e tenta de novo.',
     product_file_missing: 'Esse áudio está sem arquivo na loja, então não dá para adicionar ainda.',
-    delete_customer_failed: 'Não consegui remover essa cliente agora, então nada foi apagado. Tenta de novo daqui a pouco.',
+    hide_customer_failed: 'Não consegui apagar do histórico agora. Tenta de novo daqui a pouco.',
   };
   if (mapa[codigo]) return mapa[codigo];
   if (/network|fetch|load failed|offline/i.test(codigo)) {
@@ -532,76 +532,78 @@ function confirmarAdicionarAudio(painel, cliente, produto) {
   caixa.append(texto, acoes, msg);
   painel.append(caixa);
 }
-// Botão discreto para remover uma cliente (ex.: conta de teste), com
-// confirmação reforçada em duas etapas. Apaga conta e histórico dela;
-// produtos e arquivos da loja ficam intactos.
-function botaoRemoverCliente(cliente) {
+// Botão discreto para apagar a cliente só do HISTÓRICO do Admin (ex.: conta
+// de teste). A conta, o acesso e os áudios dela continuam intactos, e dá
+// para desfazer em "Mostrar clientes ocultas".
+function botaoHistoricoCliente(cliente) {
   const wrap = document.createElement('span'); wrap.className = 'cliente-remove-wrap';
   const botao = document.createElement('button');
   botao.type = 'button'; botao.className = 'cliente-remove';
-  botao.textContent = 'Remover cliente';
+  botao.textContent = cliente.hidden ? 'Voltar ao histórico' : 'Apagar do histórico';
   const painel = document.createElement('div');
   painel.className = 'cliente-add-panel'; painel.hidden = true;
   wrap.append(botao, painel);
   const nome = cliente.name || cliente.email;
-  function etapa(texto, rotuloSim, aoConfirmar) {
+  botao.addEventListener('click', () => {
+    if (!painel.hidden) { painel.hidden = true; painel.innerHTML = ''; return; }
     painel.hidden = false;
     painel.innerHTML = '';
     const caixa = document.createElement('div'); caixa.className = 'cliente-add-confirm';
     const aviso = document.createElement('span'); aviso.className = 'titulo';
-    aviso.textContent = texto;
+    aviso.textContent = cliente.hidden
+      ? 'Trazer ' + nome + ' de volta para o histórico?'
+      : 'Apagar ' + nome + ' do histórico? Ela some desta lista, mas a conta, o acesso e os áudios dela continuam do mesmo jeito. Dá para desfazer depois.';
     const acoes = document.createElement('div'); acoes.className = 'cliente-add-acoes';
     const sim = document.createElement('button');
-    sim.type = 'button'; sim.className = 'cliente-add-sim'; sim.textContent = rotuloSim;
+    sim.type = 'button'; sim.className = 'cliente-add-sim';
+    sim.textContent = cliente.hidden ? 'Sim, trazer de volta' : 'Sim, apagar do histórico';
     const nao = document.createElement('button');
     nao.type = 'button'; nao.className = 'cliente-add-nao'; nao.textContent = 'Cancelar';
     const msg = document.createElement('span'); msg.className = 'cliente-add-msg';
     nao.addEventListener('click', () => { painel.hidden = true; painel.innerHTML = ''; });
-    sim.addEventListener('click', () => aoConfirmar(sim, nao, msg));
+    sim.addEventListener('click', async () => {
+      sim.disabled = true; nao.disabled = true;
+      msg.textContent = cliente.hidden ? 'Trazendo de volta…' : 'Apagando do histórico…';
+      try {
+        await api('/api/admin/products', {
+          method: 'POST',
+          body: JSON.stringify({
+            action: cliente.hidden ? 'unhide-customer' : 'hide-customer',
+            email: cliente.email,
+          }),
+        });
+        await carregarClientes();
+        $('clientesStatus').textContent = cliente.hidden
+          ? nome + ' voltou para o histórico. ♡'
+          : nome + ' foi apagada do histórico. A conta dela continua normal. ♡';
+      } catch (e) {
+        sim.disabled = false; nao.disabled = false;
+        msg.textContent = erroAmigavel(e);
+      }
+    });
     acoes.append(sim, nao);
     caixa.append(aviso, acoes, msg);
     painel.append(caixa);
-  }
-  botao.addEventListener('click', () => {
-    if (!painel.hidden) { painel.hidden = true; painel.innerHTML = ''; return; }
-    etapa(
-      'Remover ' + nome + ' (' + cliente.email + ')? A conta e todo o histórico de compras dela são apagados. Os áudios da loja não são apagados.',
-      'Continuar',
-      () => etapa(
-        'Tem certeza absoluta? Depois de remover, não tem como voltar atrás.',
-        'Sim, remover de vez',
-        async (sim, nao, msg) => {
-          sim.disabled = true; nao.disabled = true;
-          msg.textContent = 'Removendo…';
-          try {
-            await api('/api/admin/products', {
-              method: 'POST',
-              body: JSON.stringify({ action: 'delete-customer', email: cliente.email, confirm: true }),
-            });
-            await carregarClientes();
-            $('clientesStatus').textContent = nome + ' foi removida. ♡';
-          } catch (e) {
-            sim.disabled = false; nao.disabled = false;
-            msg.textContent = erroAmigavel(e);
-          }
-        },
-      ),
-    );
   });
   return wrap;
 }
+let mostrarOcultas = false;
 async function carregarClientes() {
   const caixa = $('clientes');
   $('clientesStatus').textContent = 'Carregando clientes…';
   try {
-    const { customers } = await api('/api/admin/products?action=customers');
+    const { customers: todas } = await api('/api/admin/products?action=customers');
+    const customers = todas.filter((c) => !c.hidden);
+    const ocultas = todas.filter((c) => c.hidden);
     caixa.innerHTML = '';
-    if (!customers.length) {
+    if (!todas.length) {
       $('clientesStatus').textContent = 'Nenhuma cliente com conta ainda.';
       return;
     }
-    $('clientesStatus').textContent = customers.length === 1 ? '1 cliente com conta.' : customers.length + ' clientes com conta.';
-    for (const c of customers) {
+    $('clientesStatus').textContent = customers.length === 0
+      ? 'Nenhuma cliente no histórico.'
+      : customers.length === 1 ? '1 cliente com conta.' : customers.length + ' clientes com conta.';
+    for (const c of [...customers, ...(mostrarOcultas ? ocultas : [])]) {
       const row = document.createElement('div'); row.className = 'cliente-row';
       const nome = document.createElement('span'); nome.className = 'cliente-nome';
       nome.textContent = c.name || '(sem nome)';
@@ -641,9 +643,21 @@ async function carregarClientes() {
         row.append(compras);
       }
       const acoesCliente = document.createElement('div'); acoesCliente.className = 'cliente-acoes';
-      acoesCliente.append(botaoAdicionarAudio(c), botaoRemoverCliente(c));
+      acoesCliente.append(botaoAdicionarAudio(c), botaoHistoricoCliente(c));
       row.append(acoesCliente);
       caixa.append(row);
+    }
+    if (ocultas.length) {
+      const alternar = document.createElement('button');
+      alternar.type = 'button'; alternar.className = 'cliente-remove';
+      alternar.textContent = mostrarOcultas
+        ? 'Esconder clientes ocultas'
+        : 'Mostrar clientes ocultas (' + ocultas.length + ')';
+      alternar.addEventListener('click', () => {
+        mostrarOcultas = !mostrarOcultas;
+        carregarClientes();
+      });
+      caixa.append(alternar);
     }
   } catch (e) {
     $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.';
