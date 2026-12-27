@@ -18,7 +18,7 @@ function mockResponse() {
   };
 }
 
-test('avisos da dona vão para o e-mail oficial com nome, produto e valor', async () => {
+test('aviso de cadastro novo vai para a dona; compra paga não gera e-mail para ela', async () => {
   const sent = [];
   const adapter = createEmailAdapter({
     BREVO_API_KEY: 'chave-teste', EMAIL_FROM: 'loja@exemplo.com',
@@ -28,16 +28,12 @@ test('avisos da dona vão para o e-mail oficial com nome, produto e valor', asyn
     return { ok: true, status: 201 };
   });
   await adapter.sendOwnerNewAccount({ account: { name: 'Cliente', email: 'c@exemplo.com' } });
-  await adapter.sendOwnerOrderPaid({ order: {
-    customer: { name: 'Cliente', email: 'c@exemplo.com' },
-    items: [{ name: 'Banho de Vênus' }], totalCents: 1999, paymentMethod: 'pix',
-  } });
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 1);
   assert.equal(sent[0].to[0].email, 'prettypoisoncontact@gmail.com');
+  assert.match(sent[0].subject, /nova conta/);
   assert.match(sent[0].textContent, /c@exemplo\.com/);
-  assert.equal(sent[1].to[0].email, 'prettypoisoncontact@gmail.com');
-  assert.match(sent[1].textContent, /Banho de Vênus/);
-  assert.match(sent[1].textContent, /19,99/);
+  // Não existe mais e-mail de compra paga para a dona.
+  assert.equal(adapter.sendOwnerOrderPaid, undefined);
 });
 
 test('cadastro avisa a dona e events exige senha e não expõe segredos', async () => {
