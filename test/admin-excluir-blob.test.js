@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { deleteProduct, listPublicProducts, upsertProduct } from '../lib/domain.js';
-import { MemoryStore } from '../lib/store.js';
+import { BlobStore, MemoryStore } from '../lib/store.js';
 
 const config = {
   tokenSecret: 'x'.repeat(40), downloadTtlMs: 72 * 3600_000, signedUrlTtlMs: 15 * 60_000,
@@ -70,4 +70,18 @@ test('salvar áudio novo já nasce disponível na loja; desmarcar é escolha del
   // Só fica indisponível se ela desmarcar de propósito.
   await upsertProduct({ store, config, input: { ...base, active: false, id: 'audio-novo', name: 'Áudio Novo' } });
   assert.equal((await listPublicProducts(store, config)).length, 0);
+});
+
+// Regressão 2026-12-27: deleteFiles estava na MemoryStore (duplicado) e
+// faltava na BlobStore, então excluir no Admin oficial sempre falhava com
+// blob_delete_failed e o produto continuava na loja.
+test('BlobStore tem deleteFiles e apaga os pathnames pedidos', async () => {
+  const store = new BlobStore({ token: 'token-de-teste' });
+  assert.equal(typeof store.deleteFiles, 'function');
+  const apagados = [];
+  store.sdk = { del: async (list, opts) => { apagados.push([list, opts]); } };
+  await store.deleteFiles(['products/teste.mp4', 'products/covers/teste.jpg', 'products/teste.mp4']);
+  assert.deepEqual(apagados, [[['products/teste.mp4', 'products/covers/teste.jpg'], { token: 'token-de-teste' }]]);
+  await store.deleteFiles([]);
+  assert.equal(apagados.length, 1);
 });
