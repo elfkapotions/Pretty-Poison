@@ -4212,7 +4212,110 @@ html body .wrap #formula .sec-head h2{
 })();
 </script>
 <script>(function(){var t={pt:['Feito para os desejos','que só ','você conhece.'],en:['Made for the desires','only ','you know.'],es:['Hecho para los deseos','que solo ','tú conoces.']};function a(){var l=localStorage.getItem('pp_lang')||'pt';var v=t[l]||t.pt;document.querySelectorAll('h1').forEach(function(e){if(e.textContent.includes('desejos')||e.textContent.includes('desires')||e.textContent.includes('deseos'))e.innerHTML=v[0]+'<br>'+v[1]+'<em>'+v[2]+'</em>'})}setInterval(a,600);a()})()</script><script>document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/a partir de R\$|entrega em 2 a 7 dias/i.test(e.textContent))e.style.display='none'})</script><script>(function(){document.querySelectorAll('a,button').forEach(e=>{if(/minha coleção|abrir minha coleção/i.test(e.textContent)&&e.closest('[class*=menu],[id*=menu],nav'))e.style.display='none'});var d=document.createElement('div');d.style.cssText='display:none;position:fixed;right:24px;top:72px;z-index:9999;background:#fff7fa;border:1px solid #e8c4d4;border-radius:16px;padding:16px';d.innerHTML='<b>Oi!</b><br><a href="colecao.html">Abrir minha coleção</a>';document.body.appendChild(d);document.addEventListener('click',e=>{var t=e.target.closest('button');if(t&&/^conta$/i.test(t.textContent.trim())){d.style.display=d.style.display==='none'?'block':'none'}})})()</script><script src="/termos.js"></script>
-<script>(function(){if(location.search.includes('termos=1')){var t=setInterval(function(){var b=document.getElementById('tcOpen');if(b){b.click();clearInterval(t)}},300);setTimeout(function(){clearInterval(t)},5000)}})()</script></body>
+<script>(function(){if(location.search.includes('termos=1')){var t=setInterval(function(){var b=document.getElementById('tcOpen');if(b){b.click();clearInterval(t)}},300);setTimeout(function(){clearInterval(t)},5000)}})()</script><script>
+/* Cupom na sacola: só envia o código ao checkout. Quem valida e calcula
+   o desconto é o servidor (conferência em /api/checkout preview-coupon). */
+(function(){
+  var tot=document.querySelector('#cartFull .ctotal'), pagar=document.getElementById('cartCheckout');
+  if(!tot||!pagar) return;
+  var TEXTOS={
+    pt:{rotulo:'Tem um cupom?',placeholder:'Digite o código',aplicar:'Aplicar',
+      aplicado:'Cupom aplicado',desconto:'de desconto',
+      not_found:'Esse cupom não existe. Confere o código ou segue sem cupom.',
+      inactive:'Esse cupom está desativado no momento. Você pode seguir sem cupom.',
+      expired:'Esse cupom já venceu. Você pode seguir sem cupom.',
+      exhausted:'Esse cupom já foi usado até o limite. Você pode seguir sem cupom.',
+      no_discount:'Esse cupom não gera desconto nesta compra.',
+      erro:'Não consegui conferir o cupom agora. Tenta de novo ou segue sem cupom.'},
+    en:{rotulo:'Have a coupon?',placeholder:'Type the code',aplicar:'Apply',
+      aplicado:'Coupon applied',desconto:'off',
+      not_found:'This coupon does not exist. Check the code or continue without a coupon.',
+      inactive:'This coupon is turned off right now. You can continue without a coupon.',
+      expired:'This coupon has expired. You can continue without a coupon.',
+      exhausted:'This coupon has reached its use limit. You can continue without a coupon.',
+      no_discount:'This coupon gives no discount on this purchase.',
+      erro:'Could not check the coupon right now. Try again or continue without a coupon.'},
+    es:{rotulo:'¿Tienes un cupón?',placeholder:'Escribe el código',aplicar:'Aplicar',
+      aplicado:'Cupón aplicado',desconto:'de descuento',
+      not_found:'Este cupón no existe. Revisa el código o sigue sin cupón.',
+      inactive:'Este cupón está desactivado por ahora. Puedes seguir sin cupón.',
+      expired:'Este cupón ya venció. Puedes seguir sin cupón.',
+      exhausted:'Este cupón ya llegó a su límite de usos. Puedes seguir sin cupón.',
+      no_discount:'Este cupón no da descuento en esta compra.',
+      erro:'No se pudo revisar el cupón ahora. Inténtalo de nuevo o sigue sin cupón.'}
+  };
+  function idioma(){
+    try{var l=localStorage.getItem('pp_lang'); if(TEXTOS[l]) return l;}catch(e){}
+    return /^pt/i.test(navigator.language)?'pt':/^es/i.test(navigator.language)?'es':'en';
+  }
+  function t(){ return TEXTOS[idioma()]; }
+  function dinheiro(centavos){
+    var loc=idioma()==='en'?'en-US':idioma()==='es'?'es-ES':'pt-BR';
+    return (centavos/100).toLocaleString(loc,{style:'currency',currency:'BRL'});
+  }
+  var f=document.createElement('form');
+  f.id='cupForm'; f.style.cssText='padding:10px 8px 0';
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:1024px){html body div#cart div#cartFull:not([hidden]){grid-template-areas:"list panel" "cupom panel" "total panel"}html body div#cart form#cupForm{grid-area:cupom}}';
+  document.head.appendChild(st);
+  f.innerHTML='<label for="cupIn" id="cupRotulo" style="font-weight:600"></label>'+
+   '<div style="display:flex;gap:8px;margin:6px 0"><input id="cupIn" autocomplete="off" maxlength="30" style="flex:1;min-width:0;border:1px solid #e9a9c8;border-radius:999px;padding:11px 16px;font:inherit;font-size:16px;text-transform:uppercase">'+
+   '<button class="btn" type="submit" id="cupBtn" style="flex:none;width:auto!important;margin:0;padding:10px 20px"></button></div>'+
+   '<p id="cupMsg" role="status" style="margin:0;font-size:.85rem;font-weight:600;color:#a83770"></p>';
+  tot.parentNode.insertBefore(f,tot);
+  function traduzir(){
+    document.getElementById('cupRotulo').textContent=t().rotulo;
+    document.getElementById('cupIn').placeholder=t().placeholder;
+    document.getElementById('cupBtn').textContent=t().aplicar;
+  }
+  traduzir();
+  var codigo='';
+  function ligar(){
+    var h=pagar.getAttribute('href')||'';
+    if(h.indexOf('/checkout.html')!==0) return;
+    h=h.split('&cupom=')[0];
+    pagar.setAttribute('href',codigo?h+'&cupom='+encodeURIComponent(codigo):h);
+  }
+  function itensDaSacola(){
+    try{ if(Array.isArray(window.CART)) return window.CART.slice(); }catch(e){}
+    var h=pagar.getAttribute('href')||'';
+    var m=h.match(/[?&]produtos?=([^&]+)/);
+    return m?decodeURIComponent(m[1]).split(',').filter(Boolean):[];
+  }
+  f.onsubmit=function(e){
+    e.preventDefault();
+    traduzir();
+    var digitado=document.getElementById('cupIn').value.trim().toUpperCase();
+    var msg=document.getElementById('cupMsg');
+    if(!digitado){ codigo=''; msg.textContent=''; ligar(); return; }
+    msg.textContent='…';
+    fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({action:'preview-coupon',itemIds:itensDaSacola(),couponCode:digitado})})
+      .then(function(r){ return r.json(); })
+      .then(function(dados){
+        var c=dados && dados.coupon;
+        if(c && c.valid){
+          codigo=c.code;
+          msg.textContent=t().aplicado+' ♡ '+c.code+' · −'+dinheiro(c.discountCents)+' '+t().desconto;
+        }else{
+          codigo='';
+          msg.textContent=t()[(c && c.reason) || 'not_found'] || t().not_found;
+        }
+        ligar();
+      })
+      .catch(function(){ codigo=''; msg.textContent=t().erro; ligar(); });
+  };
+  document.getElementById('cupIn').addEventListener('input',function(){
+    if(codigo && this.value.trim().toUpperCase()!==codigo){
+      codigo=''; document.getElementById('cupMsg').textContent=''; ligar();
+    }
+  });
+  var original=desenharCarrinho;
+  desenharCarrinho=function(){ original(); traduzir(); ligar(); };
+  ligar();
+})();
+</script>
+</body>
 
 <style>
 /* ===== Vale para celular e PC (igual ao que já era) ===== */
