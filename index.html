@@ -2541,7 +2541,7 @@ $("#newsForm").addEventListener("submit", function(e){
     var idioma = "pt";
     try{ idioma = localStorage.getItem("pp_lang") || "pt"; }catch(err){}
     if(["pt","en","es"].indexOf(idioma) < 0) idioma = "pt";
-    fetch("/api/newsletter", {method:"POST", keepalive:true,
+    fetch("/api/account?action=newsletter", {method:"POST", keepalive:true,
       headers:{"content-type":"application/json"},
       body:JSON.stringify({name:nome, email:em, language:idioma, consent:true})}).catch(function(){});
   }catch(err){}

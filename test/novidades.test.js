@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import {
   listNewsletterSubscribers, subscribeNewsletter,
 } from '../lib/domain.js';
-import { adminProductsHandler, newsletterHandler } from '../lib/handlers.js';
+import { accountHandler, adminProductsHandler, newsletterHandler } from '../lib/handlers.js';
 import { MemoryStore } from '../lib/store.js';
 
 const config = {
@@ -90,7 +90,7 @@ test('validação recusa nome curto, e-mail inválido e falta de consentimento',
   // Pelo endpoint público também: inválido não salva nada.
   const res = mockResponse();
   await newsletterHandler({
-    method: 'POST', url: '/api/newsletter', headers: {},
+    method: 'POST', url: '/api/account?action=newsletter', headers: {},
     body: { name: '', email: 'm@exemplo.com', consent: true },
   }, res, ctxCom(store));
   assert.equal(res.statusCode, 400);
@@ -102,8 +102,8 @@ test('endpoint público salva e lista do Admin exige login e devolve nome/e-mail
   const ctx = ctxCom(store);
 
   const salva = mockResponse();
-  await newsletterHandler({
-    method: 'POST', url: '/api/newsletter', headers: {},
+  await accountHandler({
+    method: 'POST', url: '/api/account?action=newsletter', headers: {},
     body: { name: 'Ana Beatriz', email: 'ana@exemplo.com', language: 'pt', consent: true },
   }, salva, ctx);
   assert.equal(salva.statusCode, 201);
@@ -132,7 +132,7 @@ test('endpoint público salva e lista do Admin exige login e devolve nome/e-mail
 
 test('telas têm campo de nome, traduções e aba Novidades', () => {
   assert.match(index, /id="newsName"/);
-  assert.match(index, /\/api\/newsletter/);
+  assert.match(index, /\/api\/account\?action=newsletter/);
   assert.match(index, /Your name/);
   assert.match(index, /Tu nombre/);
   // A inscrição na Brevo continua existindo do mesmo jeito.
@@ -144,4 +144,11 @@ test('telas têm campo de nome, traduções e aba Novidades', () => {
   assert.match(admin, /buscaInscrita/);
   assert.match(admin, /action=newsletter/);
   assert.match(admin, /pessoas inscritas/);
+});
+
+test('sem função nova: api/ fica no teto de 12 da Vercel gratuita', () => {
+  const contar = (dir) => readdirSync(dir, { withFileTypes: true })
+    .reduce((n, e) => n + (e.isDirectory() ? contar(new URL(e.name + '/', dir)) : e.name.endsWith('.js') ? 1 : 0), 0);
+  const total = contar(new URL('../api/', import.meta.url));
+  assert.ok(total <= 12, 'api/ tem ' + total + ' funções');
 });
