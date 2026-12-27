@@ -279,11 +279,11 @@ html body .prod-price,html body .cliente-compra .valor,html body .venda-card .va
     <div class="admin-menu" id="adminMenu">
       <button type="button" class="admin-menu-btn" id="adminMenuBtn" aria-haspopup="true" aria-expanded="false"><span class="menu-ico" aria-hidden="true">☰</span><span class="menu-atual">Menu · <span id="adminMenuAtual">Áudios da loja</span></span><span class="menu-seta" aria-hidden="true">▾</span></button>
     <div class="admin-tabs" role="tablist" aria-label="Áreas do admin">
-      <button type="button" role="tab" id="tabBtnList" aria-selected="true" aria-controls="tabList">Áudios</button>
-      <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm">Cadastrar</button>
-      <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes">Clientes</button>
-      <button type="button" role="tab" id="tabBtnVendas" aria-selected="false" aria-controls="tabVendas">Vendas</button>
-      <button type="button" role="tab" id="tabBtnCupons" aria-selected="false" aria-controls="tabCupons">Cupons</button>
+      <button type="button" role="tab" id="tabBtnList" aria-selected="true" aria-controls="tabList"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><span class="tab-label">Áudios</span></button>
+      <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="tab-label">Cadastrar</span></button>
+      <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S4.7 15.9 3.4 11.4C2.5 8.3 4.6 5.5 7.6 5.5c1.8 0 3.4 1 4.4 2.5 1-1.5 2.6-2.5 4.4-2.5 3 0 5.1 2.8 4.2 5.9C19.3 15.9 12 20.3 12 20.3Z"/></svg><span class="tab-label">Clientes</span></button>
+      <button type="button" role="tab" id="tabBtnVendas" aria-selected="false" aria-controls="tabVendas"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 3-5.7 3L12 20.5 10.2 15l-5.7-3 5.7-3L12 3.5Z"/></svg><span class="tab-label">Vendas</span></button>
+      <button type="button" role="tab" id="tabBtnCupons" aria-selected="false" aria-controls="tabCupons"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/></svg><span class="tab-label">Cupons</span></button>
     </div>
     </div>
     <div id="tabList" role="tabpanel" aria-labelledby="tabBtnList">
@@ -1523,6 +1523,25 @@ html body .wrap main #adminMenu .admin-tabs button::before{display:block;font-si
  html body .wrap main #adminMenu .admin-tabs button{grid-column:auto!important;display:flex;align-items:center;gap:12px;text-align:left!important;font:600 .92rem Poppins,sans-serif!important;border:1px solid var(--pp2)!important;border-radius:14px!important;background:#fff!important;color:var(--pp)!important;box-shadow:none!important}
  html body .wrap main #adminMenu .admin-tabs button::before{width:20px;text-align:center}
  html body .wrap main #adminMenu .admin-tabs button[aria-selected="true"]{background:var(--pp)!important;color:#fff!important}
+}
+</style>
+<style id="menu-liquid-glass">
+/* Menu liquid glass: ícones SVG de verdade, bolha translúcida, tudo dentro da tela */
+html body .wrap main #adminMenu .admin-tabs button::before{content:none!important;display:none!important}
+html body .wrap main #adminMenu .admin-tabs .tab-ico{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .wrap main #adminMenu .admin-tabs .tab-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:899px){
+ html body .wrap main #adminMenu .admin-tabs{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:calc(100vw - 20px)!important;box-sizing:border-box!important;gap:4px!important;padding:6px!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:26px!important;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,238,246,.48) 55%,rgba(255,255,255,.60))!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 14px 34px rgba(143,38,82,.18),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35)!important;overflow:hidden!important}
+ html body .wrap main #adminMenu .admin-tabs button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0!important;width:100%!important;min-height:56px!important;padding:6px 2px!important;border-radius:20px!important;font-size:.68rem!important;overflow:hidden!important}
+ html body .wrap main #adminMenu .admin-tabs button[aria-selected="true"]{background:linear-gradient(135deg,rgba(255,214,232,.95),rgba(251,228,238,.75))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(217,104,154,.18),0 4px 12px rgba(196,87,138,.16)!important;color:#8f2652!important}
+ html body .wrap{padding-bottom:122px!important}
+ html body .wrap main .save-bar{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(min-width:900px){
+ html body .wrap main #adminMenu .admin-tabs{gap:6px!important;padding:8px!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:24px!important;background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,238,246,.50))!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 14px 34px rgba(143,38,82,.14),inset 0 1px 0 rgba(255,255,255,.9)!important;overflow:hidden!important;box-sizing:border-box!important}
+ html body .wrap main #adminMenu .admin-tabs button{display:flex!important;align-items:center;gap:11px;min-width:0!important;width:100%!important;padding:11px 14px!important;border:1px solid transparent!important;border-radius:17px!important;background:transparent!important;overflow:hidden!important}
+ html body .wrap main #adminMenu .admin-tabs button:hover{background:rgba(255,240,246,.75)!important}
+ html body .wrap main #adminMenu .admin-tabs button[aria-selected="true"]{background:linear-gradient(135deg,rgba(255,214,232,.95),rgba(251,228,238,.78))!important;border-color:rgba(255,255,255,.8)!important;color:#8f2652!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(217,104,154,.16),0 4px 12px rgba(196,87,138,.15)!important}
 }
 </style>
 </body>
