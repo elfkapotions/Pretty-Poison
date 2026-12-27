@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import logoHandler from '../api/logo.png.js';
 import { createEmailAdapter } from '../lib/email.js';
-import { mercadoPagoWebhookHandler } from '../lib/handlers.js';
+import { checkoutHandler, mercadoPagoWebhookHandler } from '../lib/handlers.js';
 import { MemoryStore } from '../lib/store.js';
 
 const config = {
@@ -252,4 +252,127 @@ test('e-mail de compra em inglês e espanhol com botão de baixar e mesma estét
     collectionUrl: 'https://loja.exemplo/colecao.html',
   });
   assert.match(request.body.subject, /Payment confirmed/);
+});
+
+
+test('e-mail do Pix gerado tem valor, produtos, 3 passos e copia e cola nos 3 idiomas', async () => {
+  for (const [language, subject, lead, pay, step] of [
+    ['pt', /Pague com Pix/, /Faça o pagamento a Pretty Poison/, /Pague R\$\s?10,00/, /Abra o aplicativo do seu banco/],
+    ['en', /Pay with Pix/, /Make your payment to Pretty Poison/, /Pay R\$\s?10\.00/, /Open your bank or payments app/],
+    ['es', /Paga con Pix/, /Haz tu pago a Pretty Poison/, /Paga 10,00/, /Abre la aplicación de tu banco/],
+  ]) {
+    let request;
+    const adapter = createEmailAdapter({
+      BREVO_API_KEY: 'chave-de-teste',
+      EMAIL_FROM: 'loja@exemplo.com',
+      EMAIL_FROM_NAME: 'Pretty Poison',
+      PUBLIC_BASE_URL: 'https://loja.exemplo',
+    }, async (url, options) => {
+      request = { url, options, body: JSON.parse(options.body) };
+      return { ok: true, status: 201 };
+    });
+    const order = {
+      ...orderFixture(),
+      language,
+      paymentMethod: 'pix',
+      totalCents: 1000,
+      payment: {
+        provider: 'mercado_pago', status: 'pending',
+        qrCode: '000201-codigo-pix-de-teste',
+        expiresAt: '2026-12-27T23:30:00.000Z',
+      },
+    };
+    const result = await adapter.sendPixCreated({
+      order,
+      checkoutUrl: 'https://loja.exemplo/checkout.html?order=ord_teste123&token=abc',
+    });
+    assert.deepEqual(result, { sent: true, status: 201 });
+    assert.deepEqual(request.body.sender, { email: 'loja@exemplo.com', name: 'Pretty Poison' });
+    assert.match(request.body.subject, subject);
+    assert.match(request.body.htmlContent, lead);
+    assert.match(request.body.htmlContent, pay);
+    assert.match(request.body.htmlContent, step);
+    assert.match(request.body.htmlContent, /000201-codigo-pix-de-teste/);
+    assert.match(request.body.textContent, /000201-codigo-pix-de-teste/);
+    assert.match(request.body.htmlContent, /&lt;script&gt;/);
+    assert.doesNotMatch(request.body.htmlContent, /<script>/);
+    assert.match(request.body.htmlContent, /<meta name="color-scheme" content="light only">/);
+    assert.doesNotMatch(JSON.stringify(request.body), /segredo-nao-expor/);
+  }
+});
+
+test('checkout Pix envia o e-mail uma vez e falha de e-mail não bloqueia', async () => {
+  async function cenario(email) {
+    const store = new MemoryStore();
+    await store.putJson('system/catalog.json', {
+      version: 1,
+      products: [{
+        id: 'banho', kind: 'ready', name: 'Banho de Vênus', priceCents: 1000,
+        active: true,
+        file: { pathname: 'products/banho.mp4', contentType: 'video/mp4', sizeBytes: 10 },
+      }],
+    });
+    return {
+      store,
+      ctx: {
+        env: { PUBLIC_BASE_URL: 'https://loja.exemplo' },
+        config,
+        store,
+        email,
+        stripe: null,
+        payment: {
+          async createPixOrder() {
+            return {
+              providerOrderId: 'mp_pix_email', providerPaymentId: 'pay_pix_email',
+              status: 'pending', qrCode: '000201-codigo-pix-de-teste',
+              qrCodeBase64: '', ticketUrl: null,
+              expiresAt: '2026-12-27T23:30:00.000Z',
+            };
+          },
+        },
+      },
+    };
+  }
+  const pedido = () => ({
+    method: 'POST',
+    url: '/api/checkout',
+    headers: { host: 'loja.exemplo', 'idempotency-key': 'pix-email-teste-1' },
+    socket: { remoteAddress: '203.0.113.10' },
+    body: {
+      customer: { name: 'Cliente Teste', email: 'cliente@exemplo.com' },
+      itemIds: ['banho'], paymentMethod: 'pix', language: 'pt',
+    },
+  });
+
+  let sends = 0;
+  const ok = await cenario({
+    enabled: true,
+    async sendPixCreated({ order, checkoutUrl }) {
+      sends += 1;
+      assert.equal(order.customer.email, 'cliente@exemplo.com');
+      assert.equal(order.payment.qrCode, '000201-codigo-pix-de-teste');
+      assert.match(checkoutUrl, /^https:\/\/loja\.exemplo\/checkout\.html\?order=/);
+      return { sent: true, status: 201 };
+    },
+  });
+  const first = mockResponse();
+  await checkoutHandler(pedido(), first, ok.ctx);
+  const second = mockResponse();
+  await checkoutHandler(pedido(), second, ok.ctx);
+  assert.equal(first.statusCode, 201);
+  assert.equal(second.statusCode, 201);
+  assert.equal(sends, 1);
+  const orderId = JSON.parse(first.body).order.id;
+  assert.ok((await ok.store.getJson(`system/orders/${orderId}.json`)).pixEmailSentAt);
+
+  const falha = await cenario({
+    enabled: true,
+    async sendPixCreated() {
+      return { sent: false, reason: 'email_provider_error', status: 503 };
+    },
+  });
+  const res = mockResponse();
+  await checkoutHandler(pedido(), res, falha.ctx);
+  assert.equal(res.statusCode, 201);
+  assert.match(JSON.parse(res.body).order.pix.qrCode, /codigo-pix-de-teste/);
 });
