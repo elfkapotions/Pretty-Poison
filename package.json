@@ -1,1 +1,20 @@
-{"dependencies":{"@vercel/blob":"2.9.0"},"engines":{"node":">=20"},"name":"pretty-poison-automatic-delivery-base","private":true,"scripts":{"dev":"node server.js","test":"node --test"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "pretty-poison-automatic-delivery-base",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test",
+    "build:cloudflare": "node cloudflare/build-static.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

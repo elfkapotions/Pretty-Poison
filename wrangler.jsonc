@@ -1,0 +1,24 @@
+{
+  // Loja Pretty Poison na Cloudflare (Workers + estáticos + R2 privado).
+  // O nome precisa ser exatamente "pretty-poison" no painel da Cloudflare.
+  "name": "pretty-poison",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist-cloudflare",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "r2_buckets": [
+    {
+      "binding": "STORE",
+      "bucket_name": "pretty-poison-files"
+    }
+  ],
+  "vars": {
+    "STORE_DRIVER": "r2",
+    "APP_ENV": "production"
+  },
+  "observability": { "enabled": true }
+}

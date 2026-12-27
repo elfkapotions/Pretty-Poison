@@ -384,7 +384,27 @@ html body .wrap .lib-title::before{
   </section>
 </main><footer><span class="mark foot" aria-hidden="true"></span><p class="made">Feito com muito carinho e dedicação por</p><p class="made-name">Elfka</p><a class="insta" href="https://instagram.com/elfkapotions" target="_blank" rel="noopener">@elfkapotions</a></footer></div>
 <script type="module">
-import { uploadPresigned } from 'https://esm.sh/@vercel/blob@2.9.0/client';
+// Envio direto para a rota da loja (funciona na Vercel e na Cloudflare).
+function uploadPresigned(pathname, file, { contentType, onUploadProgress } = {}) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', '/api/admin/upload?pathname=' + encodeURIComponent(pathname));
+    xhr.setRequestHeader('content-type', contentType || file.type || 'application/octet-stream');
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && onUploadProgress) {
+        onUploadProgress({ percentage: (event.loaded / event.total) * 100 });
+      }
+    };
+    xhr.onload = () => {
+      let data = {};
+      try { data = JSON.parse(xhr.responseText || '{}'); } catch {}
+      if (xhr.status >= 200 && xhr.status < 300 && data.pathname) resolve(data);
+      else reject(new Error(data.error || 'upload_failed'));
+    };
+    xhr.onerror = () => reject(new Error('upload_failed'));
+    xhr.send(file);
+  });
+}
 const $ = (id) => document.getElementById(id);
 const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
