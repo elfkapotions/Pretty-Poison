@@ -130,7 +130,7 @@ test('endpoint público salva e lista do Admin exige login e devolve nome/e-mail
   assert.equal(/password|hash|senha/i.test(lista.body), false);
 });
 
-test('telas têm campo de nome, traduções e aba Novidades', () => {
+test('telas têm campo de nome, traduções e novidades dentro de Clientes', () => {
   assert.match(index, /id="newsName"/);
   assert.match(index, /\/api\/account\?action=newsletter/);
   assert.match(index, /Your name/);
@@ -139,11 +139,15 @@ test('telas têm campo de nome, traduções e aba Novidades', () => {
   assert.match(index, /NEWS_ACTION/);
   assert.match(index, /sibforms\.com/);
 
-  assert.match(admin, /tabBtnNovidades/);
-  assert.match(admin, /tabNovidades/);
-  assert.match(admin, /buscaInscrita/);
-  assert.match(admin, /action=newsletter/);
-  assert.match(admin, /pessoas inscritas/);
+  // Sem aba separada: filtro e selinho dentro da aba Clientes.
+  assert.doesNotMatch(admin, /tabBtnNovidades/);
+  assert.doesNotMatch(admin, /tabNovidades/);
+  assert.match(admin, /data-filtro-clientes="todas"/);
+  assert.match(admin, /data-filtro-clientes="novidades"/);
+  assert.match(admin, /data-filtro-clientes="sem-novidades"/);
+  assert.match(admin, /Recebe novidades/);
+  assert.match(admin, /Ainda não tem conta na loja/);
+  assert.match(admin, /newsletterSubscribers/);
 });
 
 test('sem função nova: api/ fica no teto de 12 da Vercel gratuita', () => {
@@ -151,4 +155,42 @@ test('sem função nova: api/ fica no teto de 12 da Vercel gratuita', () => {
     .reduce((n, e) => n + (e.isDirectory() ? contar(new URL(e.name + '/', dir)) : e.name.endsWith('.js') ? 1 : 0), 0);
   const total = contar(new URL('../api/', import.meta.url));
   assert.ok(total <= 12, 'api/ tem ' + total + ' funções');
+});
+
+test('aba Clientes cruza conta com inscrição e traz quem não tem conta', async () => {
+  const store = new MemoryStore();
+  const ctx = ctxCom(store);
+  await store.putJson('system/accounts/ana.json', {
+    id: 'ana', name: 'Ana Beatriz', email: 'ana@exemplo.com',
+    createdAt: '2026-12-20T12:00:00.000Z', passwordHash: 'segredo',
+  });
+  await store.putJson('system/accounts/bia.json', {
+    id: 'bia', name: 'Bia', email: 'bia@exemplo.com',
+    createdAt: '2026-12-21T12:00:00.000Z', passwordHash: 'segredo',
+  });
+  await subscribeNewsletter({
+    store, input: { name: 'Ana', email: 'ANA@exemplo.com', consent: true },
+    now: Date.parse('2026-12-22T12:00:00.000Z'),
+  });
+  await subscribeNewsletter({
+    store, input: { name: 'Carol Sem Conta', email: 'carol@exemplo.com', consent: true },
+    now: Date.parse('2026-12-23T12:00:00.000Z'),
+  });
+  const res = mockResponse();
+  await adminProductsHandler({
+    method: 'GET', url: '/api/admin/products?action=customers',
+    headers: { 'x-admin-password': 'senha-admin-teste' },
+  }, res, ctx);
+  assert.equal(res.statusCode, 200);
+  const dados = JSON.parse(res.body);
+  const ana = dados.customers.find((c) => c.email === 'ana@exemplo.com');
+  const bia = dados.customers.find((c) => c.email === 'bia@exemplo.com');
+  assert.equal(ana.newsletterSubscribed, true);
+  assert.equal(ana.newsletterSubscribedAt, '2026-12-22T12:00:00.000Z');
+  assert.equal(bia.newsletterSubscribed, false);
+  assert.deepEqual(
+    dados.newsletterSubscribers.map((p) => p.email).sort(),
+    ['ana@exemplo.com', 'carol@exemplo.com'],
+  );
+  assert.equal(res.body.includes('segredo'), false);
 });
