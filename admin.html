@@ -202,6 +202,7 @@ html body .wrap .lib-title::before{
 .vendas-ranking .valor{font-family:Manrope,system-ui,sans-serif;font-weight:600;color:#a83770}
 @media (max-width:560px){.vendas-cards{grid-template-columns:1fr}.venda-card{padding:13px}}
 #cuponsStatus{color:#a83770;font-weight:600}
+#novidadesStatus{color:#a83770;font-weight:600}
 .cupom-form{padding:16px 18px;border:1.5px dashed #f0c9da;border-radius:18px;background:#fffafd;margin-bottom:14px}
 .cupom-form label{display:block;margin-bottom:10px;color:#5c3a4a;font-size:.9rem;font-weight:600}
 .cupom-form input,.cupom-form select{width:100%;box-sizing:border-box;margin-top:5px;padding:11px 14px;border:1.5px solid #f3d3e0;border-radius:999px;background:#fff;color:#3a2430;font-size:16px;outline:none}
@@ -288,6 +289,7 @@ html body .wrap .lib-title::before{
       <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S4.7 15.9 3.4 11.4C2.5 8.3 4.6 5.5 7.6 5.5c1.8 0 3.4 1 4.4 2.5 1-1.5 2.6-2.5 4.4-2.5 3 0 5.1 2.8 4.2 5.9C19.3 15.9 12 20.3 12 20.3Z"/></svg><span class="tab-label">Clientes</span></button>
       <button type="button" role="tab" id="tabBtnVendas" aria-selected="false" aria-controls="tabVendas"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 3-5.7 3L12 20.5 10.2 15l-5.7-3 5.7-3L12 3.5Z"/></svg><span class="tab-label">Vendas</span></button>
       <button type="button" role="tab" id="tabBtnCupons" aria-selected="false" aria-controls="tabCupons"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/></svg><span class="tab-label">Cupons</span></button>
+      <button type="button" role="tab" id="tabBtnNovidades" aria-selected="false" aria-controls="tabNovidades"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><span class="tab-label">Novidades</span></button>
     </div>
     </div>
     <div id="tabList" role="tabpanel" aria-labelledby="tabBtnList">
@@ -334,6 +336,13 @@ html body .wrap .lib-title::before{
       </div>
       <p id="cuponsStatus" role="status"></p>
       <div id="cupons"></div>
+    </div>
+    <div id="tabNovidades" role="tabpanel" aria-labelledby="tabBtnNovidades" hidden>
+      <h2>Novidades</h2>
+      <p class="muted">Quem pediu para receber novidades por e-mail, com nome e data da inscrição ♡ Aqui aparecem as inscrições feitas pelo site com nome e e-mail.</p>
+      <div class="busca-cliente"><span class="lupa" aria-hidden="true">♡</span><input id="buscaInscrita" type="search" placeholder="Buscar por nome ou e-mail…" aria-label="Buscar inscrita por nome ou e-mail" autocomplete="off"></div>
+      <p id="novidadesStatus" role="status"></p>
+      <div id="inscritas"></div>
     </div>
     <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm" hidden>
     <h2 id="formTitle">Cadastrar / editar produto pronto</h2>
@@ -534,20 +543,24 @@ function mostrarAba(qual) {
   $('tabClientes').hidden = qual !== 'clientes';
   $('tabVendas').hidden = qual !== 'vendas';
   $('tabCupons').hidden = qual !== 'cupons';
+  $('tabNovidades').hidden = qual !== 'novidades';
   $('tabBtnList').setAttribute('aria-selected', String(qual === 'list'));
   $('tabBtnForm').setAttribute('aria-selected', String(qual === 'form'));
   $('tabBtnClientes').setAttribute('aria-selected', String(qual === 'clientes'));
   $('tabBtnVendas').setAttribute('aria-selected', String(qual === 'vendas'));
   $('tabBtnCupons').setAttribute('aria-selected', String(qual === 'cupons'));
+  $('tabBtnNovidades').setAttribute('aria-selected', String(qual === 'novidades'));
   if (qual === 'clientes') carregarClientes();
   if (qual === 'vendas') carregarVendas();
   if (qual === 'cupons') carregarCupons();
+  if (qual === 'novidades') carregarNovidades();
 }
 $('tabBtnList').addEventListener('click', () => mostrarAba('list'));
 $('tabBtnForm').addEventListener('click', () => mostrarAba('form'));
 $('tabBtnClientes').addEventListener('click', () => mostrarAba('clientes'));
 $('tabBtnVendas').addEventListener('click', () => mostrarAba('vendas'));
 $('tabBtnCupons').addEventListener('click', () => mostrarAba('cupons'));
+$('tabBtnNovidades').addEventListener('click', () => mostrarAba('novidades'));
 
 // Busca de cliente: filtra por nome ou e-mail enquanto digita.
 function aplicarBuscaClientes() {
@@ -567,6 +580,54 @@ function aplicarBuscaClientes() {
   }
 }
 $('buscaCliente').addEventListener('input', aplicarBuscaClientes);
+
+// ===== Novidades por e-mail =====
+// Busca filtra por nome ou e-mail enquanto digita, igual à aba Clientes.
+function aplicarBuscaNovidades() {
+  const termo = String($('buscaInscrita').value || '').trim().toLowerCase();
+  let visiveis = 0;
+  document.querySelectorAll('#inscritas .cliente-row').forEach((row) => {
+    const mostra = !termo || (row.dataset.busca || '').includes(termo);
+    row.hidden = !mostra;
+    if (mostra) visiveis += 1;
+  });
+  if (!termo && $('novidadesStatus').dataset.padrao) {
+    $('novidadesStatus').textContent = $('novidadesStatus').dataset.padrao;
+  } else if (termo) {
+    $('novidadesStatus').textContent = visiveis === 0
+      ? 'Nenhuma pessoa encontrada para “' + termo + '”.'
+      : visiveis === 1 ? '1 pessoa encontrada.' : visiveis + ' pessoas encontradas.';
+  }
+}
+$('buscaInscrita').addEventListener('input', aplicarBuscaNovidades);
+
+async function carregarNovidades() {
+  const caixa = $('inscritas');
+  $('novidadesStatus').textContent = 'Carregando inscritas…';
+  try {
+    const dados = await api('/api/admin/products?action=newsletter');
+    caixa.innerHTML = '';
+    const total = dados.total ?? dados.subscribers.length;
+    const padrao = total === 0
+      ? 'Ninguém se inscreveu pelo site ainda. Quando alguém deixar nome e e-mail nas novidades, aparece aqui. ♡'
+      : total === 1 ? '1 pessoa inscrita ♡' : total + ' pessoas inscritas ♡';
+    $('novidadesStatus').dataset.padrao = padrao;
+    $('novidadesStatus').textContent = padrao;
+    for (const pessoa of dados.subscribers) {
+      const row = document.createElement('div'); row.className = 'cliente-row';
+      row.dataset.busca = ((pessoa.name || '') + ' ' + (pessoa.email || '')).toLowerCase();
+      const nome = document.createElement('span'); nome.className = 'cliente-nome';
+      nome.textContent = '♡ ' + (pessoa.name || 'Sem nome');
+      const email = document.createElement('span'); email.className = 'cliente-email';
+      email.textContent = pessoa.email + (pessoa.createdAt ? ' · inscrição em ' + dataBR(pessoa.createdAt) : '');
+      row.append(nome, email);
+      caixa.append(row);
+    }
+    aplicarBuscaNovidades();
+  } catch (e) {
+    $('novidadesStatus').textContent = 'Não consegui carregar as inscritas agora. Tenta de novo em instantes.';
+  }
+}
 
 // Resumo de vendas: hoje, semana, mês e o áudio que mais vende.
 async function carregarVendas() {
@@ -1567,7 +1628,7 @@ html body .wrap main #newProduct{display:flex;margin-left:auto;margin-right:auto
 /* menu */
 html body .wrap main #adminMenu .admin-tabs{display:grid!important;box-shadow:none}
 html body .wrap main #adminMenu .admin-tabs button::before{display:block;font-size:1.25rem;line-height:1.2}
-#tabBtnList::before{content:"♫"}#tabBtnForm::before{content:"＋"}#tabBtnClientes::before{content:"♡"}#tabBtnVendas::before{content:"✦"}#tabBtnCupons::before{content:"%"}
+#tabBtnList::before{content:"♫"}#tabBtnForm::before{content:"＋"}#tabBtnClientes::before{content:"♡"}#tabBtnVendas::before{content:"✦"}#tabBtnCupons::before{content:"%"}#tabBtnNovidades::before{content:"✉"}
 @media(max-width:899px){
  html body .wrap main #adminMenu .admin-tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px;margin:0!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;background:#fff!important;border:0!important;border-top:1px solid var(--pp2)!important;border-radius:20px 20px 0 0!important}
  html body .wrap main #adminMenu .admin-tabs button{grid-column:auto!important;text-align:center!important;min-height:54px!important;padding:4px 0!important;border:0!important;border-radius:14px!important;background:transparent!important;color:var(--pp)!important;font:600 .7rem Poppins,sans-serif!important;box-shadow:none!important}
@@ -1621,6 +1682,17 @@ html body .wrap main #adminMenu .admin-tabs .tab-ico{width:19px;height:19px}
 @media(min-width:900px){
  html body .wrap main #adminMenu .admin-tabs{gap:4px!important;padding:6px!important;border-radius:20px!important}
  html body .wrap main #adminMenu .admin-tabs button{gap:9px;padding:8px 12px!important;border-radius:14px!important;font-size:.88rem!important}
+}
+</style>
+<style id="novidades-admin">
+@media(max-width:899px){
+  html body .wrap main #adminMenu .admin-tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  html body .wrap main #adminMenu .admin-tabs button{font-size:.6rem!important}
+  html body .wrap main #adminMenu .admin-tabs .tab-ico{width:18px;height:18px}
+}
+@media(min-width:900px){
+  html body .wrap main #inscritas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+  html body .wrap main #inscritas>*{margin:0!important}
 }
 </style>
 </body>
