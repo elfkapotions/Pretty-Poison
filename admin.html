@@ -127,6 +127,20 @@ html body .wrap .lib-title::before{
 .btn-excluir{border:1.5px solid #e3b7c6;background:#fff;color:#b03060}
 .prod-acoes button:disabled{opacity:.55;cursor:wait}
 #listStatus{color:#a83770;font-weight:600}
+#clientesStatus{color:#a83770;font-weight:600}
+.cliente-row{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1.5px solid #f3d3e0;border-radius:18px;background:linear-gradient(180deg,#fff7fa,#fff);margin-bottom:12px;box-shadow:0 2px 10px rgba(217,123,166,.08)}
+.cliente-nome{font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:600;font-size:1.02rem;color:#3a2430;line-height:1.3;overflow-wrap:anywhere}
+.cliente-email{display:block;margin-top:1px;color:#9a5a76;font-size:.86rem;font-weight:300;overflow-wrap:anywhere}
+.cliente-resumo{align-self:flex-start;margin-top:9px;padding:3px 12px;border-radius:999px;font:600 .76rem Poppins,sans-serif}
+.cliente-resumo.on{background:#ffe3ee;color:#a83770}
+.cliente-resumo.off{background:#efe7ea;color:#8a7280}
+.cliente-compras{margin-top:11px;padding-top:11px;border-top:1px dashed #f0c9da;display:flex;flex-direction:column;gap:7px}
+.cliente-compra{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:#5c3a4a;font-size:.9rem;line-height:1.45}
+.cliente-compra .audio{flex:1;min-width:0;overflow-wrap:anywhere}
+.cliente-compra .detalhe{flex:none;color:#9a5a76;font-size:.82rem;font-weight:300;white-space:nowrap}
+.cliente-compra .valor{font-family:Manrope,system-ui,sans-serif;font-weight:600;color:#a83770}
+.cliente-sem{margin-top:9px;color:#9a6a7d;font-size:.88rem;font-weight:300}
+
 @media (max-width:560px){.prod-row{flex-direction:column}.prod-cover{width:100%;height:120px}.prod-acoes button{flex:1}}
 /* Botões Entrar e Salvar no meio, como ela pediu */
 .btn-meio{display:flex;justify-content:center;margin:16px 0 4px}
@@ -185,6 +199,7 @@ html body .wrap .lib-title::before{
     <div class="admin-tabs" role="tablist" aria-label="Áreas do admin">
       <button type="button" role="tab" id="tabBtnList" aria-selected="true" aria-controls="tabList">Áudios da loja</button>
       <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm">Cadastrar / editar</button>
+      <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes">Clientes</button>
     </div>
     <div id="tabList" role="tabpanel" aria-labelledby="tabBtnList">
       <h2>Áudios da loja</h2>
@@ -192,6 +207,12 @@ html body .wrap .lib-title::before{
       <p id="listStatus" role="status"></p>
       <div id="products"></div>
       <button class="btn" id="newProduct" type="button">+ Cadastrar novo áudio</button>
+    </div>
+    <div id="tabClientes" role="tabpanel" aria-labelledby="tabBtnClientes" hidden>
+      <h2>Clientes</h2>
+      <p class="muted">Todas as pessoas que têm conta na loja, com as compras de cada uma.</p>
+      <p id="clientesStatus" role="status"></p>
+      <div id="clientes"></div>
     </div>
     <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm" hidden>
     <h2 id="formTitle">Cadastrar / editar produto pronto</h2>
@@ -377,14 +398,74 @@ document.querySelectorAll('[data-cat-chip]').forEach((b) => {
 });
 
 function mostrarAba(qual) {
-  const lista = qual === 'list';
-  $('tabList').hidden = !lista;
-  $('tabForm').hidden = lista;
-  $('tabBtnList').setAttribute('aria-selected', String(lista));
-  $('tabBtnForm').setAttribute('aria-selected', String(!lista));
+  $('tabList').hidden = qual !== 'list';
+  $('tabForm').hidden = qual !== 'form';
+  $('tabClientes').hidden = qual !== 'clientes';
+  $('tabBtnList').setAttribute('aria-selected', String(qual === 'list'));
+  $('tabBtnForm').setAttribute('aria-selected', String(qual === 'form'));
+  $('tabBtnClientes').setAttribute('aria-selected', String(qual === 'clientes'));
+  if (qual === 'clientes') carregarClientes();
 }
 $('tabBtnList').addEventListener('click', () => mostrarAba('list'));
 $('tabBtnForm').addEventListener('click', () => mostrarAba('form'));
+$('tabBtnClientes').addEventListener('click', () => mostrarAba('clientes'));
+
+function dataBR(iso) {
+  const d = new Date(iso || '');
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR');
+}
+async function carregarClientes() {
+  const caixa = $('clientes');
+  $('clientesStatus').textContent = 'Carregando clientes…';
+  try {
+    const { customers } = await api('/api/admin/products?action=customers');
+    caixa.innerHTML = '';
+    if (!customers.length) {
+      $('clientesStatus').textContent = 'Nenhuma cliente com conta ainda.';
+      return;
+    }
+    $('clientesStatus').textContent = customers.length === 1 ? '1 cliente com conta.' : customers.length + ' clientes com conta.';
+    for (const c of customers) {
+      const row = document.createElement('div'); row.className = 'cliente-row';
+      const nome = document.createElement('span'); nome.className = 'cliente-nome';
+      nome.textContent = c.name || '(sem nome)';
+      const email = document.createElement('span'); email.className = 'cliente-email';
+      email.textContent = c.email + (c.createdAt ? ' · conta criada em ' + dataBR(c.createdAt) : '');
+      const totalAudios = c.purchases.reduce((n, compra) => n + Math.max(1, compra.items.length), 0);
+      const resumo = document.createElement('span');
+      resumo.className = 'cliente-resumo ' + (totalAudios ? 'on' : 'off');
+      resumo.textContent = totalAudios === 0 ? 'Nenhum áudio comprado' : totalAudios === 1 ? '1 áudio comprado' : totalAudios + ' áudios comprados';
+      row.append(nome, email, resumo);
+      if (!c.purchases.length) {
+        const sem = document.createElement('span'); sem.className = 'cliente-sem';
+        sem.textContent = 'Ainda não comprou.';
+        row.append(sem);
+      } else {
+        const compras = document.createElement('div'); compras.className = 'cliente-compras';
+        for (const compra of c.purchases) {
+          for (const item of (compra.items.length ? compra.items : ['Áudio'])) {
+            const linha = document.createElement('div'); linha.className = 'cliente-compra';
+            const audio = document.createElement('span'); audio.className = 'audio';
+            audio.textContent = '♡ ' + item;
+            const detalhe = document.createElement('span'); detalhe.className = 'detalhe';
+            if (compra.totalCents != null) {
+              const valor = document.createElement('span'); valor.className = 'valor';
+              valor.textContent = (compra.totalCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: compra.currency || 'BRL' });
+              detalhe.append(valor);
+            }
+            if (compra.at) detalhe.append(document.createTextNode((detalhe.childNodes.length ? ' · ' : '') + dataBR(compra.at)));
+            linha.append(audio, detalhe);
+            compras.append(linha);
+          }
+        }
+        row.append(compras);
+      }
+      caixa.append(row);
+    }
+  } catch (e) {
+    $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.';
+  }
+}
 
 function limparFormulario() {
   editandoId = '';
