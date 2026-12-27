@@ -418,6 +418,10 @@ async function carregarClientes() {
       const meta = document.createElement('span'); meta.className = 'prod-meta';
       meta.textContent = c.email + (c.createdAt ? ' · conta criada em ' + dataBR(c.createdAt) : '');
       info.append(nome, meta);
+      const totalAudios = c.purchases.reduce((n, compra) => n + Math.max(1, compra.items.length), 0);
+      const resumo = document.createElement('span'); resumo.className = 'prod-status ' + (totalAudios ? 'on' : 'off');
+      resumo.textContent = totalAudios === 0 ? 'Nenhum áudio comprado' : totalAudios === 1 ? '1 áudio comprado' : totalAudios + ' áudios comprados';
+      info.append(resumo);
       if (!c.purchases.length) {
         const sem = document.createElement('span'); sem.className = 'prod-meta';
         sem.textContent = 'Ainda não comprou.';
