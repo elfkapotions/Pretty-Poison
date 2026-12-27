@@ -1,0 +1,17 @@
+# Loja Pretty Poison na Netlify (arquivos públicos + Functions + Blobs).
+# Só vale nesta branch (migracao-netlify); a produção na Vercel não muda.
+# Segredos NÃO ficam aqui: são variáveis coladas pela dona no painel.
+
+[build]
+  command = "npm run build:netlify"
+  publish = "dist-netlify"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # Pacotes de armazenamento vão inteiros no pacote da Function
+  # (import dinâmico e dependências próprias não quebram no bundle).
+  external_node_modules = ["@netlify/blobs", "@vercel/blob"]
