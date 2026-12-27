@@ -187,6 +187,18 @@ html body .wrap .lib-title::before{
 .vendas-ranking .detalhe{flex:none;color:#9a5a76;font-size:.82rem;font-weight:300;white-space:nowrap}
 .vendas-ranking .valor{font-family:Manrope,system-ui,sans-serif;font-weight:600;color:#a83770}
 @media (max-width:560px){.vendas-cards{grid-template-columns:1fr}.venda-card{padding:13px}}
+#cuponsStatus{color:#a83770;font-weight:600}
+.cupom-form{padding:16px 18px;border:1.5px dashed #f0c9da;border-radius:18px;background:#fffafd;margin-bottom:14px}
+.cupom-form label{display:block;margin-bottom:10px;color:#5c3a4a;font-size:.9rem;font-weight:600}
+.cupom-form input,.cupom-form select{width:100%;box-sizing:border-box;margin-top:5px;padding:11px 14px;border:1.5px solid #f3d3e0;border-radius:999px;background:#fff;color:#3a2430;font-size:16px;outline:none}
+.cupom-form input:focus,.cupom-form select:focus{border-color:#d97ba6;box-shadow:0 0 0 3px rgba(217,123,166,.15)}
+.cupom-form .dupla{margin-bottom:0}
+.cupom-ativo{display:flex;align-items:center;gap:9px;font-weight:600;color:#5c3a4a}
+.cupom-ativo input{width:auto;margin:0}
+.cupom-row{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1.5px solid #f3d3e0;border-radius:18px;background:linear-gradient(180deg,#fff7fa,#fff);margin-bottom:12px;box-shadow:0 2px 10px rgba(217,123,166,.08)}
+.cupom-codigo{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:1.05rem;color:#3a2430;letter-spacing:.04em;overflow-wrap:anywhere}
+.cupom-detalhe{color:#9a5a76;font-size:.86rem;font-weight:300;line-height:1.5}
+.cupom-detalhe .valor{font-family:Manrope,system-ui,sans-serif;font-weight:600;color:#a83770}
 
 @media (max-width:560px){.prod-row{flex-direction:column}.prod-cover{width:100%;height:120px}.prod-acoes button{flex:1}}
 /* Botões Entrar e Salvar no meio, como ela pediu */
@@ -248,6 +260,7 @@ html body .wrap .lib-title::before{
       <button type="button" role="tab" id="tabBtnForm" aria-selected="false" aria-controls="tabForm">Cadastrar / editar</button>
       <button type="button" role="tab" id="tabBtnClientes" aria-selected="false" aria-controls="tabClientes">Clientes</button>
       <button type="button" role="tab" id="tabBtnVendas" aria-selected="false" aria-controls="tabVendas">Vendas</button>
+      <button type="button" role="tab" id="tabBtnCupons" aria-selected="false" aria-controls="tabCupons">Cupons</button>
     </div>
     <div id="tabList" role="tabpanel" aria-labelledby="tabBtnList">
       <h2>Áudios da loja</h2>
@@ -268,6 +281,31 @@ html body .wrap .lib-title::before{
       <p class="muted">Quanto a loja vendeu hoje, na semana e no mês — só compras pagas de verdade.</p>
       <p id="vendasStatus" role="status"></p>
       <div id="vendas"></div>
+    </div>
+    <div id="tabCupons" role="tabpanel" aria-labelledby="tabBtnCupons" hidden>
+      <h2>Cupons</h2>
+      <p class="muted">Crie um código de desconto para divulgar onde quiser. Só funciona na loja o cupom que estiver <strong>ativo</strong> aqui.</p>
+      <div class="cupom-form">
+        <label>Código do cupom <input id="cupomCodigo" placeholder="ex.: PRETTY10" autocomplete="off" autocapitalize="characters" maxlength="30"></label>
+        <div class="dupla">
+          <label>Tipo de desconto
+            <select id="cupomTipo">
+              <option value="percent">Porcentagem (%)</option>
+              <option value="fixed">Valor fixo (R$)</option>
+            </select>
+          </label>
+          <label>Desconto <input id="cupomValor" inputmode="decimal" placeholder="ex.: 10"></label>
+        </div>
+        <div class="dupla">
+          <label>Validade (opcional) <input id="cupomValidade" type="date"></label>
+          <label>Limite de usos (opcional) <input id="cupomLimite" inputmode="numeric" placeholder="ex.: 50"></label>
+        </div>
+        <label class="cupom-ativo"><input id="cupomAtivo" type="checkbox" checked> Cupom ativo (funcionando na loja)</label>
+        <div class="btn-meio"><button class="btn" id="cupomSalvar" type="button">Salvar cupom</button></div>
+        <p id="cupomFormStatus" role="status"></p>
+      </div>
+      <p id="cuponsStatus" role="status"></p>
+      <div id="cupons"></div>
     </div>
     <div id="tabForm" role="tabpanel" aria-labelledby="tabBtnForm" hidden>
     <h2 id="formTitle">Cadastrar / editar produto pronto</h2>
@@ -426,6 +464,12 @@ function erroAmigavel(error) {
     customer_not_found: 'Não encontrei a conta dessa cliente. Recarrega a aba Clientes e tenta de novo.',
     product_file_missing: 'Esse áudio está sem arquivo na loja, então não dá para adicionar ainda.',
     hide_customer_failed: 'Não consegui apagar do histórico agora. Tenta de novo daqui a pouco.',
+    invalid_coupon_code: 'O código do cupom precisa ter de 2 a 30 letras/números, sem espaço. Exemplo: PRETTY10.',
+    invalid_coupon_type: 'Escolhe o tipo de desconto: porcentagem ou valor fixo.',
+    invalid_coupon_value: 'O desconto está estranho. Porcentagem vai de 1 a 100; valor fixo escreve em reais, por exemplo 5 ou 5,50.',
+    invalid_coupon_expiry: 'A validade está estranha. Escolhe uma data ou deixa em branco.',
+    invalid_coupon_max_uses: 'O limite de usos precisa ser um número inteiro, por exemplo 50, ou deixa em branco.',
+    coupon_not_found: 'Esse cupom não foi encontrado. Recarrega a aba Cupons e tenta de novo.',
   };
   if (mapa[codigo]) return mapa[codigo];
   if (/network|fetch|load failed|offline/i.test(codigo)) {
@@ -461,17 +505,21 @@ function mostrarAba(qual) {
   $('tabForm').hidden = qual !== 'form';
   $('tabClientes').hidden = qual !== 'clientes';
   $('tabVendas').hidden = qual !== 'vendas';
+  $('tabCupons').hidden = qual !== 'cupons';
   $('tabBtnList').setAttribute('aria-selected', String(qual === 'list'));
   $('tabBtnForm').setAttribute('aria-selected', String(qual === 'form'));
   $('tabBtnClientes').setAttribute('aria-selected', String(qual === 'clientes'));
   $('tabBtnVendas').setAttribute('aria-selected', String(qual === 'vendas'));
+  $('tabBtnCupons').setAttribute('aria-selected', String(qual === 'cupons'));
   if (qual === 'clientes') carregarClientes();
   if (qual === 'vendas') carregarVendas();
+  if (qual === 'cupons') carregarCupons();
 }
 $('tabBtnList').addEventListener('click', () => mostrarAba('list'));
 $('tabBtnForm').addEventListener('click', () => mostrarAba('form'));
 $('tabBtnClientes').addEventListener('click', () => mostrarAba('clientes'));
 $('tabBtnVendas').addEventListener('click', () => mostrarAba('vendas'));
+$('tabBtnCupons').addEventListener('click', () => mostrarAba('cupons'));
 
 // Busca de cliente: filtra por nome ou e-mail enquanto digita.
 function aplicarBuscaClientes() {
@@ -548,6 +596,127 @@ async function carregarVendas() {
     $('vendasStatus').textContent = 'Não consegui carregar as vendas agora. Tenta de novo em instantes.';
   }
 }
+
+
+// ===== Cupons de desconto =====
+function cupomDescricao(c) {
+  const desconto = c.type === 'percent' ? c.value + '% de desconto' : money(c.value) + ' de desconto';
+  const partes = [desconto];
+  partes.push(c.usedCount === 1 ? 'usado 1 vez' : 'usado ' + (c.usedCount || 0) + ' vezes');
+  if (c.maxUses) partes.push('limite de ' + c.maxUses + ' usos');
+  if (c.expiresAt) partes.push('vale até ' + dataBR(c.expiresAt));
+  return partes.join(' · ');
+}
+async function carregarCupons() {
+  const caixa = $('cupons');
+  $('cuponsStatus').textContent = 'Carregando cupons…';
+  try {
+    const dados = await api('/api/admin/products?action=coupons');
+    caixa.innerHTML = '';
+    $('cuponsStatus').textContent = dados.coupons.length
+      ? '' : 'Nenhum cupom criado ainda. Cria o primeiro aqui em cima. ♡';
+    for (const c of dados.coupons) {
+      const row = document.createElement('div'); row.className = 'cupom-row';
+      const codigo = document.createElement('span'); codigo.className = 'cupom-codigo';
+      codigo.textContent = '♡ ' + c.code;
+      const selo = document.createElement('span');
+      selo.className = 'cliente-resumo ' + (c.active ? 'on' : 'off');
+      selo.textContent = c.active ? 'Ativo na loja' : 'Desativado';
+      const detalhe = document.createElement('span'); detalhe.className = 'cupom-detalhe';
+      detalhe.textContent = cupomDescricao(c);
+      const acoes = document.createElement('div'); acoes.className = 'prod-acoes';
+      const alternar = document.createElement('button'); alternar.type = 'button';
+      alternar.className = 'btn-alternar';
+      alternar.textContent = c.active ? 'Desativar' : 'Ativar';
+      alternar.addEventListener('click', async () => {
+        alternar.disabled = true;
+        try {
+          await api('/api/admin/products', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'coupon-toggle', code: c.code, active: !c.active }),
+          });
+          await carregarCupons();
+        } catch (e) {
+          $('cuponsStatus').textContent = erroAmigavel(e);
+          alternar.disabled = false;
+        }
+      });
+      const editar = document.createElement('button'); editar.type = 'button';
+      editar.className = 'btn-editar'; editar.textContent = 'Editar';
+      editar.addEventListener('click', () => {
+        $('cupomCodigo').value = c.code;
+        $('cupomTipo').value = c.type;
+        $('cupomValor').value = c.type === 'percent' ? String(c.value) : (c.value / 100).toFixed(2).replace('.', ',');
+        $('cupomValidade').value = c.expiresAt ? c.expiresAt.slice(0, 10) : '';
+        $('cupomLimite').value = c.maxUses || '';
+        $('cupomAtivo').checked = Boolean(c.active);
+        $('cupomFormStatus').textContent = 'Editando o cupom ' + c.code + ' — muda o que quiser e toca em Salvar cupom.';
+        $('cupomCodigo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      const excluir = document.createElement('button'); excluir.type = 'button';
+      excluir.className = 'btn-excluir'; excluir.textContent = 'Excluir';
+      excluir.addEventListener('click', async () => {
+        if (!window.confirm('Excluir o cupom ' + c.code + '? Ele para de funcionar na loja na hora.')) return;
+        excluir.disabled = true;
+        try {
+          await api('/api/admin/products', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'coupon-delete', code: c.code }),
+          });
+          await carregarCupons();
+        } catch (e) {
+          $('cuponsStatus').textContent = erroAmigavel(e);
+          excluir.disabled = false;
+        }
+      });
+      acoes.append(editar, alternar, excluir);
+      row.append(codigo, selo, detalhe, acoes);
+      caixa.append(row);
+    }
+  } catch (e) {
+    $('cuponsStatus').textContent = 'Não consegui carregar os cupons agora. Tenta de novo em instantes.';
+  }
+}
+$('cupomSalvar').addEventListener('click', async () => {
+  const botao = $('cupomSalvar');
+  const status = $('cupomFormStatus');
+  const tipo = $('cupomTipo').value;
+  const bruto = String($('cupomValor').value || '').trim().replace(/\./g, '').replace(',', '.');
+  const numero = Number(bruto);
+  const valor = tipo === 'percent' ? Math.round(numero) : Math.round(numero * 100);
+  const validade = $('cupomValidade').value;
+  const limiteBruto = String($('cupomLimite').value || '').trim();
+  botao.disabled = true;
+  status.textContent = 'Salvando cupom…';
+  try {
+    const dados = await api('/api/admin/products', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'coupon-save',
+        coupon: {
+          code: $('cupomCodigo').value,
+          type: tipo,
+          value: valor,
+          active: $('cupomAtivo').checked,
+          // Vale até o fim do dia escolhido, no horário de São Paulo.
+          expiresAt: validade ? validade + 'T23:59:59-03:00' : null,
+          maxUses: limiteBruto ? Number(limiteBruto) : null,
+        },
+      }),
+    });
+    status.textContent = dados.coupon.active
+      ? 'Cupom ' + dados.coupon.code + ' salvo e ativo na loja. ♡'
+      : 'Cupom ' + dados.coupon.code + ' salvo, mas desativado — ativa quando quiser usar.';
+    $('cupomCodigo').value = ''; $('cupomValor').value = '';
+    $('cupomValidade').value = ''; $('cupomLimite').value = '';
+    $('cupomAtivo').checked = true;
+    await carregarCupons();
+  } catch (e) {
+    status.textContent = erroAmigavel(e);
+  } finally {
+    botao.disabled = false;
+  }
+});
 
 function dataBR(iso) {
   const d = new Date(iso || '');
