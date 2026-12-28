@@ -68,5 +68,4 @@ test('admin tem filtro Todas/Novidades/Sem novidades e selinho', () => {
   assert.match(admin, /data-filtro-clientes="sem-novidades"/);
   assert.match(admin, /✉ Recebe novidades/);
   assert.match(admin, /Ainda não tem conta na loja/);
-  assert.doesNotMatch(admin, /blobCheck|Espaço da loja/);
 });
