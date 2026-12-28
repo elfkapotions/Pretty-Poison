@@ -67,19 +67,19 @@ test('cadastrar novo sem arquivo continua recusado', async () => {
       store, config,
       input: { ...base, action: 'create', id: 'audio-novo', name: 'Novo' },
     }),
-    /invalid_file_path/,
+    /product_file_missing/,
   );
 });
 
 test('admin: editar é inequívoco, arquivo atual visível e salvar alcançável no celular', () => {
   for (const trecho of [
-    'Editar áudio','Arquivo e capa atuais mantidos','Salvar alterações',"action:editingId?'update':'create'",
+    'Editar áudio','Arquivo e capa atuais mantidos','Salvar e publicar',"action:editingId?'update':'create'",
   ]) assert.ok(admin.includes(trecho), trecho);
   // Salvar fixo embaixo no celular, botões grandes de tocar.
   assert.ok(admin.includes('id="saveProduct"'));
   assert.ok(admin.includes('data-edit='));
   // Em edição, arquivo vazio não bloqueia: só bloqueia cadastro novo sem arquivo.
-  assert.ok(admin.includes('if(!editingId&&!file)'));
+  assert.ok(admin.includes('if(!editingId&&!file&&!rascunho)'));
   assert.ok(admin.includes('editingId=null'));
 });
 

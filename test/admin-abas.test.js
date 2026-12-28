@@ -49,7 +49,7 @@ test('editar sem reenviar arquivo mantém arquivo e capa; novo sem arquivo é re
   assert.equal(editado.cover.pathname, 'products/covers/a.jpg');
   await assert.rejects(
     upsertProduct({ store, config, input: { ...base, id: 'audio-novo', name: 'Novo' } }),
-    /invalid_file_path/,
+    /product_file_missing/,
   );
 });
 

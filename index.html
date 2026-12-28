@@ -5742,4 +5742,47 @@ html body #formulaView h2,html body #formulaView h3{
   letter-spacing:0!important;font-size-adjust:none!important;
 }
 </style>
+
+<style id="correcao-rolagem-detalhes">
+/* Correção 2026-12-28: rolagem do Ver detalhes e da sacola no celular.
+   Antes capa+título+abas+botões estouravam a tela, o texto encolhia
+   até virar pontinhos e o Fechar cortava embaixo, sem rolagem. */
+html body #modal .panel ol li::before,html body #cart .panel ol li::before{content:none!important}
+@media (max-width:899px){
+  html body #modal .box{
+    display:flex!important;flex-direction:column;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    scroll-behavior:smooth;
+  }
+  html body #modal .cover,html body #modal .mh,html body #modal .tabs,
+  html body #modal .panel,html body #modal .acts,html body #modal .fw{flex:none!important}
+  html body #modal .panel{
+    display:block!important;overflow:visible!important;
+    min-height:0!important;padding:2px 8px 4px!important;
+  }
+  html body #modal .panel>:first-child{margin-top:0!important}
+  html body #modal .panel>:last-child{margin-bottom:0!important}
+  html body #modal .panel p,html body #modal .panel li{flex:none}
+  html body #modal .mx{
+    position:fixed!important;top:max(22px,env(safe-area-inset-top))!important;
+    right:22px!important;z-index:6;
+  }
+  html body #modal .fw{margin-bottom:calc(4px + env(safe-area-inset-bottom,0px))!important}
+  /* sacola: Fechar sempre visível embaixo, o miolo rola */
+  html body #cart .box{display:flex!important;flex-direction:column;overflow:hidden!important}
+  html body #cart .mh{flex:none}
+  html body #cart #cartFull:not([hidden]){
+    flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    display:block!important;padding:2px 2px 10px;
+  }
+  html body #cart #cartEmpty:not([hidden]){flex:1 1 auto;min-height:0}
+  html body #cart .box>.stack{flex:none;margin-top:10px!important}
+  html body #cart #cartFull .panel .stack{
+    position:sticky;bottom:0;padding:12px 0 2px;margin-top:10px;
+    background:linear-gradient(180deg,rgba(255,249,251,0),rgba(255,249,251,.96) 35%);
+  }
+}
+</style>
 </html>

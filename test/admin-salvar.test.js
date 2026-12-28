@@ -23,9 +23,9 @@ test('nome longo de áudio (até 200 letras) salva; acima disso é recusado', ()
 });
 
 test('admin confere tudo antes de enviar e avisa em português o que faltou', () => {
-  assert.ok(admin.includes('Escolhe o arquivo do áudio para cadastrar.'));
+  assert.ok(admin.includes('Escolhe o arquivo do áudio para publicar, ou usa Salvar como rascunho.'));
   assert.ok(admin.includes('A capa precisa ter até 8 MB.'));
-  assert.ok(admin.includes('Áudio salvo na loja. ♡'));
+  assert.ok(admin.includes('Áudio publicado na vitrine. ♡'));
   assert.ok(admin.includes("$('#productActive').value==='true'"));
 });
 
