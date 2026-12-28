@@ -2471,4 +2471,27 @@ html{background:#fdf2f6}
 body{background:radial-gradient(45vmax 45vmax at 8% 6%,rgba(255,180,212,.20),transparent 62%),radial-gradient(40vmax 40vmax at 95% 22%,rgba(216,196,255,.16),transparent 62%),radial-gradient(45vmax 45vmax at 12% 78%,rgba(244,199,224,.17),transparent 62%),radial-gradient(45vmax 45vmax at 88% 92%,rgba(255,186,214,.18),transparent 62%),linear-gradient(180deg,#fff9fb,#fdeef4);background-attachment:fixed}
 :root{--onca-cor:linear-gradient(165deg,rgba(255,150,200,.24) 0%,rgba(240,150,205,.17) 55%,rgba(200,160,235,.15) 100%)}
 </style>
+<style id="oficial-previa-aprovada">
+/* Prévia aprovada levada ao oficial: quebra seca rosa pétala/quase branco,
+   sem degradê/roxo, botões padronizados, títulos retos, sem vão no fim. */
+html{background:#ffe5ec}
+html,body{overflow-x:clip}
+body{background:#fff9fb!important;background-image:none!important;min-height:100dvh;display:flex;flex-direction:column}
+:root{--onca-cor:linear-gradient(165deg,rgba(255,150,200,.20) 0%,rgba(244,160,200,.14) 55%,rgba(238,150,190,.12) 100%)}
+.wrap{flex:1 0 auto;width:100%}
+body>footer,.wrap+footer{margin-top:auto}
+h1,h2,.lib-h1{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:normal!important;font-weight:600!important}
+html body .btn,html body button.btn,html body .acct-btn,html body .acct-out{
+  min-height:52px!important;height:auto;padding:0 22px!important;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:600!important;border-width:1.5px!important;border-radius:999px!important;
+  box-shadow:none!important;text-shadow:none!important;filter:none!important}
+html body .btn.block{width:100%}
+html body .pp-payopt{min-height:52px!important;border-width:1.5px!important;box-shadow:none!important}
+html body .chip,html body .tab{min-height:38px!important;height:38px!important;box-shadow:none!important}
+.glass,.card,section{box-shadow:none!important}
+
+/* títulos Playfair itálica uniforme */
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:500!important}
+</style>
 </html>
