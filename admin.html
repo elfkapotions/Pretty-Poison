@@ -1044,7 +1044,8 @@ async function carregarClientes() {
     }
     aplicarBuscaClientes();
   } catch (e) {
-    $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.';
+    $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.'
+      + (e?.data?.error ? ' (código: ' + e.data.error + (e.data.cause ? ' / ' + e.data.cause : '') + ')' : '');
   }
 }
 
@@ -1588,7 +1589,8 @@ document.getElementById('blobCheck')?.addEventListener('click', async () => {
       status.textContent = 'Pronto! Liberou ' + fmtMB(r.liberadoBytes) + ' (' + r.apagados.length + ' arquivos de lixo).';
       box.innerHTML = '';
     });
-  } catch (e) { status.textContent = 'Não consegui conferir agora. Tenta de novo daqui a pouco.'; }
+  } catch (e) { status.textContent = 'Não consegui conferir agora. Tenta de novo daqui a pouco.'
+      + (e?.data?.error ? ' (código: ' + e.data.error + (e.data.cause ? ' / ' + e.data.cause : '') + ')' : ''); }
 });
 </script>
 <style id="admin-organizado">

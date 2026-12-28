@@ -3,22 +3,43 @@ import assert from 'node:assert/strict';
 import { BlobStore, MemoryStore } from '../lib/store.js';
 import { blobInventory, configFromEnv } from '../lib/domain.js';
 
-test('listagem do Blob tenta de novo em falha passageira', async () => {
+test('listagem do Blob não repete chamada que falhou (não amplifica limite)', async () => {
   const store = new BlobStore({ token: 'teste' });
   let chamadas = 0;
   store.sdk = {
     list: async () => {
       chamadas += 1;
-      if (chamadas < 3) throw new Error('BlobServiceRateLimited');
+      const erro = new Error('rate limited');
+      erro.name = 'BlobServiceRateLimited';
+      throw erro;
+    },
+  };
+  await assert.rejects(() => store.listJsonPaths('system/accounts/'), (e) => {
+    assert.equal(e.code, 'blob_list_failed');
+    assert.equal(e.causeName, 'BlobServiceRateLimited');
+    return true;
+  });
+  assert.equal(chamadas, 1);
+});
+
+test('listagem do Blob reaproveita cache de 60s e passa storeId', async () => {
+  const store = new BlobStore({ token: 'teste', storeId: 'store_x' });
+  let chamadas = 0;
+  let opcoes;
+  store.sdk = {
+    list: async (opts) => {
+      chamadas += 1;
+      opcoes = opts;
       return {
         blobs: [{ pathname: 'system/accounts/a.json', size: 10, uploadedAt: null }],
         hasMore: false, cursor: undefined,
       };
     },
   };
-  const paths = await store.listJsonPaths('system/accounts/');
-  assert.deepEqual(paths, ['system/accounts/a.json']);
-  assert.equal(chamadas, 3);
+  assert.deepEqual(await store.listJsonPaths('system/accounts/'), ['system/accounts/a.json']);
+  assert.deepEqual(await store.listJsonPaths('system/accounts/'), ['system/accounts/a.json']);
+  assert.equal(chamadas, 1);
+  assert.equal(opcoes.storeId, 'store_x');
 });
 
 test('inventário usa uma listagem só (pedidos saem da mesma lista)', async () => {
