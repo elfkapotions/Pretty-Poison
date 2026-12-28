@@ -184,15 +184,6 @@ html body .wrap .lib-title::before{
 .busca-cliente input{width:100%;box-sizing:border-box;padding:12px 16px 12px 42px;border:1.5px solid #f3d3e0;border-radius:999px;background:#fffafd;color:#3a2430;font-size:.95rem;outline:none}
 .busca-cliente input:focus{border-color:#d97ba6;background:#fff;box-shadow:0 0 0 3px rgba(217,123,166,.15)}
 .busca-cliente .lupa{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#d97ba6;font-size:1rem;pointer-events:none}
-.clientes-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.filtro-cliente{padding:8px 16px;border:1.5px solid #e8c4d4;border-radius:999px;background:#fff7fa;color:#7a1e3c;font:600 .84rem Poppins,sans-serif;cursor:pointer}
-.filtro-cliente:hover{background:#fff0f6}
-.filtro-cliente[aria-pressed="true"]{background:#262326;color:#fff;border-color:#262326;box-shadow:0 3px 0 #e48fb1}
-.cliente-selinhos{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.cliente-selinhos .cliente-resumo{margin-top:0}
-.cliente-novidades{align-self:flex-start;padding:3px 12px;border-radius:999px;font:600 .76rem Poppins,sans-serif}
-.cliente-novidades.on{background:#ffe3ee;color:#a83770}
-.cliente-novidades.off{background:#efe7ea;color:#8a7280}
 #vendasStatus{color:#a83770;font-weight:600}
 .vendas-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
 .venda-card{padding:16px 14px;border:1.5px solid #f3d3e0;border-radius:18px;background:linear-gradient(180deg,#fff7fa,#fff);box-shadow:0 2px 10px rgba(217,123,166,.08);text-align:center}
@@ -305,23 +296,11 @@ html body .wrap .lib-title::before{
       <p id="listStatus" role="status"></p>
       <div id="products"></div>
       <button class="btn" id="newProduct" type="button">+ Cadastrar novo áudio</button>
-      <div id="blobBox" style="margin-top:28px">
-        <h3>Espaço da loja (Blob)</h3>
-        <p class="muted">Veja o que está pesando e esvazie só o lixo: cópias antigas e arquivos que nenhum áudio nem compra usa. Seus áudios, capas, clientes e pedidos ficam intactos ♡</p>
-        <button class="btn" id="blobCheck" type="button">Ver o que está pesando</button>
-        <p id="blobStatus" role="status"></p>
-        <div id="blobResult"></div>
-      </div>
     </div>
     <div id="tabClientes" role="tabpanel" aria-labelledby="tabBtnClientes" hidden>
       <h2>Clientes</h2>
-      <p class="muted">Quem confia no seu trabalho, com as compras de cada pessoa ♡ Você também pode adicionar um áudio à conta de uma cliente, sem cobrança. No selinho de cada uma você vê quem recebe novidades por e-mail e quem não recebe.</p>
+      <p class="muted">Quem confia no seu trabalho, com as compras de cada pessoa ♡ Você também pode adicionar um áudio à conta de uma cliente, sem cobrança.</p>
       <div class="busca-cliente"><span class="lupa" aria-hidden="true">♡</span><input id="buscaCliente" type="search" placeholder="Buscar cliente por nome ou e-mail…" aria-label="Buscar cliente por nome ou e-mail" autocomplete="off"></div>
-      <div class="clientes-filtros" role="group" aria-label="Filtrar clientes por novidades">
-        <button type="button" class="filtro-cliente" data-filtro-clientes="todas" aria-pressed="true">Todas</button>
-        <button type="button" class="filtro-cliente" data-filtro-clientes="novidades" aria-pressed="false">♡ Novidades</button>
-        <button type="button" class="filtro-cliente" data-filtro-clientes="sem-novidades" aria-pressed="false">Sem novidades</button>
-      </div>
       <p id="clientesStatus" role="status"></p>
       <div id="clientes"></div>
     </div>
@@ -570,42 +549,24 @@ $('tabBtnClientes').addEventListener('click', () => mostrarAba('clientes'));
 $('tabBtnVendas').addEventListener('click', () => mostrarAba('vendas'));
 $('tabBtnCupons').addEventListener('click', () => mostrarAba('cupons'));
 
-// Busca + filtro de novidades na aba Clientes: Todas mostra quem tem
-// conta; ♡ Novidades mostra só quem se inscreveu (com ou sem conta);
-// Sem novidades mostra quem tem conta e não se inscreveu.
-let filtroClientes = 'todas';
+// Busca de cliente: filtra por nome ou e-mail enquanto digita.
 function aplicarBuscaClientes() {
   const termo = String($('buscaCliente').value || '').trim().toLowerCase();
   let visiveis = 0;
   document.querySelectorAll('#clientes .cliente-row').forEach((row) => {
-    const doFiltro = filtroClientes === 'todas'
-      ? row.dataset.semConta !== '1'
-      : filtroClientes === 'novidades'
-        ? row.dataset.novidades === 'sim'
-        : row.dataset.novidades === 'nao';
-    const mostra = doFiltro && (!termo || (row.dataset.busca || '').includes(termo));
+    const mostra = !termo || (row.dataset.busca || '').includes(termo);
     row.hidden = !mostra;
     if (mostra) visiveis += 1;
   });
-  const status = $('clientesStatus');
-  if (termo) {
-    status.textContent = visiveis === 0
-      ? 'Nenhuma pessoa encontrada para “' + termo + '”.'
-      : visiveis === 1 ? '1 pessoa encontrada.' : visiveis + ' pessoas encontradas.';
-  } else if (status.dataset[filtroClientes]) {
-    status.textContent = status.dataset[filtroClientes];
+  if (!termo && $('clientesStatus').dataset.padrao) {
+    $('clientesStatus').textContent = $('clientesStatus').dataset.padrao;
+  } else if (termo) {
+    $('clientesStatus').textContent = visiveis === 0
+      ? 'Nenhuma cliente encontrada para “' + termo + '”.'
+      : visiveis === 1 ? '1 cliente encontrada.' : visiveis + ' clientes encontradas.';
   }
 }
 $('buscaCliente').addEventListener('input', aplicarBuscaClientes);
-document.querySelectorAll('[data-filtro-clientes]').forEach((botao) => {
-  botao.addEventListener('click', () => {
-    filtroClientes = botao.dataset.filtroClientes;
-    document.querySelectorAll('[data-filtro-clientes]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b === botao));
-    });
-    aplicarBuscaClientes();
-  });
-});
 
 // Resumo de vendas: hoje, semana, mês e o áudio que mais vende.
 async function carregarVendas() {
@@ -937,33 +898,21 @@ async function carregarClientes() {
   const caixa = $('clientes');
   $('clientesStatus').textContent = 'Carregando clientes…';
   try {
-    const dados = await api('/api/admin/products?action=customers');
-    const todas = dados.customers || [];
-    const inscritas = dados.newsletterSubscribers || [];
+    const { customers: todas } = await api('/api/admin/products?action=customers');
     const customers = todas.filter((c) => !c.hidden);
     const ocultas = todas.filter((c) => c.hidden);
-    const emailsComConta = new Set(todas.map((c) => String(c.email || '').toLowerCase()));
-    const semConta = inscritas.filter((p) => !emailsComConta.has(String(p.email || '').toLowerCase()));
-    const comNovidades = customers.filter((c) => c.newsletterSubscribed).length + semConta.length;
-    const semNovidades = customers.filter((c) => !c.newsletterSubscribed).length;
     caixa.innerHTML = '';
-    $('clientesStatus').dataset.todas = customers.length === 0
-      ? 'Nenhuma cliente no histórico.'
-      : customers.length === 1 ? '1 cliente com conta.' : customers.length + ' clientes com conta.';
-    $('clientesStatus').dataset.novidades = comNovidades === 0
-      ? 'Ninguém se inscreveu nas novidades pelo site ainda. ♡'
-      : comNovidades === 1 ? '1 pessoa recebe novidades ♡' : comNovidades + ' pessoas recebem novidades ♡';
-    $('clientesStatus').dataset['sem-novidades'] = semNovidades === 0
-      ? 'Todo mundo com conta recebe novidades. ♡'
-      : semNovidades === 1 ? '1 cliente não recebe novidades.' : semNovidades + ' clientes não recebem novidades.';
-    if (!todas.length && !semConta.length) {
+    if (!todas.length) {
       $('clientesStatus').textContent = 'Nenhuma cliente com conta ainda.';
       return;
     }
+    $('clientesStatus').textContent = customers.length === 0
+      ? 'Nenhuma cliente no histórico.'
+      : customers.length === 1 ? '1 cliente com conta.' : customers.length + ' clientes com conta.';
+    $('clientesStatus').dataset.padrao = $('clientesStatus').textContent;
     for (const c of [...customers, ...(mostrarOcultas ? ocultas : [])]) {
       const row = document.createElement('div'); row.className = 'cliente-row';
       row.dataset.busca = ((c.name || '') + ' ' + c.email).toLowerCase();
-      row.dataset.novidades = c.newsletterSubscribed ? 'sim' : 'nao';
       const nome = document.createElement('span'); nome.className = 'cliente-nome';
       nome.textContent = c.name || '(sem nome)';
       const email = document.createElement('span'); email.className = 'cliente-email';
@@ -972,12 +921,7 @@ async function carregarClientes() {
       const resumo = document.createElement('span');
       resumo.className = 'cliente-resumo ' + (totalAudios ? 'on' : 'off');
       resumo.textContent = totalAudios === 0 ? 'Nenhum áudio comprado' : totalAudios === 1 ? '1 áudio comprado' : totalAudios + ' áudios comprados';
-      const selinho = document.createElement('span');
-      selinho.className = 'cliente-novidades ' + (c.newsletterSubscribed ? 'on' : 'off');
-      selinho.textContent = c.newsletterSubscribed ? '✉ Recebe novidades' : 'Sem novidades';
-      const selinhos = document.createElement('div'); selinhos.className = 'cliente-selinhos';
-      selinhos.append(resumo, selinho);
-      row.append(nome, email, selinhos);
+      row.append(nome, email, resumo);
       if (!c.purchases.length) {
         const sem = document.createElement('span'); sem.className = 'cliente-sem';
         sem.textContent = 'Ainda não comprou.';
@@ -1011,25 +955,6 @@ async function carregarClientes() {
       row.append(acoesCliente);
       caixa.append(row);
     }
-    for (const pessoa of semConta) {
-      const row = document.createElement('div'); row.className = 'cliente-row';
-      row.dataset.busca = ((pessoa.name || '') + ' ' + (pessoa.email || '')).toLowerCase();
-      row.dataset.novidades = 'sim';
-      row.dataset.semConta = '1';
-      const nome = document.createElement('span'); nome.className = 'cliente-nome';
-      nome.textContent = pessoa.name || '(sem nome)';
-      const email = document.createElement('span'); email.className = 'cliente-email';
-      email.textContent = pessoa.email + (pessoa.createdAt ? ' · inscrição em ' + dataBR(pessoa.createdAt) : '');
-      const selinho = document.createElement('span');
-      selinho.className = 'cliente-novidades on';
-      selinho.textContent = '✉ Recebe novidades';
-      const selinhos = document.createElement('div'); selinhos.className = 'cliente-selinhos';
-      selinhos.append(selinho);
-      const sem = document.createElement('span'); sem.className = 'cliente-sem';
-      sem.textContent = 'Ainda não tem conta na loja.';
-      row.append(nome, email, selinhos, sem);
-      caixa.append(row);
-    }
     if (ocultas.length) {
       const alternar = document.createElement('button');
       alternar.type = 'button'; alternar.className = 'cliente-remove';
@@ -1044,8 +969,7 @@ async function carregarClientes() {
     }
     aplicarBuscaClientes();
   } catch (e) {
-    $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.'
-      + (e?.data?.error ? ' (código: ' + e.data.error + (e.data.cause ? ' / ' + e.data.cause : '') + ')' : '');
+    $('clientesStatus').textContent = 'Não consegui carregar as clientes agora. Tenta de novo em instantes.';
   }
 }
 
@@ -1564,34 +1488,6 @@ $('save').addEventListener('click', async () => {
   menu.querySelectorAll('.admin-tabs button').forEach(function(b){b.addEventListener('click',function(){atual.textContent=b.textContent.trim();menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');});});
   document.addEventListener('click',function(e){if(!menu.contains(e.target)){menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');}});
 })();
-
-const fmtMB = (b) => (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
-document.getElementById('blobCheck')?.addEventListener('click', async () => {
-  const status = document.getElementById('blobStatus');
-  const box = document.getElementById('blobResult');
-  status.textContent = 'Conferindo o espaço…';
-  box.innerHTML = '';
-  try {
-    const { inventario } = await api('/api/admin/products?action=blob-inventory');
-    const linha = (i) => '<li>' + fmtMB(i.sizeBytes) + ' — ' + i.pathname.split('/').pop() + '</li>';
-    status.textContent = 'Total guardado: ' + fmtMB(inventario.totalBytes) + ' em ' + inventario.totalArquivos + ' arquivos.';
-    box.innerHTML =
-      '<p><strong>Em uso (não mexe):</strong></p><ul>' + inventario.emUso.map(linha).join('') + '</ul>' +
-      '<p>Dados da loja (contas, pedidos, cupons): ' + fmtMB(inventario.dadosBytes) + '</p>' +
-      (inventario.orfaos.length
-        ? '<p><strong>Lixo sem uso: ' + fmtMB(inventario.orfaosBytes) + '</strong></p><ul>' + inventario.orfaos.map(linha).join('') + '</ul>' +
-          '<button class="btn" id="blobClean" type="button">Esvaziar o lixo (' + fmtMB(inventario.orfaosBytes) + ')</button>'
-        : '<p>Nenhum lixo sem uso. Está tudo limpinho ♡</p>');
-    document.getElementById('blobClean')?.addEventListener('click', async () => {
-      if (!confirm('Esvaziar só o lixo sem uso? Seus áudios, capas, clientes e pedidos ficam intactos.')) return;
-      status.textContent = 'Esvaziando…';
-      const r = await api('/api/admin/products', { method: 'POST', body: JSON.stringify({ action: 'blob-cleanup' }) });
-      status.textContent = 'Pronto! Liberou ' + fmtMB(r.liberadoBytes) + ' (' + r.apagados.length + ' arquivos de lixo).';
-      box.innerHTML = '';
-    });
-  } catch (e) { status.textContent = 'Não consegui conferir agora. Tenta de novo daqui a pouco.'
-      + (e?.data?.error ? ' (código: ' + e.data.error + (e.data.cause ? ' / ' + e.data.cause : '') + ')' : ''); }
-});
 </script>
 <style id="admin-organizado">
 html body{--vinho:#7a1e3c;--rosa:#b43f78;--linha:#f0d0de;--tinta:#2b2226;background:#fbf1f5!important;color:var(--tinta);overflow-x:hidden}
