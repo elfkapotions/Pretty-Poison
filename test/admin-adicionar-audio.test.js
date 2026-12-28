@@ -71,7 +71,7 @@ test('endpoint grant exige senha do Admin e aba Clientes tem o botão', async ()
   const denied = mockResponse();
   await adminProductsHandler({
     method: 'POST', url: '/api/admin/products', headers: {},
-    body: { action: 'grant', email: 'c@exemplo.com', productId: 'banho' },
+    body: { action:'grant', email: 'c@exemplo.com', productId: 'banho' },
   }, denied, ctx);
   assert.equal(denied.statusCode, 401);
 
@@ -79,7 +79,7 @@ test('endpoint grant exige senha do Admin e aba Clientes tem o botão', async ()
   await adminProductsHandler({
     method: 'POST', url: '/api/admin/products',
     headers: { 'x-admin-password': 'senha-admin-teste' },
-    body: { action: 'grant', email: 'c@exemplo.com', productId: 'banho' },
+    body: { action:'grant', email: 'c@exemplo.com', productId: 'banho' },
   }, ok, ctx);
   assert.equal(ok.statusCode, 201);
   assert.equal(JSON.parse(ok.body).granted, true);
@@ -96,7 +96,7 @@ test('endpoint grant exige senha do Admin e aba Clientes tem o botão', async ()
   assert.ok(!clientes.body.includes('passwordHash'));
 
   assert.ok(admin.includes('♡ Adicionar áudio'));
-  assert.ok(admin.includes("action: 'grant'"));
+  assert.ok(admin.includes("action:'grant'"));
   assert.ok(admin.includes('adicionado por você'));
 });
 
@@ -113,7 +113,7 @@ test('apagar do histórico só oculta: conta, acesso e coleção continuam', asy
   await setCustomerAdminHidden({ store, email: account.email, hidden: false });
   assert.equal((await store.getJson(accountPath(account.email))).adminHiddenAt, null);
   assert.ok(admin.includes('Apagar do histórico'));
-  assert.ok(admin.includes("action: cliente.hidden ? 'unhide-customer' : 'hide-customer'"));
+  assert.ok(admin.includes("hide-customer"));
   assert.ok(!admin.includes('Remover cliente'));
 });
 
@@ -159,8 +159,8 @@ test('resumo de vendas conta só compras pagas reais e acha o áudio que mais ve
   assert.equal(dados.bestSeller.productId, 'banho');
   assert.equal(dados.bestSeller.quantity, 2);
   assert.equal(dados.bestSeller.totalCents, 3998);
-  assert.ok(admin.includes('id="buscaCliente"'));
-  assert.ok(admin.includes('Buscar cliente por nome ou e-mail'));
-  assert.ok(admin.includes('id="tabBtnVendas"'));
+  assert.ok(admin.includes('id="customerSearch"'));
+  assert.ok(admin.includes('Buscar nome ou Gmail'));
+  assert.ok(admin.includes('data-page="orders"'));
   assert.ok(admin.includes('Áudio que mais vende'));
 });

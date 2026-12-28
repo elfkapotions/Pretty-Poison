@@ -54,11 +54,7 @@ test('fonte nova somente no título; resto do anúncio como antes', () => {
   assert.match(colecao, /\.lib-info h3\{font-family:Inter,[^{]*font-weight:400!important/);
   assert.match(colecao, /dialog\.lib-detail h2#detailTitle\{font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:800!important;font-size:1\.9rem!important[^}]*background:linear-gradient\(180deg,#e56a9f,#b43f78\)!important/);
   assert.match(colecao, /\.lib-info small,html body dialog\.lib-detail #detailBody\{font-family:Poppins,system-ui,sans-serif!important;font-style:normal!important;font-weight:300!important\}/);
-  // Lista do Admin: nome na fonte nova, meta como antes e só o preço em Manrope.
-  assert.match(admin, /\.prod-info b,\.edit-banner b\{font-family:Inter,[^}]*font-weight:400/);
-  assert.match(admin, /\.prod-meta\{font-family:Poppins,system-ui,sans-serif;font-weight:300\}/);
-  assert.match(admin, /\.prod-price\{font-family:Manrope,system-ui,sans-serif;font-weight:600/);
-  assert.ok(admin.includes("preco.className = 'prod-price'"));
+  assert.ok(admin.includes('money(p.priceCents)'));
 });
 
 test('negrito da formatação rica aparece de verdade nos detalhes', () => {

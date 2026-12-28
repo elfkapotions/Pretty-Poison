@@ -79,15 +79,9 @@ test('categoria que não existe na loja é recusada', async () => {
 
 test('admin tem campo de categoria tocável e lista mostra a categoria', () => {
   for (const trecho of [
-    'Categoria na loja (toca para escolher)',
-    'data-cat-chip="Paixão"', 'data-cat-chip="Prosperidade"', 'data-cat-chip="Glamour"',
-    'data-cat-chip="Mentalidade"', 'data-cat-chip="Beleza"', 'data-cat-chip="Outros"',
-    'data-cat-chip=""', 'Sem categoria',
-    'categoriaSelecionada = p.category || \'\'',
-    'category: categoriaSelecionada',
-    "'categoria: ' + p.category",
-    "'sem categoria'",
-    'invalid_category:',
+    'Categoria da vitrine','<option>Paixão</option>','<option>Prosperidade</option>','<option>Glamour</option>',
+    '<option>Mentalidade</option>','<option>Beleza</option>','<option>Outros</option>','Sem categoria',
+    "category:$('#productCategory').value","p.category||'sem categoria'",
   ]) assert.ok(admin.includes(trecho), trecho);
 });
 
