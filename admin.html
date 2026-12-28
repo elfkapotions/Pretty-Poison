@@ -171,7 +171,21 @@ let state={products:null,customers:null,subs:null,coupons:null,sales:null,trash:
 let filtro='todas',showHidden=false,editingId=null,modalSaveFn=null,pageAtual='dashboard',historico=[];
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
 async function api(path,options={}){const r=await fetch(path,{credentials:'same-origin',headers:{'content-type':'application/json'},...options});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'erro');e.data=d;e.status=r.status;throw e}return d}
-function erro(e){return ({customer_not_found:'Não achei uma conta com esse e-mail na loja.',already_owned:'Ela já tem esse áudio na coleção. ♡',product_not_found:'Não achei esse áudio.',invalid_coupon_code:'Código do cupom inválido (letras e números, sem espaço).',invalid_coupon_value:'Valor do desconto inválido.',invalid_email:'E-mail inválido.',invalid_name:'Nome inválido.',consent_required:'Confirma que a pessoa autorizou receber novidades.',product_has_purchases:'Esse áudio já foi comprado.',draft_missing_price:'Para publicar, coloca o preço do áudio primeiro (Editar).',draft_missing_file:'Para publicar, escolhe o arquivo do áudio primeiro (Editar).',product_file_missing:'Escolhe o arquivo do áudio para publicar.',preco_invalido:'Coloca o título e o preço para publicar. Para guardar incompleto, usa Salvar como rascunho.',invalid_price:'Preço inválido.'}[e.message]||'Não consegui agora ('+(e.message||'erro')+'). Tenta de novo em instantes.')}
+function erro(e){return ({customer_not_found:'Não achei uma conta com esse e-mail na loja.',already_owned:'Ela já tem esse áudio na coleção. ♡',product_not_found:'Não achei esse áudio na loja. O que você preencheu continua aqui: salva de novo para cadastrar, ou usa Salvar como rascunho.',invalid_coupon_code:'Código do cupom inválido (letras e números, sem espaço).',invalid_coupon_value:'Valor do desconto inválido.',invalid_email:'E-mail inválido.',invalid_name:'O título precisa ter pelo menos 2 letras e no máximo 200. O que você preencheu continua aqui.',consent_required:'Confirma que a pessoa autorizou receber novidades.',product_has_purchases:'Esse áudio já foi comprado.',draft_missing_price:'Para publicar, coloca o preço do áudio primeiro (Editar).',draft_missing_file:'Para publicar, escolhe o arquivo do áudio primeiro (Editar).',product_file_missing:'Escolhe o arquivo do áudio para publicar.',preco_invalido:'Coloca o título e o preço para publicar. Para guardar incompleto, usa Salvar como rascunho.',invalid_price:'Preço inválido.',
+product_name_exists:'Já existe um áudio com esse nome na loja. O que você preencheu continua aqui: salva de novo para atualizar o áudio que já existe, ou muda o título para cadastrar outro.',
+product_already_exists:'Esse áudio já está cadastrado. O que você preencheu continua aqui.',
+invalid_product_id:'Não consegui identificar esse áudio. O que você preencheu continua aqui.',
+invalid_category:'Escolhe uma categoria da lista.',
+invalid_file_path:'Não consegui guardar o arquivo escolhido. Escolhe o arquivo de novo e salva outra vez — o resto continua preenchido.',
+invalid_file_type:'Esse tipo de arquivo não serve. Usa MP4, MOV, MP3, M4A ou WAV.',
+invalid_file_size:'O arquivo é grande demais para guardar.',
+product_file_not_found:'O arquivo escolhido não chegou na loja. Escolhe o arquivo de novo e salva outra vez — o resto continua preenchido.',
+invalid_cover_path:'Não consegui guardar a capa escolhida. Escolhe a capa de novo e salva outra vez — o resto continua preenchido.',
+invalid_cover_type:'Essa capa não serve. Usa JPG, PNG ou WEBP.',
+invalid_cover_size:'A capa precisa ter até 8 MB.',
+product_cover_not_found:'A capa escolhida não chegou na loja. Escolhe a capa de novo e salva outra vez — o resto continua preenchido.',
+tipo_de_arquivo_nao_suportado:'Esse tipo de arquivo não serve. Usa MP4, MOV, MP3, M4A ou WAV para o áudio e JPG, PNG ou WEBP para a capa.',
+custom_product_not_allowed:'Esse item não é um áudio de pronta entrega.'}[e.message]||'Não consegui agora ('+(e.message||'erro')+'). Tenta de novo em instantes.')}
 const titles={dashboard:'Visão geral',orders:'Pedidos',catalog:'Cadastrar áudios',customers:'Clientes e contas',subscribers:'Novidades por e-mail',coupons:'Cupons de desconto',trash:'Lixeira',settings:'Configurações e dados'};
 async function go(page,voltando=false){if(!voltando&&page!==pageAtual)historico.push(pageAtual);pageAtual=page;$('#backBtn').classList.toggle('show',page!=='dashboard');$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page]||'Admin';$('#sidebar').classList.remove('open');window.scrollTo(0,0);
  try{ if(page==='dashboard')await loadDashboard(); if(page==='orders'){await loadCustomers();renderOrders()} if(page==='catalog')await loadProducts(); if(page==='customers'){await loadCustomers();renderCustomers()} if(page==='subscribers'){await loadCustomers();renderSubs()} if(page==='coupons')await loadCoupons(); }catch(e){toast(erro(e))} }
@@ -298,7 +312,15 @@ $('#productForm').addEventListener('submit',async e=>{e.preventDefault();const b
    priceCents,category:$('#productCategory').value,duration:$('#productDuration').value.trim(),format:$('#productFormat').value.trim(),active:$('#productActive').value==='true',
    ...(arquivo?{file:arquivo}:{}),...(cover?{cover}:{})})});
   await loadProducts(true);resetProduct();toast(rascunho?'Rascunho salvo, oculto da vitrine. Publica quando quiser. ♡':'Áudio publicado na vitrine. ♡');
- }catch(err){$('#productStatus').textContent=erro(err)}finally{b.disabled=false}});
+ }catch(err){
+   if(err.message==='product_name_exists'){
+     const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+     const existente=(state.products||[]).find(p=>norm(p.name)===norm($('#productName').value));
+     if(existente){editingId=existente.id;$('#productFormTitle').textContent='Editar áudio';$('#saveProduct').textContent='Salvar e publicar'}
+   }
+   if(err.message==='product_not_found'&&editingId){editingId=null;$('#productFormTitle').textContent='Adicionar áudio à vitrine'}
+   $('#productStatus').textContent=erro(err);
+  }finally{b.disabled=false}});
 $('#checkTrash').onclick=async()=>{$('#trashStatus').textContent='Conferindo o espaço…';try{const {inventario}=await api('/api/admin/products?action=blob-inventory');state.trash=inventario;
   const linha=i=>`<li>${fmtMB(i.sizeBytes)} — ${esc(i.pathname.split('/').pop())}</li>`;
   $('#trashStatus').textContent='Total guardado: '+fmtMB(inventario.totalBytes)+' em '+inventario.totalArquivos+' arquivos.';

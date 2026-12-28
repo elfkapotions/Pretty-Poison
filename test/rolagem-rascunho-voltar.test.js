@@ -59,7 +59,7 @@ test('admin tem Voltar, descartar sem salvar e rascunho claros', () => {
   for (const trecho of ['id="backBtn"', '← Voltar', 'id="discardProduct"',
     '← Voltar sem salvar', 'id="saveDraft"', 'Salvar como rascunho',
     'Rascunho — oculto da vitrine', 'Publicar na vitrine',
-    "if(b.classList.contains('add'))resetProduct()"]) {
+    "if(b.classList.contains('add'))resetProduct()",'Já existe um áudio com esse nome na loja','O que você preencheu continua aqui']) {
     assert.ok(admin.includes(trecho), trecho);
   }
 });
