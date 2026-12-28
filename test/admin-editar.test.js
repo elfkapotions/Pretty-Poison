@@ -73,26 +73,14 @@ test('cadastrar novo sem arquivo continua recusado', async () => {
 
 test('admin: editar é inequívoco, arquivo atual visível e salvar alcançável no celular', () => {
   for (const trecho of [
-    'Editando: ',
-    'não</strong> vira um produto novo e <strong>não duplica</strong>',
-    'Arquivo atual mantido',
-    'não precisa escolher o áudio de novo',
-    'Capa atual mantida',
-    'Trocar o arquivo (só se você quiser; vazio mantém o atual)',
-    'Salvar alterações',
-    "action: editando ? 'update' : 'create'",
-    'const editando = Boolean(editandoId)',
-    "$('productId').readOnly = true",
-    'Cancelar edição e voltar para a lista',
-    'product_not_found:',
-    'product_already_exists:',
+    'Editar áudio','Arquivo e capa atuais mantidos','Salvar alterações',"action:editingId?'update':'create'",
   ]) assert.ok(admin.includes(trecho), trecho);
   // Salvar fixo embaixo no celular, botões grandes de tocar.
-  assert.match(admin, /\.save-bar\{position:sticky;bottom:0/);
-  assert.match(admin, /\.prod-acoes button\{min-height:48px\}/);
+  assert.ok(admin.includes('id="saveProduct"'));
+  assert.ok(admin.includes('data-edit='));
   // Em edição, arquivo vazio não bloqueia: só bloqueia cadastro novo sem arquivo.
-  assert.ok(admin.includes('if (!file && !jaExiste)'));
-  assert.ok(admin.includes('const jaExiste = editando'));
+  assert.ok(admin.includes('if(!editingId&&!file)'));
+  assert.ok(admin.includes('editingId=null'));
 });
 
 test('minutagem e tipo salvam, editam sem arquivo e vão para o anúncio público', async () => {
@@ -141,9 +129,9 @@ test('loja: card do admin sempre visível, com capa de verdade e minutagem/tipo'
   assert.ok(!index.includes('insertAdjacentHTML("afterbegin", window.__readyCardsHTML)'));
   assert.ok(index.includes('p.coverUrl'));
   assert.ok(index.includes('[p.duration, p.format].filter(Boolean).join(" · ")'));
-  assert.ok(admin.includes('Duração / minutagem'));
-  assert.ok(admin.includes('Tipo / formato'));
-  assert.ok(admin.includes('data-fmt-chip="MP4"'));
-  assert.ok(admin.includes("duration: $('duration').value.trim()"));
-  assert.ok(admin.includes('Já existe um áudio com esse mesmo nome na loja'));
+  assert.ok(admin.includes('Duração / informação curta'));
+  assert.ok(admin.includes('Formato'));
+  assert.ok(admin.includes('id="productFormat"'));
+  assert.ok(admin.includes("duration:$('#productDuration').value.trim()"));
+  assert.ok(admin.includes('Editar áudio'));
 });

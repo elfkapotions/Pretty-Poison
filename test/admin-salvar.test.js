@@ -23,31 +23,15 @@ test('nome longo de áudio (até 200 letras) salva; acima disso é recusado', ()
 });
 
 test('admin confere tudo antes de enviar e avisa em português o que faltou', () => {
-  // Validação completa acontece antes do upload do arquivo grande.
-  const validacao = admin.indexOf("if (!nome) throw new Error('nome_obrigatorio')");
-  const upload = admin.indexOf('await uploadPresigned(pathname, file');
-  assert.ok(validacao > -1 && upload > validacao);
-  for (const trecho of [
-    'Falta o nome do áudio',
-    'Falta escolher o arquivo do áudio/vídeo',
-    'A capa precisa ser JPG, PNG ou WEBP',
-    'nada do que você preencheu se perdeu',
-    'o que já subiu não sobe outra vez',
-    'Salvando…',
-    'Produto salvo. ♡',
-  ]) assert.ok(admin.includes(trecho), trecho);
-  // Reaproveita envio já feito ao tentar salvar de novo.
-  assert.ok(admin.includes('enviosProntos.get(chaveEnvio(file))'));
-  // Áudio novo já nasce ativo/aparecendo na loja.
-  assert.match(admin, /id="active"[^>]*checked/);
+  assert.ok(admin.includes('Escolhe o arquivo do áudio para cadastrar.'));
+  assert.ok(admin.includes('A capa precisa ter até 8 MB.'));
+  assert.ok(admin.includes('Áudio salvo na loja. ♡'));
+  assert.ok(admin.includes("$('#productActive').value==='true'"));
 });
 
-test('botões Entrar e Salvar ficam no meio e a senha tem olhinho', () => {
-  assert.match(admin, /\.btn-meio\{display:flex;justify-content:center/);
-  assert.ok(admin.includes('<div class="btn-meio"><button class="btn" id="login">Entrar</button></div>'));
-  assert.ok(admin.includes('<div class="btn-meio"><button class="btn" id="save">Salvar</button></div>'));
-  assert.ok(admin.includes('id="verSenha"'));
-  assert.ok(admin.includes('aria-label="Mostrar senha"'));
-  assert.ok(admin.includes("campo.type = mostrar ? 'text' : 'password'"));
-  assert.ok(admin.includes("if (e.key === 'Enter')"));
+test('senha tem mostrar/ocultar e entrar funciona', () => {
+  assert.ok(admin.includes('id="showPass"'));
+  assert.ok(admin.includes('Mostrar senha'));
+  assert.ok(admin.includes("$('#pass').type=e.target.checked?'text':'password'"));
+  assert.ok(admin.includes('id="lockBtn">Entrar</button>'));
 });

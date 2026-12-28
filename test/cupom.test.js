@@ -128,7 +128,7 @@ test('endpoints de cupom do Admin exigem senha e telas têm o campo', async () =
   assert.equal(previa.statusCode, 200);
   assert.equal(JSON.parse(previa.body).coupon.discountCents, 200);
 
-  assert.match(admin, /tabBtnCupons/);
+  assert.match(admin, /data-page="coupons"/);
   assert.match(admin, /coupon-save/);
   assert.match(checkout, /cupomForm/);
   assert.match(checkout, /Have a coupon\?/);

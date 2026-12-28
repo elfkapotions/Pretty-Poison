@@ -31,7 +31,7 @@ test('título longo resume em 2 linhas só no celular, inteiro no PC', () => {
   assert.ok(index.includes('class="titulo-resumo" title="\' + esc(a.n) + \'">'.replace(/ \+ /g, '+')));
   assert.ok(checkout.includes('name.title = p.name'));
   assert.ok(colecao.includes("name.className = 'titulo-resumo'"));
-  assert.ok(admin.includes("nome.className = 'titulo-resumo'"));
+  assert.ok(admin.includes('class="titulo-resumo"'));
 });
 
 test('título completo continua no Ver detalhes', () => {
