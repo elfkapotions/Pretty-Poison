@@ -2221,10 +2221,9 @@ applyLang();
     <div class="ctotal"><span>Total</span><strong id="cartTotal"></strong></div>
     <div class="panel">
       <ol><li>Toque em <b>Ir para o pagamento</b>. Você será levado(a) à página do Pix.</li><li>Copie o código (ou escaneie o QR Code) e pague no app do seu banco.</li><li>Aguarde a confirmação nessa página, sem precisar enviar comprovante.</li><li>Seu áudio é liberado automaticamente em <b>Minha coleção</b>.</li></ol>
-      <div class="stack"><a class="btn block" id="cartCheckout" href="/checkout.html">Ir para o pagamento</a></div>
     </div>
   </div>
-  <div class="stack" style="padding:0 8px 8px"><button class="btn glassbtn block" id="cclose" type="button">Fechar</button></div>
+  <div class="stack cart-actions"><a class="btn block" id="cartCheckout" href="/checkout.html" hidden>Ir para o pagamento</a><button class="btn glassbtn fechar-discreto" id="cclose" type="button">Fechar</button></div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Feedback ampliado">
@@ -2268,7 +2267,7 @@ applyLang();
         <div class="acts stack" data-for="c">
           <a class="btn block" id="mCheckout" href="/checkout.html">Ir para o pagamento</a>
         </div>
-        <div class="fw stack"><button class="btn glassbtn block" id="fechar" type="button">Fechar</button></div>
+        <div class="fw stack"><button class="btn glassbtn fechar-discreto" id="fechar" type="button">Fechar</button></div>
       </div>
     </div>
   </div>
@@ -2470,7 +2469,7 @@ function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(
 function desenharCarrinho(){
   var n = CART.length, vazio = n === 0;
   $("#cartCount").textContent = n; $("#cartCount").hidden = vazio;
-  $("#cartEmpty").hidden = !vazio; $("#cartFull").hidden = vazio;
+  $("#cartEmpty").hidden = !vazio; $("#cartFull").hidden = vazio; $("#cartCheckout").hidden = vazio;
   $("#cartSub").textContent = vazio ? "" : n + (n === 1 ? " áudio" : " áudios");
   $("#cartList").innerHTML = CART.map(function(id){
     var a = READY[id] || {n:"Áudio selecionado", t:"", p:0};
@@ -5829,6 +5828,40 @@ html body #cart #cartFull .panel ol{margin-bottom:0!important}
     display:block!important;padding:2px 2px 16px!important;
   }
   html body #cart .box>.stack{flex:none;margin-top:10px!important}
+}
+</style>
+<style id="correcao-sacola-botoes-juntos">
+/* Correção 2026-12-28 (fotos 21:08): na sacola o Fechar estava
+   afastado e grande, competindo com o pagamento. Agora o rodapé
+   junta os dois: "Ir para o pagamento" grande e principal, Fechar
+   pequeno e discreto logo abaixo, pertinho. O miolo (itens, cupom,
+   total e os 4 passos inteiros) rola acima, sem nada sobrepor. */
+html body #cart .box{display:flex!important;flex-direction:column;overflow:hidden!important}
+html body #cart .mh{flex:none}
+html body #cart #cartFull:not([hidden]){
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:2px 2px 14px!important;
+}
+html body #cart #cartEmpty:not([hidden]){flex:1 1 auto;min-height:0}
+html body #cart .cart-actions{
+  flex:none;margin-top:12px!important;padding:0 8px 4px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+html body #cart #cartCheckout{width:100%;box-shadow:none!important}
+html body #cart #cartCheckout[hidden]{display:none!important}
+/* Fechar discreto: pequeno, sem competir com o botão principal */
+html body .fechar-discreto{
+  width:auto!important;min-width:150px;min-height:40px!important;
+  padding:8px 28px!important;font-size:.88rem!important;font-weight:600!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+html body #modal .foot{gap:10px!important}
+html body #modal .fw{align-items:center;margin-top:0!important}
+html body #zclose{box-shadow:none!important}
+@media (min-width:1024px){
+  html body #cart #cartFull:not([hidden]){display:grid!important;align-content:start;overflow-y:auto!important}
+  html body #cart .cart-actions{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
 }
 </style>
 </html>
