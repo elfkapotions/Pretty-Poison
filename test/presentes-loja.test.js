@@ -115,6 +115,9 @@ test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () =
   assert.doesNotMatch(indexHtml, /cartGift/);
   // Tela de presentear: escolher áudio, para quem, sem sombra, botões iguais.
   assert.match(checkoutHtml, /pp-presente-screen/);
+  // Título igual ao resto do site: itálico elegante, sem coração grande.
+  assert.doesNotMatch(checkoutHtml, /Enviar presente ♡/);
+  assert.match(checkoutHtml, /body\.pp-presente-screen \.lib-h1\{font-family:"Playfair Display"[^}]*font-style:italic!important/);
   assert.match(checkoutHtml, /Escolha o áudio/);
   assert.match(checkoutHtml, /Para quem é o presente/);
   assert.match(checkoutHtml, /Choose the audio/);
