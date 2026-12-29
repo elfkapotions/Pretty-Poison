@@ -254,7 +254,7 @@ th{color:#a48795;font-size:9px;letter-spacing:1px}td{font-size:11px;color:#60495
  <div class="panel"><div class="panel-head"><h3>Notinhas já geradas</h3></div><div id="notaHistorico"><p class="muted tiny">Carregando…</p></div></div>
 </section>
 
-<section class="page" id="page-trash"><h2 class="section-title">Lixeira</h2><p class="section-desc">Arquivos sem uso no Blob. Esvaziar apaga somente o lixo: áudios, capas em uso, clientes e pedidos ficam intactos.</p>
+<section class="page" id="page-trash"><h2 class="section-title">Lixeira</h2><p class="section-desc">Tudo que não está na loja é lixo. Esvaziar apaga tudo que não está nos áudios da loja: os vídeos e capas atuais, clientes e pedidos ficam intactos.</p>
  <div class="panel"><div class="panel-head"><h3>Espaço da loja (Blob)</h3><span><button class="btn light small" id="checkTrash" type="button">Ver o que está pesando</button> <button class="btn danger small" id="emptyTrash" type="button" disabled>Esvaziar o lixo</button></span></div><p class="muted tiny" id="trashStatus" role="status"></p><div id="trashList"></div></div>
 </section>
 
@@ -565,7 +565,7 @@ $('#checkTrash').onclick=async()=>{$('#trashStatus').textContent='Conferindo o e
    (inventario.orfaos.length?'<p><strong>Lixo sem uso: '+fmtMB(inventario.orfaosBytes)+'</strong></p><ul>'+inventario.orfaos.map(linha).join('')+'</ul>':'<p>Nenhum lixo sem uso. Está tudo limpinho ♡</p>');
   $('#emptyTrash').disabled=!inventario.orfaos.length;
  }catch(e){$('#trashStatus').textContent='Não consegui conferir agora ('+(e.message||'erro')+').'}};
-$('#emptyTrash').onclick=async()=>{if(!confirm('Esvaziar só o lixo sem uso? Áudios, capas, clientes e pedidos ficam intactos.'))return;
+$('#emptyTrash').onclick=async()=>{if(!confirm('Esvaziar tudo que não está na loja? Os vídeos e capas atuais, clientes e pedidos ficam intactos.'))return;
  $('#trashStatus').textContent='Esvaziando…';try{const r=await api('/api/admin/products',{method:'POST',body:JSON.stringify({action:'blob-cleanup'})});
   $('#trashStatus').textContent='Pronto! Liberou '+fmtMB(r.liberadoBytes)+' ('+r.apagados.length+' arquivos de lixo).';$('#trashList').innerHTML='';$('#emptyTrash').disabled=true;toast('Lixo esvaziado. ♡');
  }catch(e){$('#trashStatus').textContent='Não consegui esvaziar agora ('+(e.message||'erro')+').'}};

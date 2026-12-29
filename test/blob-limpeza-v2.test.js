@@ -35,20 +35,22 @@ test('inventário: UMA listagem, órfãos certos, em uso preservado', async () =
   store.listJsonPaths = async () => { throw new Error('não deve listar de novo'); };
   const inv = await blobInventory(store, config);
   assert.equal(listagens, 1);
+  // Regra da Pretty: o que não está na loja não está em uso — pedido antigo
+  // não segura arquivo (quem comprou baixa o arquivo atual do produto).
   assert.deepEqual(inv.orfaos.map((i) => i.pathname).sort(),
-    ['products/covers/orfa.jpg', 'products/orfao1.mp4']);
-  assert.equal(inv.orfaosBytes, 125000);
+    ['products/covers/orfa.jpg', 'products/orfao1.mp4', 'products/pedido.mp4']);
+  assert.equal(inv.orfaosBytes, 128000);
   assert.ok(inv.emUso.some((i) => i.pathname === 'products/banho.mp4'));
-  assert.ok(inv.emUso.some((i) => i.pathname === 'products/pedido.mp4'));
+  assert.ok(!inv.emUso.some((i) => i.pathname === 'products/pedido.mp4'));
 });
 
-test('limpeza apaga só órfãos e mantém produto/pedido/conta', async () => {
+test('limpeza apaga só órfãos e mantém produto/conta/pedido (dados)', async () => {
   const store = await setup();
   const r = await cleanupBlobOrphans(store, config);
-  assert.equal(r.liberadoBytes, 125000);
+  assert.equal(r.liberadoBytes, 128000);
   assert.equal(await store.headFile('products/orfao1.mp4'), null);
   assert.ok(await store.headFile('products/banho.mp4'));
-  assert.ok(await store.headFile('products/pedido.mp4'));
+  assert.equal(await store.headFile('products/pedido.mp4'), null);
   assert.ok(await store.getJson('system/orders/o1.json'));
   assert.ok(await store.getJson('system/accounts/a.json'));
   assert.ok(await store.getJson(CATALOG_PATH));
