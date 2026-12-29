@@ -72,7 +72,7 @@ test('compra normal continua sem presente', async () => {
   assert.equal(publicOrder(order).gift, null);
 });
 
-test('e-mails do presente: presenteada recebe liberação+notinha, compradora confirmação', async () => {
+test('e-mails do presente: presenteada recebe liberação sem notinha, compradora confirmação com notinha', async () => {
   const store = await loja();
   const { order } = await createCheckout({
     store, payment, config,
@@ -90,12 +90,17 @@ test('e-mails do presente: presenteada recebe liberação+notinha, compradora co
   assert.equal(enviados[0].to[0].email, 'ana@exemplo.com');
   assert.match(enviados[0].subject, /presente de Maria Clara/);
   assert.match(enviados[0].htmlContent, /Para você brilhar/);
-  assert.match(enviados[0].htmlContent, /Presenteado por/);
+  assert.match(enviados[0].htmlContent, /Uma mensagem para você/);
+  assert.match(enviados[0].htmlContent, /pensou em você/);
+  assert.doesNotMatch(enviados[0].htmlContent, /Resumo do pedido|Presenteado por|R\$/);
+  assert.doesNotMatch(enviados[0].textContent, /Resumo do pedido|R\$/);
   assert.match(enviados[0].htmlContent, /Ana Linda/);
   assert.match(enviados[0].htmlContent, /Baixar meu áudio/);
   assert.equal(enviados[1].to[0].email, 'maria@exemplo.com');
   assert.match(enviados[1].subject, /Presente enviado/);
   assert.match(enviados[1].htmlContent, /ana@exemplo\.com/);
+  assert.match(enviados[1].htmlContent, /Resumo do pedido/);
+  assert.match(enviados[1].htmlContent, /Presente para/);
   assert.doesNotMatch(enviados[1].htmlContent, /Baixar meu áudio/);
 });
 
