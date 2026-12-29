@@ -18,6 +18,7 @@ async function loja() {
     id: 'banho', kind: 'ready', name: 'Banho de Vênus', priceCents: 1999, active: true,
     file: { pathname: 'products/banho.mp4', contentType: 'video/mp4', sizeBytes: 10 },
   }] });
+  await store.putJson(accountPath('ana@exemplo.com'), { id: 'cus_ana', name: 'Ana Linda', email: 'ana@exemplo.com', emailVerifiedAt: new Date().toISOString() });
   return store;
 }
 
@@ -58,6 +59,7 @@ test('presente inválido não cria pedido', async () => {
   await assert.rejects(createCheckout({ ...base, gift: { ...gift, recipientEmail: 'errado' } }), /invalid_gift_recipient_email/);
   await assert.rejects(createCheckout({ ...base, gift: { ...gift, recipientName: 'A' } }), /invalid_gift_recipient_name/);
   await assert.rejects(createCheckout({ ...base, gift: { ...gift, message: 'x'.repeat(301) } }), /invalid_gift_message/);
+  await assert.rejects(createCheckout({ ...base, gift: { ...gift, recipientEmail: 'semconta@exemplo.com' } }), /gift_recipient_no_account/);
 });
 
 test('compra normal continua sem presente', async () => {
