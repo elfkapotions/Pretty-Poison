@@ -8,6 +8,6 @@ test('pedidos no celular empilham sem rolagem lateral e mostram cupom', () => {
   assert.match(admin, /♡ Cupom \$\{esc\(o\.couponCode\)\}/);
   assert.match(admin, /o\.discountCents/);
   assert.match(admin, /Ver notinha/);
-  assert.match(admin, /resumo do pedido/);
+  assert.match(admin, /Resumo do pedido/);
   assert.match(admin, /abrirNotinha/);
 });
