@@ -120,6 +120,9 @@ test('e-mails do presente: presenteada recebe liberação sem notinha, comprador
   assert.ok(botoes, 'Baixar antes de Abrir minha coleção');
   assert.doesNotMatch(botoes[0], /<p style=/);
   assert.match(botoes[0], /margin:12px auto 0/);
+  // Mesmo tamanho: os dois com a mesma largura fixa (encolhe no celular).
+  const larguras = enviados[0].htmlContent.match(/width:100%;max-width:300px;margin:(?:26|12)px auto 0/g);
+  assert.equal(larguras?.length, 2, 'Baixar e Coleção com a mesma largura');
 });
 
 test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () => {
