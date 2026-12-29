@@ -147,3 +147,31 @@ test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () =
   assert.match(checkoutHtml, /Tus datos y pago/);
   assert.match(checkoutHtml, /insertBefore\(giftFields, firstBuyerLabel\)/);
 });
+
+test('presente pago: quem pagou ve presente enviado e nao baixa; presenteada baixa', async () => {
+  const { createDownloadLinks, orderAccessToken } = await import('../lib/domain.js');
+  const store = await loja();
+  const cfg = { ...config, maxDownloads: 2, downloadTtlMs: 48 * 3600_000 };
+  const { order, accessToken } = await createCheckout({
+    store, payment, config: cfg,
+    customer: { name: 'Maria Clara', email: 'maria@exemplo.com' },
+    itemIds: ['banho'], gift, language: 'pt',
+  });
+  await applyProviderStatus({ store, orderId: order.id, providerStatus: 'processed', providerStatusDetail: 'accredited' });
+  // Token de quem pagou: sem download.
+  await assert.rejects(
+    createDownloadLinks({ store, config: cfg, orderId: order.id, accessToken }),
+    /gift_download_recipient_only/,
+  );
+  // Token da presenteada (link do e-mail dela): baixa.
+  const recipientToken = orderAccessToken(order.id, cfg, Date.now(), { giftRecipient: true });
+  const links = await createDownloadLinks({ store, config: cfg, orderId: order.id, accessToken: recipientToken });
+  assert.equal(links.length, 1);
+  // Tela: presente pago sem presente=recebido mostra Presente enviado, sem baixar.
+  assert.match(checkoutHtml, /function showGiftSent\(order\)/);
+  assert.match(checkoutHtml, /order\.gift && params\.get\('presente'\) !== 'recebido'\) showGiftSent\(order\)/);
+  assert.match(checkoutHtml, /Presente enviado!/);
+  assert.match(checkoutHtml, /Gift sent!/);
+  assert.match(checkoutHtml, /¡Regalo enviado!/);
+  assert.match(checkoutHtml, /Você recebeu um presente!/);
+});
