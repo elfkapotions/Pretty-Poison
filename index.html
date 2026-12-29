@@ -5864,4 +5864,24 @@ html body #zclose{box-shadow:none!important}
   html body #cart .cart-actions{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
 }
 </style>
+<style id="correcao-vidro-sacola-detalhes-solido">
+/* Ajuste 2026-12-28: Pretty gostou do vidro na sacola, mas não no
+   Ver detalhes; e estranhou a bolha/caixa dentro das instruções
+   de pagamento. Sacola mantém o vidro; Ver detalhes sólido rosa
+   pétala limpo, sem transparência/desfoque; instruções com texto
+   direto, sem bolha interna. */
+html body #modal .box{
+  background:#ffe5ec!important;background-image:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border:1.5px solid rgba(212,88,137,.35)!important;box-shadow:none!important;
+}
+html body #cart .panel ol,html body #modal .panel ol{
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:4px 2px 4px 28px!important;margin:0!important;
+}
+html body #modal .panel,html body #modal .left,html body #modal .side{
+  background:transparent!important;background-image:none!important;box-shadow:none!important;
+}
+</style>
 </html>

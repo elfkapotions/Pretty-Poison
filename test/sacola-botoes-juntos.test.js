@@ -27,3 +27,11 @@ test('detalhes e coleção: Fechar discreto também', () => {
   assert.match(bloco, /min-height:40px!important/);
   assert.match(bloco, /box-shadow:none!important/);
 });
+
+test('vidro só na sacola; Ver detalhes sólido e instruções sem bolha', () => {
+  const bloco = index.slice(index.lastIndexOf('correcao-vidro-sacola-detalhes-solido'));
+  assert.match(bloco, /#modal \.box\{[^}]*background:#ffe5ec!important[^}]*backdrop-filter:none!important/);
+  assert.match(bloco, /#cart \.panel ol,html body #modal \.panel ol\{[^}]*background:transparent!important[^}]*border:0!important/);
+  // sacola não é mexida neste bloco (vidro dela fica)
+  assert.doesNotMatch(bloco, /#cart \.box\{/);
+});
