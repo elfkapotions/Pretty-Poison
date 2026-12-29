@@ -2129,7 +2129,7 @@ $('giftToggle').addEventListener('change', () => {
   $('giftFields').hidden = !$('giftToggle').checked;
   if ($('giftToggle').checked && !$('giftFromName').value) $('giftFromName').value = $('name').value;
 });
-if (params.get('gift') === '1') { $('giftToggle').checked = true; $('giftFields').hidden = false; }
+if (params.get('gift') === '1' || sessionStorage.getItem('pp_gift') === '1') { $('giftToggle').checked = true; $('giftFields').hidden = false; }
 
 async function createOrder(paymentMethod) {
   $('error').textContent = '';
@@ -2158,7 +2158,7 @@ async function createOrder(paymentMethod) {
         gift,
       }),
     });
-    sessionStorage.removeItem(storageKey);
+    sessionStorage.removeItem(storageKey); sessionStorage.removeItem('pp_gift');
     orderId = data.order.id;
     accessToken = data.accessToken;
     const tokens = JSON.parse(localStorage.getItem('pp_order_tokens') || '{}');

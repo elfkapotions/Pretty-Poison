@@ -106,4 +106,8 @@ test('tela de comprar e sacola têm presente nos 3 idiomas', () => {
   assert.match(indexHtml, /Gift it to someone/);
   assert.match(indexHtml, /Regalar a alguien/);
   assert.match(indexHtml, /gift=1/);
+  assert.match(indexHtml, /Enviar presente/);
+  assert.match(indexHtml, /Send a gift/);
+  assert.match(indexHtml, /Enviar un regalo/);
+  assert.match(indexHtml, /menuGift/);
 });
