@@ -108,6 +108,12 @@ test('e-mails do presente: presenteada recebe liberação sem notinha, comprador
   assert.doesNotMatch(enviados[1].textContent, /Seu áudio liberado/);
   assert.match(enviados[1].htmlContent, /Áudio do presente/);
   assert.match(enviados[1].textContent, /Áudio do presente/);
+  // Quem recebe ve capa, nome do audio e botao da colecao; quem envia, nao.
+  assert.match(enviados[0].htmlContent, /\/capa\/banho\.png/);
+  assert.match(enviados[0].htmlContent, /Banho de Vênus/);
+  assert.match(enviados[0].htmlContent, /Abrir minha coleção/);
+  assert.match(enviados[0].textContent, /Abrir minha coleção: https:\/\/prettypoison\.vercel\.app\/colecao\.html/);
+  assert.doesNotMatch(enviados[1].htmlContent, /\/capa\/banho\.png|Abrir minha coleção/);
 });
 
 test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () => {
