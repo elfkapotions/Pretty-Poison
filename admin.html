@@ -59,6 +59,39 @@ th{color:#a48795;font-size:9px;letter-spacing:1px}td{font-size:11px;color:#60495
 .cliente-menu-opcoes .btn{justify-content:flex-start;text-align:left;width:100%;border-radius:12px}
 @media(max-width:700px){#page-customers table{min-width:0}#page-customers th,#page-customers td{padding:10px 6px}#page-customers th:nth-child(4),#page-customers td:nth-child(4){display:none}#page-customers td:nth-child(2){word-break:break-all}.produto-celula{max-width:150px}.recent-cover{width:48px;height:48px;border-radius:12px}.cliente-menu-opcoes{min-width:205px}}
 
+/* Pedidos no celular: cartoes empilhados, sem rolagem pro lado */
+@media(max-width:700px){
+#page-orders .table-wrap{overflow:visible}
+#page-orders table{min-width:0;display:block}
+#page-orders thead{display:none}
+#page-orders tbody{display:grid;gap:12px}
+#page-orders tbody tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:5px;padding:15px;border:1px solid rgba(190,91,137,.14);border-radius:17px;background:rgba(255,255,255,.55)}
+#page-orders td{display:block;padding:0;border:0;font-size:13px;min-width:0}
+#page-orders td:nth-child(1){display:none}
+#page-orders td:nth-child(7){grid-column:1/-1;margin-top:4px}
+#page-orders td:nth-child(7) .btn{width:100%}
+#page-orders td:nth-child(2){grid-column:1/-1;word-break:break-word}
+#page-orders td:nth-child(2) .tiny{word-break:break-all}
+#page-orders td:nth-child(3){grid-column:1/-1}
+#page-orders td:nth-child(3) .nome-curto{white-space:normal}
+#page-orders td:nth-child(4){font-weight:600;font-size:15px}
+#page-orders td:nth-child(5){text-align:right}
+#page-orders td:nth-child(6){grid-column:1/-1;color:var(--muted);font-size:11px}
+#page-orders .toolbar .search{max-width:none;flex:1 1 100%}
+}
+/* Notinha do pedido */
+#nota{border:0;border-radius:22px;padding:0;max-width:min(420px,94vw);background:transparent}
+#nota::backdrop{background:rgba(84,36,59,.35)}
+.notinha{background:#fffdfb;border:1px solid #f3dbe6;border-radius:20px;padding:26px 24px 20px;box-shadow:0 18px 44px rgba(84,36,59,.16);color:#3d2430}
+.notinha h3{font:600 21px Lora,serif;text-align:center;letter-spacing:2px;margin:0}
+.notinha .sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin:3px 0 0}
+.notinha .sep{border-top:1.5px dashed #e8b9cd;margin:16px 0}
+.notinha .linha{display:flex;justify-content:space-between;gap:16px;font-size:13px;padding:4px 0}
+.notinha .linha span{color:var(--muted);flex:none}
+.notinha .linha b{text-align:right;font-weight:600;word-break:break-word}
+.notinha .total{font-size:16px}
+.notinha .obrigada{text-align:center;color:var(--pink);font:italic 15px Lora,serif;margin:4px 0 0}
+.notinha .btn{width:100%;margin-top:18px}
 /* Cabeçalho do Admin no celular: nada cortado nem sobreposto (2026-12-28) */
 @media(max-width:700px){
 .top{gap:8px}
@@ -173,7 +206,7 @@ th{color:#a48795;font-size:9px;letter-spacing:1px}td{font-size:11px;color:#60495
 </section>
 <footer class="admin-footer">Pretty Poison © 2027 · Área administrativa privada</footer></main></div>
 <div class="modal-back" id="modal"><div class="modal"><h3 id="modalTitle">Novo registro</h3><div id="modalBody"></div><div class="modal-foot"><button class="btn light" id="modalCancel">← Voltar sem salvar</button><button class="btn" id="modalSave">Salvar</button></div></div></div><div class="toast" id="toast"></div>
-<nav id="tabbar"><button type="button" data-go="dashboard" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9v11h14V9M10 20v-6h4v6"/></svg>Início</button><button type="button" data-go="orders" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 016 0v2"/></svg>Pedidos</button><button type="button" data-go="catalog" class="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo áudio</button><button type="button" data-go="customers" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-9 14-9 14 0M16 4a4 4 0 010 8M18 15c3 1 4 3 4 6"/></svg>Clientes</button><button type="button" data-go="menu" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</button></nav><dialog id="hist"></dialog>
+<nav id="tabbar"><button type="button" data-go="dashboard" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9v11h14V9M10 20v-6h4v6"/></svg>Início</button><button type="button" data-go="orders" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 016 0v2"/></svg>Pedidos</button><button type="button" data-go="catalog" class="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo áudio</button><button type="button" data-go="customers" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-9 14-9 14 0M16 4a4 4 0 010 8M18 15c3 1 4 3 4 6"/></svg>Clientes</button><button type="button" data-go="menu" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</button></nav><dialog id="hist"></dialog><dialog id="nota"></dialog>
 
 
 <script>
@@ -234,8 +267,24 @@ async function loadDashboard(){await loadCustomers();if(!state.sales)state.sales
 function allOrders(){return (state.customers||[]).flatMap(c=>(c.purchases||[]).map(p=>({...p,name:c.name,email:c.email}))).sort((a,b)=>Date.parse(b.at||'')-Date.parse(a.at||''))}
 function renderOrders(){const q=$('#orderSearch').value.toLowerCase(),f=$('#orderFilter').value;
  const rows=allOrders().filter(o=>(!q||JSON.stringify(o).toLowerCase().includes(q))&&(!f||(f==='Pago'?!o.manual:o.manual)));
- $('#ordersTable').innerHTML=rows.map(o=>`<tr><td>${dataBR(o.at)}</td><td><b>${esc(o.name||'—')}</b><br><span class="muted tiny">${esc(o.email)}</span></td><td class="produto-celula"><span class="nome-curto" title="${esc(o.items.join(', '))}">${esc(o.items.join(', '))}</span></td><td>${money(o.totalCents)}</td><td><span class="pill ${o.manual?'':'green'}">${o.manual?'Adicionado por você':'Pago'}</span></td><td>${dataBR(o.at)}</td><td></td></tr>`).join('')||'<tr><td colspan="7">Nenhum pedido encontrado.</td></tr>'}
+ window._pedidos=rows;
+ $('#ordersTable').innerHTML=rows.map((o,i)=>`<tr><td>${dataBR(o.at)}</td><td><b>${esc(o.name||'—')}</b><br><span class="muted tiny">${esc(o.email)}</span></td><td class="produto-celula"><span class="nome-curto" title="${esc(o.items.join(', '))}">${esc(o.items.join(', '))}</span></td><td>${money(o.totalCents)}${o.couponCode?`<br><span class="pill orange">♡ Cupom ${esc(o.couponCode)}${o.discountCents?' −'+money(o.discountCents):''}</span>`:''}</td><td><span class="pill ${o.manual?'':'green'}">${o.manual?'Adicionado por você':'Pago'}</span></td><td>${dataBR(o.at)}</td><td><button type="button" class="btn light small" data-nota="${i}">🧾 Ver notinha</button></td></tr>`).join('')||'<tr><td colspan="7">Nenhum pedido encontrado.</td></tr>';
+ $$('[data-nota]').forEach(b=>b.onclick=()=>abrirNotinha(window._pedidos[Number(b.dataset.nota)]))}
 $('#orderSearch').oninput=renderOrders;$('#orderFilter').onchange=renderOrders;
+function abrirNotinha(o){if(!o)return;const pag=o.manual?'Adicionado por você':o.paymentMethod==='stripe'?'Cartão':'Pix';
+ const subtotal=(o.totalCents||0)+(o.discountCents||0);
+ $('#nota').innerHTML=`<div class="notinha"><h3>PRETTY POISON</h3><p class="sub">By Elfka · resumo do pedido</p><div class="sep"></div>
+ <div class="linha"><span>Cliente</span><b>${esc(o.name||'—')}</b></div>
+ <div class="linha"><span>E-mail</span><b>${esc(o.email||'—')}</b></div>
+ <div class="linha"><span>Produto</span><b>${esc(o.items.join(', ')||'—')}</b></div><div class="sep"></div>
+ ${o.couponCode?`<div class="linha"><span>Subtotal</span><b>${money(subtotal)}</b></div><div class="linha"><span>Cupom ${esc(o.couponCode)}</span><b>−${money(o.discountCents||0)}</b></div>`:''}
+ <div class="linha total"><span>Valor</span><b>${money(o.totalCents)}</b></div>
+ <div class="linha"><span>Pagamento</span><b>${pag}</b></div>
+ <div class="linha"><span>Data</span><b>${dataBR(o.at)}</b></div>
+ <div class="linha"><span>Status</span><b>${o.manual?'Adicionado por você ♡':'Pago ✓'}</b></div><div class="sep"></div>
+ <p class="obrigada">Feito para os desejos que só você conhece ♡</p>
+ <form method="dialog"><button class="btn light">← Voltar</button></form></div>`;
+ $('#nota').showModal()}
 function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#exportOrders').onclick=()=>{download('pedidos-pretty-poison.csv','data;nome;email;produtos;valor;status\n'+allOrders().map(o=>[dataBR(o.at),o.name||'',o.email,o.items.join(' + '),(o.totalCents/100).toFixed(2).replace('.',','),o.manual?'adicionado':'pago'].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n'));toast('Pedidos exportados. ♡')};
 $('#addOrder').onclick=()=>openGrant();$('#addCustomer').onclick=()=>openGrant();
@@ -254,7 +303,7 @@ function renderCustomers(){const q=$('#customerSearch').value.toLowerCase();cons
  $('#customersTable').innerHTML=rows.map(c=>`<tr><td><b>${esc(c.name||'—')}</b>${c.account?'':'<br><span class="muted tiny">Ainda não tem conta na loja</span>'}</td><td>${esc(c.email)}<br><span class="pill ${c.subscribed?'green':'red'}">${c.subscribed?'✉ Recebe novidades':'Sem novidades'}</span></td><td>${c.purchases.length} áudio(s)</td><td>${dataBR(c.createdAt)}</td><td>${c.account?`<div class="cliente-menu"><button type="button" class="btn light cliente-menu-btn" data-cliente-menu aria-haspopup="true" aria-expanded="false" aria-label="Opções de ${esc(c.name||c.email)}">⋯</button><div class="cliente-menu-opcoes" hidden><button class="btn light small" data-grant="${esc(c.email)}">♡ Adicionar áudio</button><button class="btn light small" data-history="${esc(c.email)}">Histórico</button><button class="btn light small" data-hide="${esc(c.email)}" data-hidden="${c.hidden?1:0}">${c.hidden?'Voltar ao histórico':'Apagar do histórico'}</button></div></div>`:''}</td></tr>`).join('')||'<tr><td colspan="5">Ninguém por aqui ainda.</td></tr>';
  $$('[data-cliente-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();const op=b.parentElement.querySelector('.cliente-menu-opcoes');const abrir=op.hidden;$$('.cliente-menu-opcoes').forEach(x=>x.hidden=true);$$('[data-cliente-menu]').forEach(x=>x.setAttribute('aria-expanded','false'));op.hidden=!abrir;b.setAttribute('aria-expanded',String(abrir))});
  $$('[data-grant]').forEach(b=>b.onclick=()=>openGrant(b.dataset.grant));
- $$('[data-history]').forEach(b=>b.onclick=()=>{const c=state.customers.find(x=>x.email===b.dataset.history);$('#hist').innerHTML='<h3>Compras de '+esc(c.name||c.email)+'</h3>'+((c.purchases||[]).map(p=>`<p><b>${esc(p.items.join(', '))}</b><br>${money(p.totalCents)} · ${p.manual?'adicionado por você':'pago'} · ${dataBR(p.at)}</p>`).join('')||'<p>Ainda não comprou.</p>')+'<form method="dialog"><button class="btn ghost">← Voltar</button></form>';$('#hist').showModal()});
+ $$('[data-history]').forEach(b=>b.onclick=()=>{const c=state.customers.find(x=>x.email===b.dataset.history);$('#hist').innerHTML='<h3>Compras de '+esc(c.name||c.email)+'</h3>'+((c.purchases||[]).map(p=>`<p><b>${esc(p.items.join(', '))}</b><br>${money(p.totalCents)}${p.couponCode?' · ♡ Cupom '+esc(p.couponCode)+(p.discountCents?' −'+money(p.discountCents):''):''} · ${p.manual?'adicionado por você':'pago'} · ${dataBR(p.at)}</p>`).join('')||'<p>Ainda não comprou.</p>')+'<form method="dialog"><button class="btn ghost">← Voltar</button></form>';$('#hist').showModal()});
  $$('[data-hide]').forEach(b=>b.onclick=async()=>{try{await api('/api/admin/products',{method:'POST',body:JSON.stringify({action:b.dataset.hidden==='1'?'unhide-customer':'hide-customer',email:b.dataset.hide})});await loadCustomers(true);renderCustomers();toast(b.dataset.hidden==='1'?'Cliente voltou ao histórico.':'Apagada só do histórico; a conta dela continua intacta.')}catch(e){toast(erro(e))}})}
 $('#customerSearch').oninput=renderCustomers;
 $$('[data-filtro-clientes]').forEach(b=>b.onclick=()=>{filtro=b.dataset.filtroClientes;$$('[data-filtro-clientes]').forEach(x=>x.classList.toggle('active',x===b));renderCustomers()});
