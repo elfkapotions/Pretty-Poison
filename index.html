@@ -2223,7 +2223,7 @@ applyLang();
       <ol><li>Toque em <b>Ir para o pagamento</b>. Você será levado(a) à página do Pix.</li><li>Copie o código (ou escaneie o QR Code) e pague no app do seu banco.</li><li>Aguarde a confirmação nessa página, sem precisar enviar comprovante.</li><li>Seu áudio é liberado automaticamente em <b>Minha coleção</b>.</li></ol>
     </div>
   </div>
-  <div class="stack cart-actions"><a class="btn block" id="cartCheckout" href="/checkout.html" hidden>Ir para o pagamento</a><button class="btn glassbtn block" id="cclose" type="button">Fechar</button></div>
+  <div class="stack cart-actions"><a class="btn block" id="cartCheckout" href="/checkout.html" hidden>Ir para o pagamento</a><a class="btn glassbtn block" id="cartGift" href="/checkout.html?gift=1" hidden>♡ Presentear alguém</a><button class="btn glassbtn block" id="cclose" type="button">Fechar</button></div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Feedback ampliado">
@@ -2265,7 +2265,7 @@ applyLang();
           <button class="btn glassbtn block" id="mAdd" type="button">Adicionar à sacola</button>
         </div>
         <div class="acts stack" data-for="c">
-          <a class="btn block" id="mCheckout" href="/checkout.html">Ir para o pagamento</a>
+          <a class="btn block" id="mCheckout" href="/checkout.html">Ir para o pagamento</a><a class="btn glassbtn block" id="mGift" href="/checkout.html?gift=1">♡ Presentear alguém</a>
         </div>
         <div class="fw stack"><button class="btn glassbtn block" id="fechar" type="button">Fechar</button></div>
       </div>
@@ -2337,10 +2337,10 @@ document.addEventListener("click", function(e){
 });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") $("#zoom").classList.remove("open") });
 
-function irPagar(el, ids){
+function irPagar(el, ids, presente){
   var ok = ids.filter(function(id){ return id && id.indexOf("local-") !== 0; });
-  el.href = ok.length ? "/checkout.html?produtos=" + ok.map(encodeURIComponent).join(",") : "#catalogo";
-  el.textContent = ok.length ? "Ir para o pagamento" : "Em breve";
+  el.href = ok.length ? "/checkout.html?produtos=" + ok.map(encodeURIComponent).join(",") + (presente ? "&gift=1" : "") : "#catalogo";
+  el.textContent = ok.length ? (presente ? "♡ Presentear alguém" : "Ir para o pagamento") : "Em breve";
 }
 var modalAtualId = null;
 var modalPadrao = {
@@ -2399,7 +2399,7 @@ document.addEventListener("click", function(e){
     ? '<img src="'+esc(a.coverUrl)+'" alt="Capa de '+esc(a.n)+'">'
     : '<span aria-hidden="true">♡</span>';
   preencherDetalhes(a);
-  irPagar($("#mCheckout"), [a.id]);
+  irPagar($("#mCheckout"), [a.id]); irPagar($("#mGift"), [a.id], true);
   $("#modal").classList.add("open");
   tab("d");
 });
@@ -2681,6 +2681,7 @@ Quem está por trás?|Who's behind it?
 Sacola|Bag
 Entrar|Log in
 Ir para o pagamento|Go to payment
+♡ Presentear alguém|♡ Gift it to someone
 Entrar ou criar conta|Log in or sign up
 Conta|Account
 Minha conta|My account
@@ -3058,6 +3059,7 @@ Arquetipos
 Bolsa
 Entrar
 Ir al pago
+♡ Regalar a alguien
 Entrar o crear cuenta
 Cuenta
 Mi cuenta

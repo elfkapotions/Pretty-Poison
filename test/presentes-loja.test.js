@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import {
+  accountPath, applyProviderStatus, createCheckout, listCustomerCollection, publicOrder,
+} from '../lib/domain.js';
+import { createEmailAdapter } from '../lib/email.js';
+import { MemoryStore } from '../lib/store.js';
+
+const checkoutHtml = readFileSync(new URL('../checkout.html', import.meta.url), 'utf8');
+const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const config = { tokenSecret: 'x'.repeat(40), seedTestProduct: false, pixExpirationMinutes: 30 };
+const payment = { createPixOrder: async () => ({ providerOrderId: 'mp1', qrCode: 'pix-code', status: 'pending' }) };
+
+async function loja() {
+  const store = new MemoryStore();
+  await store.putJson('system/catalog.json', { version: 1, products: [{
+    id: 'banho', kind: 'ready', name: 'Banho de Vênus', priceCents: 1999, active: true,
+    file: { pathname: 'products/banho.mp4', contentType: 'video/mp4', sizeBytes: 10 },
+  }] });
+  return store;
+}
+
+const gift = {
+  recipientName: 'Ana Linda', recipientEmail: 'ana@exemplo.com',
+  fromName: 'Maria Clara', message: 'Para você brilhar ♡',
+};
+
+test('compra-presente: quem paga é a compradora, áudio é da presenteada', async () => {
+  const store = await loja();
+  const { order } = await createCheckout({
+    store, payment, config,
+    customer: { name: 'Maria Clara', email: 'maria@exemplo.com' },
+    itemIds: ['banho'], gift, language: 'pt',
+  });
+  assert.equal(order.customer.email, 'maria@exemplo.com');
+  assert.equal(order.gift, true);
+  assert.equal(order.giftFrom, 'Maria Clara');
+  assert.deepEqual(order.giftRecipient, { name: 'Ana Linda', email: 'ana@exemplo.com' });
+  assert.equal(order.giftMessage, 'Para você brilhar ♡');
+  assert.equal(publicOrder(order).gift.recipientEmail, 'ana@exemplo.com');
+
+  await applyProviderStatus({ store, orderId: order.id, providerStatus: 'processed', providerStatusDetail: 'accredited' });
+  const contaAna = { id: 'cus_ana', name: 'Ana Linda', email: 'ana@exemplo.com', emailVerifiedAt: new Date().toISOString() };
+  const contaMaria = { id: 'cus_maria', name: 'Maria Clara', email: 'maria@exemplo.com', emailVerifiedAt: new Date().toISOString() };
+  await store.putJson(accountPath(contaAna.email), contaAna);
+  const colecaoAna = await listCustomerCollection({ store, account: contaAna });
+  assert.equal(colecaoAna.length, 1);
+  assert.equal(colecaoAna[0].productId, 'banho');
+  const colecaoMaria = await listCustomerCollection({ store, account: contaMaria });
+  assert.equal(colecaoMaria.length, 0);
+});
+
+test('presente inválido não cria pedido', async () => {
+  const store = await loja();
+  const base = { store, payment, config, customer: { name: 'Maria', email: 'maria@exemplo.com' }, itemIds: ['banho'] };
+  await assert.rejects(createCheckout({ ...base, gift: { ...gift, recipientEmail: 'maria@exemplo.com' } }), /gift_same_email/);
+  await assert.rejects(createCheckout({ ...base, gift: { ...gift, recipientEmail: 'errado' } }), /invalid_gift_recipient_email/);
+  await assert.rejects(createCheckout({ ...base, gift: { ...gift, recipientName: 'A' } }), /invalid_gift_recipient_name/);
+  await assert.rejects(createCheckout({ ...base, gift: { ...gift, message: 'x'.repeat(301) } }), /invalid_gift_message/);
+});
+
+test('compra normal continua sem presente', async () => {
+  const store = await loja();
+  const { order } = await createCheckout({
+    store, payment, config,
+    customer: { name: 'Maria Clara', email: 'maria@exemplo.com' }, itemIds: ['banho'],
+  });
+  assert.equal(order.gift, undefined);
+  assert.equal(publicOrder(order).gift, null);
+});
+
+test('e-mails do presente: presenteada recebe liberação+notinha, compradora confirmação', async () => {
+  const store = await loja();
+  const { order } = await createCheckout({
+    store, payment, config,
+    customer: { name: 'Maria Clara', email: 'maria@exemplo.com' },
+    itemIds: ['banho'], gift, language: 'pt',
+  });
+  order.status = 'paid'; order.paidAt = new Date().toISOString();
+  const enviados = [];
+  const email = createEmailAdapter(
+    { BREVO_API_KEY: 'chave-teste', EMAIL_FROM: 'loja@exemplo.com', PUBLIC_BASE_URL: 'https://prettypoison.vercel.app' },
+    async (url, options) => { enviados.push(JSON.parse(options.body)); return { ok: true, status: 201 }; },
+  );
+  await email.sendOrderPaid({ order, audience: 'recipient', downloadUrl: 'https://prettypoison.vercel.app/checkout.html?order=x', collectionUrl: 'https://prettypoison.vercel.app/colecao.html' });
+  await email.sendOrderPaid({ order, audience: 'buyer', downloadUrl: 'https://prettypoison.vercel.app/checkout.html?order=x', collectionUrl: 'https://prettypoison.vercel.app/colecao.html' });
+  assert.equal(enviados[0].to[0].email, 'ana@exemplo.com');
+  assert.match(enviados[0].subject, /presente de Maria Clara/);
+  assert.match(enviados[0].htmlContent, /Para você brilhar/);
+  assert.match(enviados[0].htmlContent, /Presenteado por/);
+  assert.match(enviados[0].htmlContent, /Ana Linda/);
+  assert.match(enviados[0].htmlContent, /Baixar meu áudio/);
+  assert.equal(enviados[1].to[0].email, 'maria@exemplo.com');
+  assert.match(enviados[1].subject, /Presente enviado/);
+  assert.match(enviados[1].htmlContent, /ana@exemplo\.com/);
+  assert.doesNotMatch(enviados[1].htmlContent, /Baixar meu áudio/);
+});
+
+test('tela de comprar e sacola têm presente nos 3 idiomas', () => {
+  assert.match(checkoutHtml, /É um presente para outra pessoa/);
+  assert.match(checkoutHtml, /giftRecipientEmail/);
+  assert.match(checkoutHtml, /It's a gift for someone else/);
+  assert.match(checkoutHtml, /Es un regalo para otra persona/);
+  assert.match(indexHtml, /Presentear alguém/);
+  assert.match(indexHtml, /Gift it to someone/);
+  assert.match(indexHtml, /Regalar a alguien/);
+  assert.match(indexHtml, /gift=1/);
+});

@@ -325,14 +325,14 @@ async function loadDashboard(){await loadCustomers();if(!state.sales)state.sales
  const linha=(n,r)=>`<div class="bar-row"><span>${n}</span><b>${money(r.totalCents)}</b><small>${r.sales} venda(s) · ${r.audios} áudio(s)</small></div>`;
  $('#summaryBars').innerHTML=linha('Hoje',state.sales.today)+linha('Na semana',state.sales.week)+linha('No mês',state.sales.month);
  $('#activity').innerHTML=state.sales.bestSeller?`<p>♡ <b>${esc(state.sales.bestSeller.name)}</b><br><span class="muted tiny">${state.sales.bestSeller.quantity} venda(s) · ${money(state.sales.bestSeller.totalCents)}</span></p>`:'<p class="muted">Ainda sem vendas.</p>'}
-function allOrders(){return (state.customers||[]).flatMap(c=>(c.purchases||[]).map(p=>({...p,name:c.name,email:c.email}))).sort((a,b)=>Date.parse(b.at||'')-Date.parse(a.at||''))}
+function allOrders(){const vistos=new Set();return (state.customers||[]).flatMap(c=>(c.purchases||[]).map(p=>({...p,name:p.giftRecipient?.name||c.name,email:p.giftRecipient?.email||c.email}))).filter(o=>{if(!o.orderId)return true;if(vistos.has(o.orderId))return false;vistos.add(o.orderId);return true}).sort((a,b)=>Date.parse(b.at||'')-Date.parse(a.at||''))}
 function renderOrders(){const q=$('#orderSearch').value.toLowerCase(),f=$('#orderFilter').value;
  const rows=allOrders().filter(o=>(!q||JSON.stringify(o).toLowerCase().includes(q))&&(!f||(f==='Pago'?!o.manual:o.manual)));
  window._pedidos=rows;
  $('#ordersTable').innerHTML=rows.map((o,i)=>`<tr><td>${dataBR(o.at)}</td><td><b>${esc(o.name||'—')}</b><br><span class="muted tiny">${esc(o.email)}</span></td><td class="produto-celula"><span class="nome-curto" title="${esc(o.items.join(', '))}">${esc(o.items.join(', '))}</span></td><td>${money(o.totalCents)}${o.couponCode?`<br><span class="pill orange">♡ Cupom ${esc(o.couponCode)}${o.discountCents?' −'+money(o.discountCents):''}</span>`:''}</td><td><span class="pill ${o.manual?'':'green'}">${o.gift?'Presente ♡':o.manual?'Adicionado por você':'Pago'}</span></td><td>${dataBR(o.at)}</td><td><button type="button" class="btn light small" data-nota="${i}">🧾 Ver notinha</button></td></tr>`).join('')||'<tr><td colspan="7">Nenhum pedido encontrado.</td></tr>';
  $$('[data-nota]').forEach(b=>b.onclick=()=>abrirNotinha(window._pedidos[Number(b.dataset.nota)]))}
 $('#orderSearch').oninput=renderOrders;$('#orderFilter').onchange=renderOrders;
-function abrirNotinha(o){if(!o)return;const pag=o.gift?'Presente ♡':o.manual?'Adicionado por você':o.paymentMethod==='stripe'?'Cartão':'Pix';
+function abrirNotinha(o){if(!o)return;const pag=o.gift&&o.manual?'Presente ♡':o.manual?'Adicionado por você':o.paymentMethod==='stripe'?'Cartão':'Pix';
  const desconto=o.discountCents||0,subtotal=(o.totalCents||0)+desconto;
  const itens=(o.items&&o.items.length?o.items:['—']).map(i=>`<div class="item">${esc(i)}</div>`).join('');
  $('#nota').innerHTML=`<div class="notinha"><h3>PRETTY POISON</h3><p class="sub">By Elfka</p><div class="sep"></div>
@@ -347,6 +347,8 @@ function abrirNotinha(o){if(!o)return;const pag=o.gift?'Presente ♡':o.manual?'
  <div class="linha"><span>Desconto</span><b>${desconto?'−'+money(desconto):money(0)}</b></div>
  <div class="linha total"><span>Total</span><b>${money(o.totalCents)}</b></div><div class="sep"></div>
  ${o.gift&&o.giftFrom?`<div class="linha"><span>Presenteado por</span><b>${esc(o.giftFrom)}</b></div>`:''}
+ ${o.giftMessage?`<div class="item">“${esc(o.giftMessage)}”</div>`:''}
+ ${o.giftRecipient&&o.buyerEmail?`<div class="linha"><span>Quem pagou</span><b>${esc(o.buyerName||o.buyerEmail)}</b></div>`:''}
  <div class="linha"><span>Pagamento</span><b>${pag}</b></div>
  <div class="linha"><span>Status</span><b>${o.manual?'Liberado ✓':'Pago ✓'}</b></div><div class="sep"></div>
  <p class="obrigada">${o.manual?'Aproveite seu áudio ♡':'Obrigada pela sua compra ♡'}</p>
