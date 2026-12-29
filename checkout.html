@@ -4606,7 +4606,7 @@ async function createOrder(paymentMethod) {
     }
     showPix(data.order);
     $('pixCard').scrollIntoView({ behavior: 'smooth' });
-    pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 1500);
+    pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 5000);
   } catch (error) {
     if (String(error.message || '').startsWith('coupon_')) {
       const motivo = String(error.message).replace('coupon_', '');
@@ -4777,7 +4777,7 @@ api('/api/account?action=me').then(({ account }) => {
 }).catch(() => { if (!orderId) askAccount(); });
 if (orderId && accessToken) {
   refresh().catch(() => {});
-  pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 1500);
+  pollTimer = setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 5000);
 }
 // Olhinho: mostra ou esconde cada senha.
 for (const input of document.querySelectorAll('#loginBox input[type=password]')) {

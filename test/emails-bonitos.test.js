@@ -10,7 +10,7 @@ test('emails bonitos arredondados esquerda presente especial sem pensou em voce'
  await email.sendWelcome({account:{name:'Ana',email:'ana@exemplo.com',language:'pt'},collectionUrl:'https://prettypoison.vercel.app/colecao.html'});
  const [gift,pix,welcome]=sent;
  for(const m of sent){assert.match(m.htmlContent,/#ffe5ec/);assert.match(m.htmlContent,/border-radius:36px/);assert.match(m.htmlContent,/text-align:left/);assert.doesNotMatch(m.htmlContent,/pensou em você/);}
- assert.match(gift.htmlContent,/Uma mensagem para você/);assert.match(gift.htmlContent,/border-radius:30px/);assert.doesNotMatch(gift.htmlContent,/Resumo do pedido/);
+ assert.match(gift.htmlContent,/Uma mensagem para você/);assert.match(gift.htmlContent,/te enviou um presente/);assert.match(gift.htmlContent,/border-radius:30px/);assert.doesNotMatch(gift.htmlContent,/Resumo do pedido/);
  assert.match(pix.htmlContent,/cid:qr-pix\.gif/);assert.match(pix.htmlContent,/border-radius:26px/);
  assert.match(welcome.htmlContent,/Bem-vindo\(a\)/);
 });
