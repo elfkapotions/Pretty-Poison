@@ -271,7 +271,14 @@ async function go(page,voltando=false){if(!voltando&&page!==pageAtual)historico.
 $$('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='menu'){$('#sidebar').classList.toggle('open');return}if(b.classList.contains('add'))resetProduct();go(b.dataset.go)});
 $('#backBtn').onclick=()=>go(historico.pop()||'dashboard',true);
-$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#menuBtn').onclick=e=>{e.stopPropagation();$('#sidebar').classList.toggle('open')};
+// Menu lateral: tocar fora fecha; arrastar para o lado (esquerda) também fecha.
+document.addEventListener('click',e=>{const sb=$('#sidebar');if(sb.classList.contains('open')&&!sb.contains(e.target))sb.classList.remove('open')});
+let menuToqueX=null,menuToqueY=null;
+$('#sidebar').addEventListener('touchstart',e=>{menuToqueX=e.touches[0].clientX;menuToqueY=e.touches[0].clientY},{passive:true});
+$('#sidebar').addEventListener('touchmove',e=>{if(menuToqueX===null)return;const dx=e.touches[0].clientX-menuToqueX,dy=e.touches[0].clientY-menuToqueY;
+ if(dx<-45&&Math.abs(dx)>Math.abs(dy)){$('#sidebar').classList.remove('open');menuToqueX=null}},{passive:true});
+$('#sidebar').addEventListener('touchend',()=>{menuToqueX=null;menuToqueY=null},{passive:true});
 $('#today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 $('#showPass').onchange=e=>{$('#pass').type=e.target.checked?'text':'password'};
 async function entrar(){ $('#lock').hidden=true; await go('dashboard'); }

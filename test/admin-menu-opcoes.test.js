@@ -11,3 +11,9 @@ test('cupons e áudios com menuzinho ⋯ elegante, sem botões jogados', () => {
   for (const a of ['data-coupon-toggle','data-coupon-edit','data-coupon-del','data-edit','data-toggle','data-del'])
     assert.match(admin, new RegExp(a), a);
 });
+
+test('menu lateral: tocar fora e arrastar para o lado fecham', () => {
+  assert.match(admin, /tocar fora fecha/);
+  assert.match(admin, /dx<-45/);
+  assert.match(admin, /classList\.remove\('open'\)/);
+});
