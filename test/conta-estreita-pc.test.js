@@ -14,8 +14,8 @@ test('conta estreita e vertical só no PC, em Comprar e Minha coleção', () => 
     assert.ok(html.includes('@media (min-width:1024px){\n  html body #loginBox{width:min(460px,calc(100vw - 48px));padding:36px 38px 32px;border-radius:36px}'), nome);
     assert.ok(html.includes('html body #loginBox form{display:flex;flex-direction:column;width:100%}'), nome);
     assert.ok(html.includes('html body #loginBox .abas{width:100%;margin:0 0 22px}'), nome);
-    assert.ok(html.includes('html body #loginBox input{min-height:54px;padding:14px 18px}'), nome);
-    assert.ok(html.includes('html body #loginBox form .btn{width:100%;min-height:56px;margin-top:2px}'), nome);
+    assert.ok(html.includes('html body #loginBox input{min-height:52px;padding:14px 18px}'), nome);
+    assert.ok(html.includes('html body #loginBox form .btn{width:100%;min-height:52px;margin-top:2px}'), nome);
 
     // A regra antiga larga/horizontal saiu de vez, sem remendo por cima.
     assert.ok(!html.includes('Criar conta horizontal no PC'), nome);
