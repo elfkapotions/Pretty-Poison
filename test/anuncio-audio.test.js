@@ -12,20 +12,20 @@ test('anúncio de áudio novo: elegante, sem preço, teste só para a dona', asy
     toEmail: 'prettypoisoncontact@gmail.com', toName: 'Pretty', test: true,
     product: { name: '𓆩♡𓆪 Dream Body: Alcance Seu Corpo dos Sonhos', priceCents: 1490 },
     storeUrl: 'https://prettypoison.vercel.app/',
-    coverUrl: 'https://prettypoison.vercel.app/api/account?action=product-cover&productId=ideal-body',
+    coverUrl: 'https://prettypoison.vercel.app/capa/prod_1.png',
   });
   assert.equal(r.sent, true);
   assert.deepEqual(payload.to, [{ email: 'prettypoisoncontact@gmail.com', name: 'Pretty' }]);
   assert.equal(payload.sender.name, 'Pretty Poison');
   assert.match(payload.subject, /\[Teste\] ♡ Novo áudio na Pretty Poison: Dream Body/);
-  // Sem preço, subtítulo ou liberação no e-mail.
+  // Sem preço no e-mail; título completo e a frase que ela gostou.
   assert.doesNotMatch(payload.htmlContent, /R\$/);
-  assert.doesNotMatch(payload.htmlContent, /Alcance Seu Corpo dos Sonhos/);
+  assert.match(payload.htmlContent, /Dream Body: Alcance Seu Corpo dos Sonhos/);
   assert.doesNotMatch(payload.htmlContent, /liberação automática/);
   assert.doesNotMatch(payload.textContent, /R\$/);
-  assert.match(payload.htmlContent, /Tem áudio novo na loja/);
-  assert.doesNotMatch(payload.htmlContent, /desejos a gente guarda/);
-  assert.match(payload.htmlContent, /product-cover/);
+  assert.match(payload.htmlContent, /áudio novo/);
+  assert.match(payload.htmlContent, /Alguns desejos a gente guarda\. Outros, a gente escuta\./);
+  assert.match(payload.htmlContent, /\/capa\/prod_1\.png/);
   assert.match(payload.htmlContent, /Ver na loja/);
   assert.match(payload.htmlContent, /nenhuma cliente recebeu/);
 });
