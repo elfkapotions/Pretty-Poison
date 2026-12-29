@@ -119,6 +119,14 @@ test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () =
   assert.doesNotMatch(checkoutHtml, /Enviar presente ♡/);
   assert.match(checkoutHtml, /body\.pp-presente-screen \.lib-h1\{font-family:"Playfair Display"[^}]*font-style:italic!important/);
   assert.match(checkoutHtml, /Escolha o áudio/);
+  // Abre no topo (escolha do áudio), sem pular para o código do cupom.
+  assert.match(checkoutHtml, /scrollRestoration = 'manual'/);
+  assert.match(checkoutHtml, /ppPresenteTopo/);
+  // Texto: mensagem de presente (não notinha de presente), pt/en/es.
+  assert.match(checkoutHtml, /mensagem de presente/);
+  assert.doesNotMatch(checkoutHtml, /notinha de presente/);
+  assert.match(checkoutHtml, /gift message/);
+  assert.match(checkoutHtml, /mensaje de regalo/);
   assert.match(checkoutHtml, /Para quem é o presente/);
   assert.match(checkoutHtml, /Choose the audio/);
   assert.match(checkoutHtml, /Elige el audio/);
