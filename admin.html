@@ -139,6 +139,7 @@ th{color:#a48795;font-size:9px;letter-spacing:1px}td{font-size:11px;color:#60495
  <button type="button" data-page="subscribers"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></span>Novidades por e-mail</button>
  <button type="button" data-page="coupons"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4zM9 15l6-6"/><path d="M9 9h.01M15 15h.01"/></svg></span>Cupons de desconto</button>
  </nav><div class="nav-label">Organização</div><nav class="nav">
+ <button type="button" data-page="encomendas"><span class="ico">🧾</span>Notinha de encomenda</button>
  <button type="button" data-page="trash"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></span>Lixeira</button>
  <button type="button" data-page="settings"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>Configurações e dados</button>
  </nav>
@@ -204,6 +205,24 @@ th{color:#a48795;font-size:9px;letter-spacing:1px}td{font-size:11px;color:#60495
  <div class="panel"><div class="panel-head"><h3>Cupons cadastrados</h3></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Desconto</th><th>Validade</th><th>Usos</th><th>Status</th><th></th></tr></thead><tbody id="couponsTable"></tbody></table></div></div>
 </section>
 
+<section class="page" id="page-encomendas"><h2 class="section-title">Notinha de encomenda</h2><p class="section-desc">Preencha a encomenda do combo e gere a notinha para enviar à cliente. O número do pedido é aleatório e nunca repete.</p>
+ <div class="panel"><div class="panel-head"><h3>🧾 Gerar notinha de encomenda</h3></div><form id="notaForm"><div class="form-grid">
+ <div class="form-group"><label for="notaCliente">Cliente</label><input class="field" id="notaCliente" required placeholder="Nome dela"></div>
+ <div class="form-group"><label for="notaContato">Contato</label><input class="field" id="notaContato" placeholder="WhatsApp ou e-mail"></div>
+ <div class="form-group"><label for="notaCombo">Combo escolhido</label><input class="field" id="notaCombo" required list="notaCombos" placeholder="Escolha ou escreva"><datalist id="notaCombos"><option>Temptation</option><option>Venomous X</option><option>Hypnotic Alchemy</option><option>Fatal Alchemy</option><option>Carbon Copy</option><option>Arquétipos</option></datalist></div>
+ <div class="form-group"><label for="notaDetalhes">Detalhes do pedido (opcional)</label><input class="field" id="notaDetalhes" placeholder="Ex.: objetivo, nome da pessoa…"></div>
+ <div class="form-group"><label for="notaValor">Valor (R$)</label><input class="field" id="notaValor" type="number" min="0" step="0.01" required placeholder="50,00"></div>
+ <div class="form-group"><label for="notaCupom">Cupom (opcional)</label><input class="field" id="notaCupom" placeholder="Ex.: MUSA10"></div>
+ <div class="form-group"><label for="notaDesconto">Desconto (R$)</label><input class="field" id="notaDesconto" type="number" min="0" step="0.01" placeholder="0,00"></div>
+ <div class="form-group"><label for="notaPagamento">Pagamento</label><select class="field" id="notaPagamento"><option>Pix</option><option>Cartão</option><option>Outro</option></select></div>
+ <div class="form-group"><label for="notaEntrega">Data de entrega</label><input class="field" id="notaEntrega" type="date" required></div>
+ <div class="form-group"><label for="notaPrazo">Prazo (opcional)</label><input class="field" id="notaPrazo" placeholder="Ex.: até 7 dias úteis"></div>
+ </div><div class="toolbar" style="margin-top:16px"><button class="btn" type="submit" id="gerarNota">🧾 Gerar a nota</button><p class="muted tiny" id="notaStatus" role="status"></p></div></form></div>
+ <div class="panel" id="notaPreviewPanel" hidden><div class="panel-head"><h3>Notinha gerada ♡</h3></div><div id="notaPreview"></div>
+ <div class="toolbar" style="margin-top:16px"><button class="btn" type="button" id="baixarNota">⬇ Baixar imagem</button><button class="btn light" type="button" id="enviarNota">Enviar imagem</button></div></div>
+ <div class="panel"><div class="panel-head"><h3>Notinhas já geradas</h3></div><div id="notaHistorico"><p class="muted tiny">Carregando…</p></div></div>
+</section>
+
 <section class="page" id="page-trash"><h2 class="section-title">Lixeira</h2><p class="section-desc">Arquivos sem uso no Blob. Esvaziar apaga somente o lixo: áudios, capas em uso, clientes e pedidos ficam intactos.</p>
  <div class="panel"><div class="panel-head"><h3>Espaço da loja (Blob)</h3><span><button class="btn light small" id="checkTrash" type="button">Ver o que está pesando</button> <button class="btn danger small" id="emptyTrash" type="button" disabled>Esvaziar o lixo</button></span></div><p class="muted tiny" id="trashStatus" role="status"></p><div id="trashList"></div></div>
 </section>
@@ -230,7 +249,7 @@ let state={products:null,customers:null,subs:null,coupons:null,sales:null,trash:
 let filtro='todas',showHidden=false,editingId=null,modalSaveFn=null,pageAtual='dashboard',historico=[];
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
 async function api(path,options={}){const r=await fetch(path,{credentials:'same-origin',headers:{'content-type':'application/json'},...options});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'erro');e.data=d;e.status=r.status;throw e}return d}
-function erro(e){return ({customer_not_found:'Não achei uma conta com esse e-mail na loja.',already_owned:'Ela já tem esse áudio na coleção. ♡',product_not_found:'Não achei esse áudio na loja. O que você preencheu continua aqui: salva de novo para cadastrar, ou usa Salvar como rascunho.',invalid_coupon_code:'Código do cupom inválido (letras e números, sem espaço).',invalid_coupon_value:'Valor do desconto inválido.',coupon_not_found:'Não achei esse cupom. Confere se ele ainda existe.',coupon_inactive:'Esse cupom está desativado. Ativa ele antes de anunciar.',coupon_expired:'Esse cupom já venceu a validade. Cria um novo antes de anunciar.',invalid_email:'E-mail inválido.',email_not_sent:'Não consegui enviar o e-mail agora. Tenta de novo daqui a pouco.',invalid_name:'O título precisa ter pelo menos 2 letras e no máximo 200. O que você preencheu continua aqui.',consent_required:'Confirma que a pessoa autorizou receber novidades.',product_has_purchases:'Esse áudio já foi comprado.',draft_missing_price:'Para publicar, coloca o preço do áudio primeiro (Editar).',draft_missing_file:'Para publicar, escolhe o arquivo do áudio primeiro (Editar).',product_file_missing:'Escolhe o arquivo do áudio para publicar.',preco_invalido:'Coloca o título e o preço para publicar. Para guardar incompleto, usa Salvar como rascunho.',invalid_price:'Preço inválido.',
+function erro(e){return ({customer_not_found:'Não achei uma conta com esse e-mail na loja.',already_owned:'Ela já tem esse áudio na coleção. ♡',product_not_found:'Não achei esse áudio na loja. O que você preencheu continua aqui: salva de novo para cadastrar, ou usa Salvar como rascunho.',invalid_nota_encomenda:'Confere a notinha: cliente, combo, valor e data de entrega são obrigatórios, e o desconto não pode passar do valor. O que você preencheu continua aqui.',invalid_coupon_code:'Código do cupom inválido (letras e números, sem espaço).',invalid_coupon_value:'Valor do desconto inválido.',coupon_not_found:'Não achei esse cupom. Confere se ele ainda existe.',coupon_inactive:'Esse cupom está desativado. Ativa ele antes de anunciar.',coupon_expired:'Esse cupom já venceu a validade. Cria um novo antes de anunciar.',invalid_email:'E-mail inválido.',email_not_sent:'Não consegui enviar o e-mail agora. Tenta de novo daqui a pouco.',invalid_name:'O título precisa ter pelo menos 2 letras e no máximo 200. O que você preencheu continua aqui.',consent_required:'Confirma que a pessoa autorizou receber novidades.',product_has_purchases:'Esse áudio já foi comprado.',draft_missing_price:'Para publicar, coloca o preço do áudio primeiro (Editar).',draft_missing_file:'Para publicar, escolhe o arquivo do áudio primeiro (Editar).',product_file_missing:'Escolhe o arquivo do áudio para publicar.',preco_invalido:'Coloca o título e o preço para publicar. Para guardar incompleto, usa Salvar como rascunho.',invalid_price:'Preço inválido.',
 product_name_exists:'Já existe um áudio com esse nome na loja. O que você preencheu continua aqui: salva de novo para atualizar o áudio que já existe, ou muda o título para cadastrar outro.',
 product_already_exists:'Esse áudio já está cadastrado. O que você preencheu continua aqui.',
 invalid_product_id:'Não consegui identificar esse áudio. O que você preencheu continua aqui.',
@@ -245,9 +264,9 @@ invalid_cover_size:'A capa precisa ter até 8 MB.',
 product_cover_not_found:'A capa escolhida não chegou na loja. Escolhe a capa de novo e salva outra vez — o resto continua preenchido.',
 tipo_de_arquivo_nao_suportado:'Esse tipo de arquivo não serve. Usa MP4, MOV, MP3, M4A ou WAV para o áudio e JPG, PNG ou WEBP para a capa.',
 custom_product_not_allowed:'Esse item não é um áudio de pronta entrega.'}[e.message]||'Não consegui agora ('+(e.message||'erro')+'). Tenta de novo em instantes.')}
-const titles={dashboard:'Visão geral',orders:'Pedidos',catalog:'Cadastrar áudios',customers:'Clientes e contas',subscribers:'Novidades por e-mail',coupons:'Cupons de desconto',trash:'Lixeira',settings:'Configurações e dados'};
+const titles={dashboard:'Visão geral',orders:'Pedidos',catalog:'Cadastrar áudios',customers:'Clientes e contas',subscribers:'Novidades por e-mail',coupons:'Cupons de desconto',encomendas:'Notinha de encomenda',trash:'Lixeira',settings:'Configurações e dados'};
 async function go(page,voltando=false){if(!voltando&&page!==pageAtual)historico.push(pageAtual);pageAtual=page;$('#backBtn').classList.toggle('show',page!=='dashboard');$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page]||'Admin';$('#sidebar').classList.remove('open');window.scrollTo(0,0);
- try{ if(page==='dashboard')await loadDashboard(); if(page==='orders'){await loadCustomers();renderOrders()} if(page==='catalog')await loadProducts(); if(page==='customers'){await loadCustomers();renderCustomers()} if(page==='subscribers'){await loadCustomers();renderSubs();await loadProducts();renderAnnounce();await loadCoupons();renderAnnounceCoupon()} if(page==='coupons')await loadCoupons(); }catch(e){toast(erro(e))} }
+ try{ if(page==='dashboard')await loadDashboard(); if(page==='orders'){await loadCustomers();renderOrders()} if(page==='catalog')await loadProducts(); if(page==='customers'){await loadCustomers();renderCustomers()} if(page==='subscribers'){await loadCustomers();renderSubs();await loadProducts();renderAnnounce();await loadCoupons();renderAnnounceCoupon()} if(page==='coupons')await loadCoupons(); if(page==='encomendas')await loadNotas(); }catch(e){toast(erro(e))} }
 $$('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='menu'){$('#sidebar').classList.toggle('open');return}if(b.classList.contains('add'))resetProduct();go(b.dataset.go)});
 $('#backBtn').onclick=()=>go(historico.pop()||'dashboard',true);
@@ -304,6 +323,75 @@ function abrirNotinha(o){if(!o)return;const pag=o.manual?'Adicionado por você':
  <p class="site">PRETTYPOISON.VERCEL.APP</p></div>
  <form method="dialog"><button class="btn light">← Voltar</button></form>`;
  $('#nota').showModal()}
+
+// ---- Notinha de encomenda de combo (gerador) ----
+let notaAtual=null;
+function notaHTML(n){const linha=(r,v)=>`<div class="linha"><span>${r}</span><b>${esc(v||'—')}</b></div>`;
+ return `<div class="notinha"><h3>PRETTY POISON</h3><p class="sub">By Elfka</p><div class="sep"></div>
+ <p class="titulo-nota">Recibo de encomenda ♡</p><div class="sep"></div>
+ ${linha('Pedido nº',n.numero)}${linha('Cliente',n.cliente)}${linha('Contato',n.contato)}
+ ${linha('Data',dataBR(n.geradaEm))}${linha('Horário',horaBR(n.geradaEm))}<div class="sep"></div>
+ <div class="linha"><span>Combo</span><b></b></div><div class="item">${esc(n.combo)}</div>
+ ${n.detalhes?`<div class="item">${esc(n.detalhes)}</div>`:''}<div class="sep"></div>
+ ${linha('Subtotal',money(n.subtotalCents))}${linha('Cupom',n.cupom||'Não usou')}
+ ${linha('Desconto',n.descontoCents?'−'+money(n.descontoCents):money(0))}
+ <div class="linha total"><span>Total</span><b>${money(n.totalCents)}</b></div><div class="sep"></div>
+ ${linha('Pagamento',n.pagamento)}${linha('Entrega',n.entrega)}<div class="sep"></div>
+ <p class="obrigada">Obrigada pela sua encomenda ♡</p>
+ <p class="frase">Feito para os desejos que só você conhece</p>
+ <div class="barcode" aria-hidden="true"></div><p class="site">PRETTYPOISON.VERCEL.APP</p></div>`}
+function mostrarNota(n){notaAtual=n;$('#notaPreview').innerHTML=notaHTML(n);$('#notaPreviewPanel').hidden=false;
+ $('#notaPreviewPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+async function loadNotas(){try{const d=await api('/api/admin/products?action=notas-encomenda');window._notas=d.notas||[];
+ $('#notaHistorico').innerHTML=window._notas.length?window._notas.map((n,i)=>`<div class="hist-compra"><p><b>${esc(n.numero)}</b> · ${esc(n.cliente)} · ${esc(n.combo)}<br>${money(n.totalCents)} · entrega ${esc(n.entrega)} · ${dataBR(n.geradaEm)} às ${horaBR(n.geradaEm)}</p><button type="button" class="btn light small" data-nota-enc="${i}">🧾 Ver notinha</button></div>`).join(''):'<p class="muted tiny">Nenhuma notinha gerada ainda.</p>';
+ $$('[data-nota-enc]').forEach(b=>b.onclick=()=>mostrarNota(window._notas[Number(b.dataset.notaEnc)]));
+ }catch(e){$('#notaHistorico').innerHTML='<p class="muted tiny">'+esc(erro(e))+'</p>'}}
+$('#notaForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('#gerarNota');b.disabled=true;
+ const data=$('#notaEntrega').value;const entrega=(data?data.split('-').reverse().join('/'):'')+($('#notaPrazo').value.trim()?' · '+$('#notaPrazo').value.trim():'');
+ const nota={cliente:$('#notaCliente').value.trim(),contato:$('#notaContato').value.trim(),combo:$('#notaCombo').value.trim(),
+  detalhes:$('#notaDetalhes').value.trim(),subtotalCents:Math.round(Number($('#notaValor').value||0)*100),
+  cupom:$('#notaCupom').value.trim(),descontoCents:Math.round(Number($('#notaDesconto').value||0)*100),
+  pagamento:$('#notaPagamento').value,entrega};
+ try{const d=await api('/api/admin/products',{method:'POST',body:JSON.stringify({action:'nota-encomenda',nota})});
+  mostrarNota(d.nota);$('#notaStatus').textContent='Pronto! Pedido '+d.nota.numero+' gerado. 💗';toast('Notinha gerada. ♡');loadNotas();
+ }catch(err){$('#notaStatus').textContent=erro(err);toast(erro(err))}finally{b.disabled=false}});
+// Desenha a notinha como imagem (recibo térmico) para baixar/enviar.
+function notaCanvas(n){const W=760,P=56,c=document.createElement('canvas'),x=c.getContext('2d');
+ const fonte=(t,b)=>`${b?'700 ':''}${t}px "Courier New",monospace`;
+ const linhas=[];const quebra=(txt,max)=>{const out=[];let atual='';for(const palavra of String(txt||'').split(/\s+/)){if((atual+' '+palavra).trim().length>max){if(atual)out.push(atual);atual=palavra}else atual=(atual+' '+palavra).trim()}if(atual)out.push(atual);return out.length?out:['—']};
+ const par=(r,v)=>linhas.push(['par',r,String(v||'—')]);
+ linhas.push(['centro','PRETTY POISON',40,1],['centro','BY ELFKA',20,0],['sep'],['centro','RECIBO DE ENCOMENDA ♡',24,1],['sep']);
+ par('Pedido nº',n.numero);par('Cliente',n.cliente);par('Contato',n.contato);par('Data',dataBR(n.geradaEm));par('Horário',horaBR(n.geradaEm));
+ linhas.push(['sep'],['item','Combo: '+n.combo]);if(n.detalhes)linhas.push(['item',n.detalhes]);
+ linhas.push(['sep']);par('Subtotal',money(n.subtotalCents));par('Cupom',n.cupom||'Não usou');
+ par('Desconto',n.descontoCents?'−'+money(n.descontoCents):money(0));linhas.push(['total','Total',money(n.totalCents)],['sep']);
+ par('Pagamento',n.pagamento);par('Entrega',n.entrega);
+ linhas.push(['sep'],['centro','OBRIGADA PELA SUA ENCOMENDA ♡',21,1],['centro','Feito para os desejos que só você conhece',20,0],['barcode'],['centro','PRETTYPOISON.VERCEL.APP',19,0]);
+ let H=70;for(const l of linhas)H+=l[0]==='sep'?34:l[0]==='barcode'?92:l[0]==='centro'?(l[2]+22):l[0]==='item'?quebra(l[1],42).length*32:36;
+ c.width=W;c.height=H+70;
+ x.fillStyle='#ffe5ec';x.fillRect(0,0,W,c.height);
+ x.fillStyle='#fffef9';x.beginPath();x.moveTo(28,28);x.lineTo(W-28,28);x.lineTo(W-28,c.height-44);
+ for(let px=W-28;px>28;px-=36){x.lineTo(px-18,c.height-24);x.lineTo(px-36,c.height-44)}x.closePath();x.fill();
+ x.fillStyle='rgba(242,139,181,.55)';x.fillRect(56,20,110,28);x.fillRect(W-166,20,110,28);
+ x.fillStyle='#3a2a30';let y=96;
+ for(const l of linhas){
+  if(l[0]==='sep'){x.strokeStyle='#d9a7bc';x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(P,y-14);x.lineTo(W-P,y-14);x.stroke();x.setLineDash([]);y+=20;continue}
+  if(l[0]==='barcode'){let bx=P+20;const semente=String(n.numero);let s=0;for(const ch of semente)s+=ch.charCodeAt(0);
+   x.fillStyle='#3a2a30';while(bx<W-P-20){s=(s*1103515245+12345)%2147483648;const w=2+(s%7);if(s%3)x.fillRect(bx,y-24,w,64);bx+=w+3}y+=68;continue}
+  if(l[0]==='centro'){x.font=fonte(l[2],l[3]);x.textAlign='center';x.fillText(l[1],W/2,y);y+=l[2]+22;continue}
+  if(l[0]==='item'){x.font=fonte(24,1);x.textAlign='left';for(const t of quebra(l[1],42)){x.fillText(t,P,y);y+=32}continue}
+  const grande=l[0]==='total';x.font=fonte(grande?30:24,grande);x.textAlign='left';x.fillText(l[1].toUpperCase(),P,y);
+  let tam=grande?30:24;x.font=fonte(tam,1);
+  while(tam>15&&x.measureText(l[2]).width>W-2*P-x.measureText(l[1].toUpperCase()).width-24){tam-=2;x.font=fonte(tam,1)}
+  x.textAlign='right';x.fillText(l[2],W-P,y);y+=36}
+ return c}
+function notaArquivo(n){return new Promise(res=>notaCanvas(n).toBlob(b=>res(new File([b],'notinha-'+n.numero+'.png',{type:'image/png'})),'image/png'))}
+$('#baixarNota').onclick=async()=>{if(!notaAtual)return;const f=await notaArquivo(notaAtual);
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Imagem da notinha baixada. ♡')};
+$('#enviarNota').onclick=async()=>{if(!notaAtual)return;const f=await notaArquivo(notaAtual);
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Notinha Pretty Poison '+notaAtual.numero})}catch{}}
+ else $('#baixarNota').click()};
+
 function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#exportOrders').onclick=()=>{download('pedidos-pretty-poison.csv','data;nome;email;produtos;valor;status\n'+allOrders().map(o=>[dataBR(o.at),o.name||'',o.email,o.items.join(' + '),(o.totalCents/100).toFixed(2).replace('.',','),o.manual?'adicionado':'pago'].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n'));toast('Pedidos exportados. ♡')};
 $('#addOrder').onclick=()=>openGrant();$('#addCustomer').onclick=()=>openGrant();
