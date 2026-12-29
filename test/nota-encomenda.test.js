@@ -44,3 +44,28 @@ test('Admin tem gerador de notinha de encomenda com imagem para baixar/enviar', 
   assert.match(admin, /navigator\.share/);
   assert.match(admin, /número.*nunca repete/i);
 });
+
+test('e-mail de compra confirmada leva a notinha fiscal junto da liberação', async () => {
+  const { createEmailAdapter } = await import('../lib/email.js');
+  let payload;
+  const email = createEmailAdapter(
+    { BREVO_API_KEY: 'teste', EMAIL_FROM: 'loja@prettypoison.example', PUBLIC_BASE_URL: 'https://prettypoison.vercel.app' },
+    async (url, opts) => { payload = JSON.parse(opts.body); return { ok: true, status: 201 }; },
+  );
+  const order = {
+    id: 'pedido-1', language: 'pt', currency: 'BRL', totalCents: 1799, discountCents: 200,
+    couponCode: 'MUSA10', paidAt: '2026-12-28T23:45:00-03:00',
+    customer: { name: 'Maria', email: 'maria@email.com' },
+    items: [{ name: 'Banho de Vênus', priceCents: 1999 }],
+    payment: { provider: 'mercado_pago' },
+  };
+  const r = await email.sendOrderPaid({ order, downloadUrl: 'https://prettypoison.vercel.app/baixar', collectionUrl: 'https://prettypoison.vercel.app/colecao.html' });
+  assert.equal(r.sent, true);
+  for (const trecho of ['Resumo do pedido', 'Maria', 'maria@email.com', '28/12/2026', '23:45', 'Banho de Vênus', 'MUSA10', 'Pago ✓', 'Pix', 'PRETTYPOISON.VERCEL.APP', 'Baixar meu áudio'])
+    assert.match(payload.htmlContent, new RegExp(trecho.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), trecho);
+  assert.match(payload.htmlContent, /R\$\s?19,99/);
+  assert.match(payload.htmlContent, /R\$\s?17,99/);
+  assert.match(payload.textContent, /RESUMO DO PEDIDO/);
+  assert.match(payload.textContent, /Total: R\$\s?17,99/);
+  assert.match(payload.textContent, /https:\/\/prettypoison\.vercel\.app\/baixar/);
+});
