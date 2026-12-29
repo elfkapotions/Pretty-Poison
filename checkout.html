@@ -1733,10 +1733,6 @@ body.pp-presente-screen .lib-h1{font-size:clamp(2.5rem,9vw,3.6rem)!important;lin
 body.pp-presente-screen .lib-sub{margin-top:8px;letter-spacing:.22em}
 body.pp-presente-screen main .card{margin:22px 0!important;padding:26px 22px!important;border-radius:28px}
 body.pp-presente-screen main h2{font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-size:1.55rem!important;line-height:1.2;margin:0 0 6px;color:#8a2f5c}
-body.pp-presente-screen #catalogCard h2::before,body.pp-presente-screen #giftFields h3::before,body.pp-presente-screen .pp-gift-step3::before{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:#262326;color:#fff;font:600 .85rem Manrope,system-ui,sans-serif;font-style:normal;vertical-align:2px}
-body.pp-presente-screen #catalogCard h2::before{content:"1"}
-body.pp-presente-screen #giftFields h3::before{content:"2"}
-body.pp-presente-screen .pp-gift-step3::before{content:"3"}
 body.pp-presente-screen .pp-hint,body.pp-presente-screen #buyerCard>.pp-sub{margin:0 0 18px;line-height:1.6}
 body.pp-presente-screen #products{display:flex;flex-direction:column;gap:14px}
 body.pp-presente-screen #products .pp-row{padding:14px!important;border-radius:22px!important;box-shadow:none!important}
@@ -1750,6 +1746,10 @@ body.pp-presente-screen #giftFields :is(input,textarea),body.pp-presente-screen 
 body.pp-presente-screen #giftFields :is(input,textarea):focus,body.pp-presente-screen #buyerCard>label input:focus{outline:2px solid rgba(201,69,127,.45);outline-offset:2px}
 body.pp-presente-screen .pp-gift-step3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:1.55rem;line-height:1.2;color:#8a2f5c;margin:4px 0 16px}
 body.pp-presente-screen .pp-cupom{margin-top:18px;opacity:.96}
+
+/* Campos do presente com contorno visivel e elegante */
+body.pp-presente-screen #giftFields :is(input,textarea),body.pp-presente-screen #buyerCard>label input,body.pp-presente-screen #cupomInput{border:1.5px solid rgba(201,69,127,.45)!important;background:#fff!important;color:#4d1f35!important}
+body.pp-presente-screen #giftFields :is(input,textarea)::placeholder{color:#b07a94!important;opacity:1}
 @media (max-width:640px){body.pp-presente-screen main .card{padding:22px 16px!important;margin:18px 0!important}body.pp-presente-screen #giftFields{padding:20px 16px 4px}body.pp-presente-screen main h2,body.pp-presente-screen #giftFields h3,body.pp-presente-screen .pp-gift-step3{font-size:1.4rem}}
 
 /* Sacola vazia: respiro harmonico e botao visivel, mesmo tamanho dos outros, sem sombra */
