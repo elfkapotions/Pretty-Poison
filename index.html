@@ -2223,7 +2223,7 @@ applyLang();
       <ol><li>Toque em <b>Ir para o pagamento</b>. Você será levado(a) à página do Pix.</li><li>Copie o código (ou escaneie o QR Code) e pague no app do seu banco.</li><li>Aguarde a confirmação nessa página, sem precisar enviar comprovante.</li><li>Seu áudio é liberado automaticamente em <b>Minha coleção</b>.</li></ol>
     </div>
   </div>
-  <div class="stack cart-actions"><a class="btn block" id="cartCheckout" href="/checkout.html" hidden>Ir para o pagamento</a><button class="btn glassbtn fechar-discreto" id="cclose" type="button">Fechar</button></div>
+  <div class="stack cart-actions"><a class="btn block" id="cartCheckout" href="/checkout.html" hidden>Ir para o pagamento</a><button class="btn glassbtn block" id="cclose" type="button">Fechar</button></div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Feedback ampliado">
@@ -2267,7 +2267,7 @@ applyLang();
         <div class="acts stack" data-for="c">
           <a class="btn block" id="mCheckout" href="/checkout.html">Ir para o pagamento</a>
         </div>
-        <div class="fw stack"><button class="btn glassbtn fechar-discreto" id="fechar" type="button">Fechar</button></div>
+        <div class="fw stack"><button class="btn glassbtn block" id="fechar" type="button">Fechar</button></div>
       </div>
     </div>
   </div>
@@ -5845,19 +5845,13 @@ html body #cart #cartFull:not([hidden]){
 }
 html body #cart #cartEmpty:not([hidden]){flex:1 1 auto;min-height:0}
 html body #cart .cart-actions{
-  flex:none;margin-top:12px!important;padding:0 8px 4px;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
+  flex:none;margin-top:0!important;padding:14px 8px 6px;
+  display:flex;flex-direction:column;align-items:stretch;gap:12px;
 }
 html body #cart #cartCheckout{width:100%;box-shadow:none!important}
+html body #cart .cart-actions .btn{margin:0!important}
 html body #cart #cartCheckout[hidden]{display:none!important}
-/* Fechar discreto: pequeno, sem competir com o botão principal */
-html body .fechar-discreto{
-  width:auto!important;min-width:150px;min-height:40px!important;
-  padding:8px 28px!important;font-size:.88rem!important;font-weight:600!important;
-  box-shadow:none!important;text-shadow:none!important;
-}
 html body #modal .foot{gap:10px!important}
-html body #modal .fw{align-items:center;margin-top:0!important}
 html body #zclose{box-shadow:none!important}
 @media (min-width:1024px){
   html body #cart #cartFull:not([hidden]){display:grid!important;align-content:start;overflow-y:auto!important}
