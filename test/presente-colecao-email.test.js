@@ -42,7 +42,7 @@ test('presente guarda quem presenteou; sem nome não adiciona', async () => {
   assert.equal(order.giftFrom, 'Maria Clara');
 });
 
-test('e-mail de presente leva nome de quem presenteou no corpo e na notinha', async () => {
+test('e-mail de presente leva nome de quem presenteou, sem notinha para a presenteada', async () => {
   const { store, account } = await loja();
   const { order } = await grantProductToCustomer({
     store, config, email: account.email, productId: 'banho', gift: true, giftFrom: 'Maria Clara',
@@ -55,11 +55,11 @@ test('e-mail de presente leva nome de quem presenteou no corpo e na notinha', as
   assert.equal(r.sent, true);
   assert.equal(enviados.length, 1);
   assert.match(enviados[0].subject, /presente de Maria Clara/);
-  assert.match(enviados[0].htmlContent, /Maria Clara<\/strong> presenteou você/);
-  assert.match(enviados[0].htmlContent, /Presenteado por/);
+  assert.match(enviados[0].htmlContent, /Maria Clara<\/strong> pensou em você/);
+  assert.doesNotMatch(enviados[0].htmlContent, /Presenteado por|Resumo do pedido|R\$/);
   assert.match(enviados[0].htmlContent, /Banho de Vênus/);
   assert.match(enviados[0].htmlContent, /Abrir minha coleção/);
-  assert.match(enviados[0].textContent, /Presenteado por: Maria Clara/);
+  assert.doesNotMatch(enviados[0].textContent, /Presenteado por|Resumo do pedido/);
 });
 
 test('e-mail normal avisa áudio novo na coleção, sem presente', async () => {
