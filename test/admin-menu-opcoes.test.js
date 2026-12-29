@@ -17,3 +17,10 @@ test('menu lateral: tocar fora e arrastar para o lado fecham', () => {
   assert.match(admin, /dx<-45/);
   assert.match(admin, /classList\.remove\('open'\)/);
 });
+
+test('notinha no celular rola inteira sem cortar topo nem cobrir botão', () => {
+  assert.match(admin, /#nota\{[^}]*max-height:calc\(100dvh - 24px\)/);
+  assert.match(admin, /#nota\{[^}]*overflow-y:auto/);
+  assert.match(admin, /#nota\{[^}]*margin:auto/);
+  assert.match(admin, /button\{box-shadow:none!important\}/);
+});
