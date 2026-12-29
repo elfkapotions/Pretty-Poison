@@ -29,15 +29,26 @@ test('avisos da dona vão para o e-mail oficial com nome, produto e valor', asyn
   });
   await adapter.sendOwnerNewAccount({ account: { name: 'Cliente', email: 'c@exemplo.com' } });
   await adapter.sendOwnerOrderPaid({ order: {
+    id: 'ord_aviso_dona', currency: 'BRL',
     customer: { name: 'Cliente', email: 'c@exemplo.com' },
-    items: [{ name: 'Banho de Vênus' }], totalCents: 1999, paymentMethod: 'pix',
+    items: [{ name: 'Banho de Vênus' }], totalCents: 1799, discountCents: 200,
+    couponCode: 'DESEJO10', paymentMethod: 'pix',
+    paidAt: '2026-12-29T05:47:00.000Z', createdAt: '2026-12-29T05:40:00.000Z',
   } });
   assert.equal(sent.length, 2);
   assert.equal(sent[0].to[0].email, 'prettypoisoncontact@gmail.com');
   assert.match(sent[0].textContent, /c@exemplo\.com/);
   assert.equal(sent[1].to[0].email, 'prettypoisoncontact@gmail.com');
+  assert.match(sent[1].subject, /compra de pronta entrega paga/);
   assert.match(sent[1].textContent, /Banho de Vênus/);
-  assert.match(sent[1].textContent, /19,99/);
+  assert.match(sent[1].textContent, /17,99/);
+  // Notinha fiscal completa no aviso da dona, sem faltar nada.
+  for (const trecho of [/Resumo do pedido/i, /Cliente: Cliente/, /E-mail: c@exemplo\.com/,
+    /Data:/, /Horário:/, /Subtotal: R\$\s?19,99/, /Cupom: DESEJO10/,
+    /Desconto: −R\$\s?2,00/, /Total: R\$\s?17,99/, /Pagamento: Pix/, /Status: Pago ✓/]) {
+    assert.match(sent[1].textContent, trecho);
+  }
+  assert.match(sent[1].htmlContent, /border-radius:0;width:64px/); // fitinha quadrada
 });
 
 test('cadastro avisa a dona e events exige senha e não expõe segredos', async () => {
