@@ -102,6 +102,12 @@ test('e-mails do presente: presenteada recebe liberação sem notinha, comprador
   assert.match(enviados[1].htmlContent, /Resumo do pedido/);
   assert.match(enviados[1].htmlContent, /Presente para/);
   assert.doesNotMatch(enviados[1].htmlContent, /Baixar meu áudio/);
+  // Audio liberado e so de quem recebe; quem envia ve "Audio do presente".
+  assert.match(enviados[0].htmlContent, /Seu áudio liberado/);
+  assert.doesNotMatch(enviados[1].htmlContent, /Seu áudio liberado/);
+  assert.doesNotMatch(enviados[1].textContent, /Seu áudio liberado/);
+  assert.match(enviados[1].htmlContent, /Áudio do presente/);
+  assert.match(enviados[1].textContent, /Áudio do presente/);
 });
 
 test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () => {
