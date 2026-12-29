@@ -91,7 +91,7 @@ test('e-mails do presente: presenteada recebe liberação sem notinha, comprador
   assert.match(enviados[0].subject, /presente de Maria Clara/);
   assert.match(enviados[0].htmlContent, /Para você brilhar/);
   assert.match(enviados[0].htmlContent, /Uma mensagem para você/);
-  assert.match(enviados[0].htmlContent, /pensou em você/);
+  assert.doesNotMatch(enviados[0].htmlContent, /pensou em você/);
   assert.doesNotMatch(enviados[0].htmlContent, /Resumo do pedido|Presenteado por|R\$/);
   assert.doesNotMatch(enviados[0].textContent, /Resumo do pedido|R\$/);
   assert.match(enviados[0].htmlContent, /Ana Linda/);

@@ -77,7 +77,7 @@ test('Brevo recebe headers e corpo corretos sem expor pathname', async () => {
   assert.match(request.body.htmlContent, /Muito obrigada pela sua compra/);
   assert.match(request.body.htmlContent, /<meta name="color-scheme" content="light only">/);
   assert.match(request.body.htmlContent, /<meta name="supported-color-schemes" content="light only">/);
-  assert.match(request.body.htmlContent, /<img src="https:\/\/loja\.exemplo\/api\/logo\.png" width="84" height="80" alt="Pretty Poison"/);
+  assert.match(request.body.htmlContent, /<img src="https:\/\/loja\.exemplo\/api\/logo\.png" width="78" height="74" alt="Pretty Poison"/);
   assert.match(request.body.htmlContent, /PRETTY POISON/);
   assert.match(request.body.htmlContent, /ÁUDIOS SUBLIMINARES/);
   assert.match(request.body.htmlContent, /Minha coleção/);
