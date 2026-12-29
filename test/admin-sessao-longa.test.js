@@ -22,15 +22,15 @@ function mockRes() {
 }
 const ctx = { env, store: { getJson: async () => null }, email: { enabled: false } };
 
-test('sessão do Admin dura 30 dias (token e cookie)', async () => {
-  assert.equal(ADMIN_SESSION_TTL_MS, 30 * 24 * 3600_000);
+test('sessão do Admin dura 5 dias (token e cookie)', async () => {
+  assert.equal(ADMIN_SESSION_TTL_MS, 5 * 24 * 3600_000);
   const token = adminLogin({ password: env.ADMIN_PASSWORD, env, now });
   const req = { headers: { cookie: `pp_admin=${encodeURIComponent(token)}` } };
-  // 29 dias depois ainda entra; 31 dias depois, não.
-  await requireAdmin(req, env, now + 29 * 24 * 3600_000, ctx.store);
-  await assert.rejects(() => requireAdmin(req, env, now + 31 * 24 * 3600_000, ctx.store));
+  // 4 dias depois ainda entra; 6 dias depois, não (pede senha).
+  await requireAdmin(req, env, now + 4 * 24 * 3600_000, ctx.store);
+  await assert.rejects(() => requireAdmin(req, env, now + 6 * 24 * 3600_000, ctx.store));
   const cookie = adminCookieHeader(token, { now });
-  assert.match(cookie, /Max-Age=2592000/);
+  assert.match(cookie, /Max-Age=432000/);
   assert.match(cookie, /HttpOnly/);
   assert.match(cookie, /SameSite=Lax/);
 });
@@ -44,7 +44,7 @@ test('abrir o Admin com sessão válida entra direto e renova; sem sessão pede 
   const res = mockRes();
   await adminLoginHandler(req, res, ctx);
   assert.equal(res.statusCode, 200);
-  assert.match(res.headers['set-cookie'], /Max-Age=2592000/);
+  assert.match(res.headers['set-cookie'], /Max-Age=432000/);
 
   const res2 = mockRes();
   await adminLoginHandler({ ...req, headers: { host: 'prettypoison.vercel.app' } }, res2, ctx);

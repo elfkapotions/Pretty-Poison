@@ -32,6 +32,6 @@ test('admin confere tudo antes de enviar e avisa em português o que faltou', ()
 test('senha tem mostrar/ocultar e entrar funciona', () => {
   assert.ok(admin.includes('id="showPass"'));
   assert.ok(admin.includes('Mostrar senha'));
-  assert.ok(admin.includes("$('#pass').type=e.target.checked?'text':'password'"));
+  assert.ok(admin.includes("$('#showPass').onclick"));
   assert.ok(admin.includes('id="lockBtn">Entrar</button>'));
 });
