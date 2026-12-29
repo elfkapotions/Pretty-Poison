@@ -1940,6 +1940,16 @@ if (GIFT_SCREEN) {
   ppPresenteTopo();
   window.addEventListener('load', ppPresenteTopo);
   window.ppPresenteTopo = ppPresenteTopo;
+  // Teclado nao abre sozinho no cupom ao abrir/atualizar: campo so
+  // aceita foco depois do toque da pessoa; foco restaurado e solto.
+  const cupom = document.querySelector('#cupomInput');
+  if (cupom) {
+    cupom.readOnly = true;
+    cupom.addEventListener('pointerdown', () => { cupom.readOnly = false; }, { once: true });
+  }
+  const soltarFoco = () => { if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) document.activeElement.blur(); ppPresenteTopo(); };
+  window.addEventListener('pageshow', soltarFoco);
+  window.addEventListener('load', soltarFoco);
 }
 let orderId = params.get('order');
 let accessToken = params.get('token')
