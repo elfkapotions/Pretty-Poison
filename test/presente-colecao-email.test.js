@@ -55,7 +55,7 @@ test('e-mail de presente leva nome de quem presenteou, sem notinha para a presen
   assert.equal(r.sent, true);
   assert.equal(enviados.length, 1);
   assert.match(enviados[0].subject, /presente de Maria Clara/);
-  assert.match(enviados[0].htmlContent, /Maria Clara<\/strong> pensou em você/);
+  assert.match(enviados[0].htmlContent, /Maria Clara<\/strong> presenteou você/); assert.doesNotMatch(enviados[0].htmlContent, /pensou em você/);
   assert.doesNotMatch(enviados[0].htmlContent, /Presenteado por|Resumo do pedido|R\$/);
   assert.match(enviados[0].htmlContent, /Banho de Vênus/);
   assert.match(enviados[0].htmlContent, /Abrir minha coleção/);
