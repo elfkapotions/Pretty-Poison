@@ -138,4 +138,10 @@ test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () =
   assert.match(checkoutHtml, /pp-escolher/);
   assert.match(checkoutHtml, /btn block pp-escolher/);
   assert.doesNotMatch(checkoutHtml, /btn glassbtn block';\s*\n\s*voltar\.href/);
+  // Profissional: 3 passos numerados, hierarquia e dados claros.
+  assert.match(checkoutHtml, /Presente profissional: hierarquia/);
+  assert.match(checkoutHtml, /Seus dados e pagamento/);
+  assert.match(checkoutHtml, /Your details and payment/);
+  assert.match(checkoutHtml, /Tus datos y pago/);
+  assert.match(checkoutHtml, /insertBefore\(giftFields, firstBuyerLabel\)/);
 });
