@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/capa/:id.png", "destination": "/api/account?action=product-cover&productId=:id" }
+  ]
+}
