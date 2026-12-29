@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MemoryStore } from '../lib/store.js';
-import { gerarNotaEncomenda, listarNotasEncomenda } from '../lib/nota-encomenda.js';
+import { gerarNotaEncomenda, listarNotasEncomenda, excluirNotaEncomenda } from '../lib/nota-encomenda.js';
 
 const entrada = {
   cliente: 'Maria', contato: 'maria@email.com', combo: 'Temptation',
@@ -68,4 +68,21 @@ test('e-mail de compra confirmada leva a notinha fiscal junto da liberação', a
   assert.match(payload.textContent, /RESUMO DO PEDIDO/);
   assert.match(payload.textContent, /Total: R\$\s?17,99/);
   assert.match(payload.textContent, /https:\/\/prettypoison\.vercel\.app\/baixar/);
+});
+
+test('excluir notinha: sai do histórico e o número nunca repete', async () => {
+  const store = new MemoryStore();
+  const a = await gerarNotaEncomenda({ store, input: entrada, sorteio: () => 111111 });
+  await excluirNotaEncomenda({ store, numero: a.numero });
+  assert.equal((await listarNotasEncomenda({ store })).length, 0);
+  // Mesmo sorteando o número excluído, gera outro: número reservado para sempre.
+  const sorteios = [111111, 222222];
+  const b = await gerarNotaEncomenda({ store, input: entrada, sorteio: () => sorteios.shift() });
+  assert.equal(b.numero, 'PP-222222');
+  await assert.rejects(excluirNotaEncomenda({ store, numero: a.numero }), /nota_not_found/);
+  await assert.rejects(excluirNotaEncomenda({ store, numero: 'lixo' }), /nota_not_found/);
+  const admin = readFileSync(new URL('../admin.html', import.meta.url), 'utf8');
+  assert.match(admin, /Excluir notinha/);
+  assert.match(admin, /nota-encomenda-excluir/);
+  assert.match(admin, /confirm\('Excluir a notinha/);
 });
