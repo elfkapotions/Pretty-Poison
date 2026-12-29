@@ -97,7 +97,7 @@ test('e-mails do presente: presenteada recebe liberação+notinha, compradora co
   assert.doesNotMatch(enviados[1].htmlContent, /Baixar meu áudio/);
 });
 
-test('tela de comprar e sacola têm presente nos 3 idiomas', () => {
+test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () => {
   assert.match(checkoutHtml, /É um presente para outra pessoa/);
   assert.match(checkoutHtml, /giftRecipientEmail/);
   assert.match(checkoutHtml, /It's a gift for someone else/);
@@ -110,4 +110,21 @@ test('tela de comprar e sacola têm presente nos 3 idiomas', () => {
   assert.match(indexHtml, /Send a gift/);
   assert.match(indexHtml, /Enviar un regalo/);
   assert.match(indexHtml, /menuGift/);
+  // Menu abre a tela própria de presentear; sacola não tem Presentear alguém.
+  assert.match(indexHtml, /href="\/checkout\.html\?gift=1" id="menuGift"/);
+  assert.doesNotMatch(indexHtml, /cartGift/);
+  // Tela de presentear: escolher áudio, para quem, sem sombra, botões iguais.
+  assert.match(checkoutHtml, /pp-presente-screen/);
+  assert.match(checkoutHtml, /Escolha o áudio/);
+  assert.match(checkoutHtml, /Para quem é o presente/);
+  assert.match(checkoutHtml, /Choose the audio/);
+  assert.match(checkoutHtml, /Elige el audio/);
+  assert.match(checkoutHtml, /GIFT_SCREEN \? all/);
+  // Sacola vazia: botão Escolher áudios visível (preto), 52px, sem sombra.
+  assert.match(checkoutHtml, /precisa ter conta no site com esse e-mail/);
+  assert.match(checkoutHtml, /needs an account on the site with that email/);
+  assert.match(checkoutHtml, /necesita tener una cuenta en el sitio con ese correo/);
+  assert.match(checkoutHtml, /pp-escolher/);
+  assert.match(checkoutHtml, /btn block pp-escolher/);
+  assert.doesNotMatch(checkoutHtml, /btn glassbtn block';\s*\n\s*voltar\.href/);
 });
