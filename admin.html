@@ -79,19 +79,29 @@ th{color:#a48795;font-size:9px;letter-spacing:1px}td{font-size:11px;color:#60495
 #page-orders td:nth-child(6){grid-column:1/-1;color:var(--muted);font-size:11px}
 #page-orders .toolbar .search{max-width:none;flex:1 1 100%}
 }
-/* Notinha do pedido */
-#nota{border:0;border-radius:22px;padding:0;max-width:min(420px,94vw);background:transparent}
-#nota::backdrop{background:rgba(84,36,59,.35)}
-.notinha{background:#fffdfb;border:1px solid #f3dbe6;border-radius:20px;padding:26px 24px 20px;box-shadow:0 18px 44px rgba(84,36,59,.16);color:#3d2430}
-.notinha h3{font:600 21px Lora,serif;text-align:center;letter-spacing:2px;margin:0}
-.notinha .sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin:3px 0 0}
-.notinha .sep{border-top:1.5px dashed #e8b9cd;margin:16px 0}
-.notinha .linha{display:flex;justify-content:space-between;gap:16px;font-size:13px;padding:4px 0}
-.notinha .linha span{color:var(--muted);flex:none}
-.notinha .linha b{text-align:right;font-weight:600;word-break:break-word}
+/* Notinha fiscal do pedido — recibo térmico fofo (referência dela, 2026-12-28) */
+#nota{border:0;border-radius:26px;padding:18px 14px 14px;max-width:min(430px,96vw);max-height:94dvh;overflow:auto;background:linear-gradient(165deg,#fff0f6,#ffe5ec);box-shadow:none}
+#nota::backdrop{background:rgba(84,36,59,.38)}
+.notinha{position:relative;background:#fffef9;color:#3a2a30;font:13px/1.65 "Courier New",ui-monospace,monospace;padding:30px 24px 34px;margin-top:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97.5% 100%,95% calc(100% - 10px),92.5% 100%,90% calc(100% - 10px),87.5% 100%,85% calc(100% - 10px),82.5% 100%,80% calc(100% - 10px),77.5% 100%,75% calc(100% - 10px),72.5% 100%,70% calc(100% - 10px),67.5% 100%,65% calc(100% - 10px),62.5% 100%,60% calc(100% - 10px),57.5% 100%,55% calc(100% - 10px),52.5% 100%,50% calc(100% - 10px),47.5% 100%,45% calc(100% - 10px),42.5% 100%,40% calc(100% - 10px),37.5% 100%,35% calc(100% - 10px),32.5% 100%,30% calc(100% - 10px),27.5% 100%,25% calc(100% - 10px),22.5% 100%,20% calc(100% - 10px),17.5% 100%,15% calc(100% - 10px),12.5% 100%,10% calc(100% - 10px),7.5% 100%,5% calc(100% - 10px),2.5% 100%,0 calc(100% - 10px))}
+.notinha::before,.notinha::after{content:"";position:absolute;top:-2px;width:64px;height:18px;background:rgba(242,139,181,.55)}
+.notinha::before{left:14px}.notinha::after{right:14px}
+.notinha h3{font:700 22px "Courier New",monospace;text-align:center;letter-spacing:3px;margin:6px 0 0}
+.notinha .sub{text-align:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:2px 0 0;color:#8a6a76}
+.notinha .titulo-nota{text-align:center;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0}
+.notinha .sep{border-top:2px dashed #d9a7bc;margin:14px 0}
+.notinha .linha{display:flex;justify-content:space-between;gap:18px;padding:2px 0}
+.notinha .linha span{flex:none;text-transform:uppercase;font-size:12px;letter-spacing:.5px}
+.notinha .linha b{text-align:right;font-weight:700;word-break:break-word}
+.notinha .item{padding:2px 0;font-weight:700;word-break:break-word}
 .notinha .total{font-size:16px}
-.notinha .obrigada{text-align:center;color:var(--pink);font:italic 15px Lora,serif;margin:4px 0 0}
-.notinha .btn{width:100%;margin-top:18px}
+.notinha .obrigada{text-align:center;margin:0;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.notinha .frase{text-align:center;color:var(--pink);margin:4px 0 0;font-size:12px}
+.notinha .barcode{height:52px;margin:16px 6px 4px;background:repeating-linear-gradient(90deg,#3a2a30 0 2px,transparent 2px 5px,#3a2a30 5px 6px,transparent 6px 10px,#3a2a30 10px 13px,transparent 13px 16px,#3a2a30 16px 17px,transparent 17px 21px)}
+.notinha .site{text-align:center;font-size:11px;letter-spacing:2px;margin:0;color:#8a6a76}
+#nota .btn{width:100%;margin-top:14px;box-shadow:none}
+.hist-compra{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;background:rgba(255,255,255,.65)}
+.hist-compra p{margin:0 0 10px}
+.hist-compra .btn{width:100%;box-shadow:none}
 /* Cabeçalho do Admin no celular: nada cortado nem sobreposto (2026-12-28) */
 @media(max-width:700px){
 .top{gap:8px}
@@ -214,6 +224,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=c=>(Number(c||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const dataBR=iso=>{const d=new Date(iso||'');return isNaN(d)?'—':d.toLocaleDateString('pt-BR')};
+const horaBR=iso=>{const d=new Date(iso||'');return isNaN(d)?'—':d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
 const fmtMB=b=>(Number(b||0)/1048576).toFixed(1).replace('.',',')+' MB';
 let state={products:null,customers:null,subs:null,coupons:null,sales:null,trash:null};
 let filtro='todas',showHidden=false,editingId=null,modalSaveFn=null,pageAtual='dashboard',historico=[];
@@ -272,18 +283,26 @@ function renderOrders(){const q=$('#orderSearch').value.toLowerCase(),f=$('#orde
  $$('[data-nota]').forEach(b=>b.onclick=()=>abrirNotinha(window._pedidos[Number(b.dataset.nota)]))}
 $('#orderSearch').oninput=renderOrders;$('#orderFilter').onchange=renderOrders;
 function abrirNotinha(o){if(!o)return;const pag=o.manual?'Adicionado por você':o.paymentMethod==='stripe'?'Cartão':'Pix';
- const subtotal=(o.totalCents||0)+(o.discountCents||0);
- $('#nota').innerHTML=`<div class="notinha"><h3>PRETTY POISON</h3><p class="sub">By Elfka · resumo do pedido</p><div class="sep"></div>
+ const desconto=o.discountCents||0,subtotal=(o.totalCents||0)+desconto;
+ const itens=(o.items&&o.items.length?o.items:['—']).map(i=>`<div class="item">${esc(i)}</div>`).join('');
+ $('#nota').innerHTML=`<div class="notinha"><h3>PRETTY POISON</h3><p class="sub">By Elfka</p><div class="sep"></div>
+ <p class="titulo-nota">Resumo do pedido ♡</p><div class="sep"></div>
  <div class="linha"><span>Cliente</span><b>${esc(o.name||'—')}</b></div>
  <div class="linha"><span>E-mail</span><b>${esc(o.email||'—')}</b></div>
- <div class="linha"><span>Produto</span><b>${esc(o.items.join(', ')||'—')}</b></div><div class="sep"></div>
- ${o.couponCode?`<div class="linha"><span>Subtotal</span><b>${money(subtotal)}</b></div><div class="linha"><span>Cupom ${esc(o.couponCode)}</span><b>−${money(o.discountCents||0)}</b></div>`:''}
- <div class="linha total"><span>Valor</span><b>${money(o.totalCents)}</b></div>
- <div class="linha"><span>Pagamento</span><b>${pag}</b></div>
  <div class="linha"><span>Data</span><b>${dataBR(o.at)}</b></div>
+ <div class="linha"><span>Horário</span><b>${horaBR(o.at)}</b></div><div class="sep"></div>
+ <div class="linha"><span>Produto</span><b></b></div>${itens}<div class="sep"></div>
+ <div class="linha"><span>Subtotal</span><b>${money(subtotal)}</b></div>
+ <div class="linha"><span>Cupom</span><b>${o.couponCode?esc(o.couponCode):'Não usou'}</b></div>
+ <div class="linha"><span>Desconto</span><b>${desconto?'−'+money(desconto):money(0)}</b></div>
+ <div class="linha total"><span>Total</span><b>${money(o.totalCents)}</b></div><div class="sep"></div>
+ <div class="linha"><span>Pagamento</span><b>${pag}</b></div>
  <div class="linha"><span>Status</span><b>${o.manual?'Adicionado por você ♡':'Pago ✓'}</b></div><div class="sep"></div>
- <p class="obrigada">Feito para os desejos que só você conhece ♡</p>
- <form method="dialog"><button class="btn light">← Voltar</button></form></div>`;
+ <p class="obrigada">Obrigada pela sua compra ♡</p>
+ <p class="frase">Feito para os desejos que só você conhece</p>
+ <div class="barcode" aria-hidden="true"></div>
+ <p class="site">PRETTYPOISON.VERCEL.APP</p></div>
+ <form method="dialog"><button class="btn light">← Voltar</button></form>`;
  $('#nota').showModal()}
 function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('#exportOrders').onclick=()=>{download('pedidos-pretty-poison.csv','data;nome;email;produtos;valor;status\n'+allOrders().map(o=>[dataBR(o.at),o.name||'',o.email,o.items.join(' + '),(o.totalCents/100).toFixed(2).replace('.',','),o.manual?'adicionado':'pago'].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n'));toast('Pedidos exportados. ♡')};
@@ -303,7 +322,7 @@ function renderCustomers(){const q=$('#customerSearch').value.toLowerCase();cons
  $('#customersTable').innerHTML=rows.map(c=>`<tr><td><b>${esc(c.name||'—')}</b>${c.account?'':'<br><span class="muted tiny">Ainda não tem conta na loja</span>'}</td><td>${esc(c.email)}<br><span class="pill ${c.subscribed?'green':'red'}">${c.subscribed?'✉ Recebe novidades':'Sem novidades'}</span></td><td>${c.purchases.length} áudio(s)</td><td>${dataBR(c.createdAt)}</td><td>${c.account?`<div class="cliente-menu"><button type="button" class="btn light cliente-menu-btn" data-cliente-menu aria-haspopup="true" aria-expanded="false" aria-label="Opções de ${esc(c.name||c.email)}">⋯</button><div class="cliente-menu-opcoes" hidden><button class="btn light small" data-grant="${esc(c.email)}">♡ Adicionar áudio</button><button class="btn light small" data-history="${esc(c.email)}">Histórico</button><button class="btn light small" data-hide="${esc(c.email)}" data-hidden="${c.hidden?1:0}">${c.hidden?'Voltar ao histórico':'Apagar do histórico'}</button></div></div>`:''}</td></tr>`).join('')||'<tr><td colspan="5">Ninguém por aqui ainda.</td></tr>';
  $$('[data-cliente-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();const op=b.parentElement.querySelector('.cliente-menu-opcoes');const abrir=op.hidden;$$('.cliente-menu-opcoes').forEach(x=>x.hidden=true);$$('[data-cliente-menu]').forEach(x=>x.setAttribute('aria-expanded','false'));op.hidden=!abrir;b.setAttribute('aria-expanded',String(abrir))});
  $$('[data-grant]').forEach(b=>b.onclick=()=>openGrant(b.dataset.grant));
- $$('[data-history]').forEach(b=>b.onclick=()=>{const c=state.customers.find(x=>x.email===b.dataset.history);$('#hist').innerHTML='<h3>Compras de '+esc(c.name||c.email)+'</h3>'+((c.purchases||[]).map(p=>`<p><b>${esc(p.items.join(', '))}</b><br>${money(p.totalCents)}${p.couponCode?' · ♡ Cupom '+esc(p.couponCode)+(p.discountCents?' −'+money(p.discountCents):''):''} · ${p.manual?'adicionado por você':'pago'} · ${dataBR(p.at)}</p>`).join('')||'<p>Ainda não comprou.</p>')+'<form method="dialog"><button class="btn ghost">← Voltar</button></form>';$('#hist').showModal()});
+ $$('[data-history]').forEach(b=>b.onclick=()=>{const c=state.customers.find(x=>x.email===b.dataset.history);window._histPedidos=(c.purchases||[]).map(p=>({...p,name:c.name,email:c.email}));$('#hist').innerHTML='<h3>Compras de '+esc(c.name||c.email)+'</h3>'+(window._histPedidos.map((p,i)=>`<div class="hist-compra"><p><b>${esc(p.items.join(', '))}</b><br>${money(p.totalCents)}${p.couponCode?' · ♡ Cupom '+esc(p.couponCode)+(p.discountCents?' −'+money(p.discountCents):''):' · sem cupom'} · ${p.manual?'adicionado por você':'pago'} · ${dataBR(p.at)} às ${horaBR(p.at)}</p><button type="button" class="btn light small" data-hist-nota="${i}">🧾 Ver notinha</button></div>`).join('')||'<p>Ainda não comprou.</p>')+'<form method="dialog"><button class="btn ghost">← Voltar</button></form>';$$('[data-hist-nota]').forEach(x=>x.onclick=()=>abrirNotinha(window._histPedidos[Number(x.dataset.histNota)]));$('#hist').showModal()});
  $$('[data-hide]').forEach(b=>b.onclick=async()=>{try{await api('/api/admin/products',{method:'POST',body:JSON.stringify({action:b.dataset.hidden==='1'?'unhide-customer':'hide-customer',email:b.dataset.hide})});await loadCustomers(true);renderCustomers();toast(b.dataset.hidden==='1'?'Cliente voltou ao histórico.':'Apagada só do histórico; a conta dela continua intacta.')}catch(e){toast(erro(e))}})}
 $('#customerSearch').oninput=renderCustomers;
 $$('[data-filtro-clientes]').forEach(b=>b.onclick=()=>{filtro=b.dataset.filtroClientes;$$('[data-filtro-clientes]').forEach(x=>x.classList.toggle('active',x===b));renderCustomers()});
