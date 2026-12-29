@@ -133,7 +133,7 @@ test('tela própria de presentear nos 3 idiomas, sem presentear na sacola', () =
   assert.match(checkoutHtml, /GIFT_SCREEN \? all/);
   // Sacola vazia: botão Escolher áudios visível (preto), 52px, sem sombra.
   assert.match(checkoutHtml, /precisa ter conta no site com esse e-mail/);
-  assert.match(checkoutHtml, /needs an account on the site with that email/);
+  assert.match(checkoutHtml, /need an account on the site with that email/);
   assert.match(checkoutHtml, /necesita tener una cuenta en el sitio con ese correo/);
   assert.match(checkoutHtml, /pp-escolher/);
   assert.match(checkoutHtml, /btn block pp-escolher/);
