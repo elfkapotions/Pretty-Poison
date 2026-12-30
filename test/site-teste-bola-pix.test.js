@@ -42,7 +42,7 @@ test('Pix simulado aprova na consulta em outra instância', async () => {
   assert.equal(remote.totalCents, 1999);
 });
 
-test('payer.email é o da loja, com fallback para a cliente se recusar', async () => {
+test('payer.email é o da loja, sem fallback para a cliente se recusar', async () => {
   const calls = [];
   const ok = new MercadoPagoPayment({
     accessToken: 'x', payerEmail: 'loja@exemplo.com',
@@ -64,9 +64,8 @@ test('payer.email é o da loja, com fallback para a cliente se recusar', async (
       return { ok: true, json: async () => ({ id: 'o2', status: 'pending', total_amount: '19.99', transactions: { payments: [{ id: 'p2', payment_method: { qr_code: 'qr' } }] } }) };
     },
   });
-  const pix = await recusa.createPixOrder({ order: { id: 'p2', totalCents: 1999, customer: { name: 'Ana', email: 'ana@exemplo.com' } }, idempotencyKey: 'p2' });
-  assert.deepEqual(calls2, ['loja@exemplo.com', 'ana@exemplo.com']);
-  assert.equal(pix.qrCode, 'qr');
+  await assert.rejects(recusa.createPixOrder({ order: { id: 'p2', totalCents: 1999, customer: { name: 'Ana', email: 'ana@exemplo.com' } }, idempotencyKey: 'p2' }));
+  assert.deepEqual(calls2, ['loja@exemplo.com']);
 });
 
 test('bolinha da conta redonda 42x42 sem sombra na coleção', async () => {

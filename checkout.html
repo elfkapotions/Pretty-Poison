@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- pretty-poison pix-email-presente-copiar 2026-12-30 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -1713,7 +1714,12 @@ html body .wrap main{margin-top:0!important;padding-top:0!important}
 </style><style>
 /* Presente: opção elegante na tela de comprar, sem sombra */
 .pp-presente-toggle{display:flex!important;align-items:center;gap:10px;margin:18px 0 4px;padding:16px 18px;border:1.5px dashed rgba(201,69,127,.45);border-radius:20px;background:rgba(255,249,251,.85);font-weight:600;cursor:pointer;box-shadow:none!important}
-.pp-presente-toggle input{width:22px;height:22px;accent-color:#d94b89;flex:none}
+html body .wrap main #buyerCard .pp-presente-toggle input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;padding:0;flex:none;display:grid;place-items:center;border:1.5px solid rgba(201,69,127,.55);border-radius:50%;background:#fff;box-shadow:none;cursor:pointer}
+html body .wrap main #buyerCard .pp-presente-toggle input[type=checkbox]:checked{border-color:#d35486;background:#d35486}
+html body .wrap main #buyerCard .pp-presente-toggle input[type=checkbox]:checked::after{content:"";width:9px;height:5px;margin-top:-2px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+html body .wrap main #buyerCard .pp-presente-toggle input[type=checkbox]:focus-visible{outline:2px solid rgba(201,69,127,.55);outline-offset:3px}
+html body .wrap main #pixCard #copy{background:#262326;color:#fff;border:1.5px solid #262326;box-shadow:none;filter:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .wrap main #pixCard #copy.copied{background:#262326;color:#fff;border-color:#262326}
 #giftFields{margin-top:6px}
 #giftFields textarea{width:100%;box-sizing:border-box}
 html body .wrap main #buyerCard #giftFields #giftMessage{border-radius:18px;padding:14px 16px;resize:vertical}

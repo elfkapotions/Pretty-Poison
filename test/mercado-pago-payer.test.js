@@ -32,24 +32,20 @@ test('payer é o e-mail da loja: MP avisa a loja, cliente só recebe o da Pretty
   assert.equal(pix.qrCode, 'codigo-pix');
 });
 
-test('se o MP recusar o e-mail da loja, repete na hora com o e-mail da cliente', async () => {
+test('se o MP recusar o e-mail da loja, não volta para o e-mail da cliente', async () => {
   const chamadas = [];
   const mp = new MercadoPagoPayment({
     accessToken: 'token-teste', storePayerEmail: 'prettypoisoncontact@gmail.com',
     fetchFn: fetchSimulado([
       { status: 400, body: { message: 'payer email igual ao recebedor' } },
-      { status: 201, body: okBody },
     ], chamadas),
   });
-  const pix = await mp.createPixOrder({ order, idempotencyKey: 'pedido-1' });
-  assert.equal(chamadas.length, 2);
-  assert.equal(chamadas[1].body.payer.email, 'maria@exemplo.com');
-  assert.equal(chamadas[1].body.payer.first_name, 'Maria');
-  assert.notEqual(chamadas[1].key, chamadas[0].key);
-  assert.equal(pix.payerEmailSource, 'customer_fallback');
+  await assert.rejects(mp.createPixOrder({ order, idempotencyKey: 'pedido-1' }));
+  assert.equal(chamadas.length, 1);
+  assert.equal(chamadas[0].body.payer.email, 'prettypoisoncontact@gmail.com');
 });
 
-test('erro 5xx não duplica a order e sem e-mail da loja usa o da cliente', async () => {
+test('erro 5xx não duplica a order e sem e-mail da loja não usa o da cliente', async () => {
   const chamadas = [];
   const mp = new MercadoPagoPayment({
     accessToken: 'token-teste', storePayerEmail: 'prettypoisoncontact@gmail.com',
@@ -63,9 +59,11 @@ test('erro 5xx não duplica a order e sem e-mail da loja usa o da cliente', asyn
     accessToken: 'token-teste',
     fetchFn: fetchSimulado([{ status: 201, body: okBody }], chamadas2),
   });
-  const pix = await mp2.createPixOrder({ order, idempotencyKey: 'pedido-1' });
-  assert.equal(chamadas2[0].body.payer.email, 'maria@exemplo.com');
-  assert.equal(pix.payerEmailSource, 'customer');
+  await assert.rejects(
+    mp2.createPixOrder({ order, idempotencyKey: 'pedido-1' }),
+    /mercado_pago_payer_email_not_configured/,
+  );
+  assert.equal(chamadas2.length, 0);
 });
 
 test('adapter usa EMAIL_FROM como e-mail da loja', () => {

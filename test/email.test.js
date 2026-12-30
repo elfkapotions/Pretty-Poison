@@ -279,6 +279,8 @@ test('e-mail do Pix gerado tem valor, produtos, 3 passos e copia e cola nos 3 id
       payment: {
         provider: 'mercado_pago', status: 'pending',
         qrCode: '000201-codigo-pix-de-teste',
+        // Simula o PNG do Mercado Pago: não pode ir ao Brevo como .gif.
+        qrCodeBase64: Buffer.from([0x89, 0x50, 0x4e, 0x47]).toString('base64'),
         expiresAt: '2026-12-27T23:30:00.000Z',
       },
     };
@@ -294,6 +296,9 @@ test('e-mail do Pix gerado tem valor, produtos, 3 passos e copia e cola nos 3 id
     assert.match(request.body.htmlContent, step);
     assert.match(request.body.htmlContent, /000201-codigo-pix-de-teste/);
     assert.match(request.body.textContent, /000201-codigo-pix-de-teste/);
+    assert.equal(request.body.attachment[0].name, 'qr-pix.gif');
+    assert.match(request.body.htmlContent, /cid:qr-pix\.gif/);
+    assert.equal(Buffer.from(request.body.attachment[0].content, 'base64').subarray(0, 3).toString(), 'GIF');
     assert.match(request.body.htmlContent, /&lt;script&gt;/);
     assert.doesNotMatch(request.body.htmlContent, /<script>/);
     assert.match(request.body.htmlContent, /<meta name="color-scheme" content="light only">/);
@@ -366,14 +371,54 @@ test('checkout Pix envia o e-mail uma vez e falha de e-mail não bloqueia', asyn
   const orderId = JSON.parse(first.body).order.id;
   assert.ok((await ok.store.getJson(`system/orders/${orderId}.json`)).pixEmailSentAt);
 
+  let tentativas = 0;
   const falha = await cenario({
     enabled: true,
     async sendPixCreated() {
-      return { sent: false, reason: 'email_provider_error', status: 503 };
+      tentativas += 1;
+      return tentativas === 1
+        ? { sent: false, reason: 'email_provider_error', status: 503 }
+        : { sent: true, status: 201 };
     },
   });
   const res = mockResponse();
   await checkoutHandler(pedido(), res, falha.ctx);
   assert.equal(res.statusCode, 201);
   assert.match(JSON.parse(res.body).order.pix.qrCode, /codigo-pix-de-teste/);
+  // Repetir o mesmo checkout reutiliza o pedido, mas tenta o e-mail de novo
+  // porque a primeira tentativa falhou e não deixou pixEmailSentAt.
+  const retry = mockResponse();
+  await checkoutHandler(pedido(), retry, falha.ctx);
+  assert.equal(retry.statusCode, 201);
+  assert.equal(tentativas, 2);
+});
+
+
+test('se o Brevo recusar o anexo do QR, reenvia uma vez com copia e cola', async () => {
+  const requests = [];
+  const adapter = createEmailAdapter({
+    BREVO_API_KEY: 'chave-de-teste',
+    EMAIL_FROM: 'loja@exemplo.com',
+    EMAIL_FROM_NAME: 'Pretty Poison',
+    PUBLIC_BASE_URL: 'https://loja.exemplo',
+  }, async (url, options) => {
+    requests.push(JSON.parse(options.body));
+    if (requests.length === 1) {
+      return { ok: false, status: 400, json: async () => ({ code: 'invalid_parameter' }) };
+    }
+    return { ok: true, status: 201 };
+  });
+  const result = await adapter.sendPixCreated({
+    order: {
+      ...orderFixture(), language: 'pt', paymentMethod: 'pix', totalCents: 1000,
+      payment: { provider: 'mercado_pago', status: 'pending', qrCode: '000201-codigo-pix-de-teste' },
+    },
+    checkoutUrl: 'https://loja.exemplo/checkout.html?order=ord_teste123',
+  });
+  assert.deepEqual(result, { sent: true, status: 201 });
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0].attachment[0].name, 'qr-pix.gif');
+  assert.equal(requests[1].attachment, undefined);
+  assert.doesNotMatch(requests[1].htmlContent, /cid:qr-pix\.gif/);
+  assert.match(requests[1].htmlContent, /000201-codigo-pix-de-teste/);
 });
