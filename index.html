@@ -156,7 +156,7 @@ body{background:radial-gradient(circle,#f4bfd2 1px,transparent 1.3px) 0 0/20px 2
 h1,h2,h3,.price{font-family:Lora,Georgia,serif;font-weight:500}
 h2{font-size:clamp(1.5rem,4.5vw,2rem);text-transform:uppercase}
 .sub{font-size:.92rem;margin:4px 0 22px}
-.wrap{position:relative;max-width:1100px;margin:14px auto;padding:36px 24px 8px;border:1.5px dashed #e58fb0;border-radius:30px}
+.wrap{position:relative;max-width:1180px;margin:14px auto;padding:36px 24px 8px;border:1.5px dashed #e58fb0;border-radius:30px}
 .wrap::before{content:"";position:absolute;inset:7px;border:1.5px solid #f9d0e0;border-radius:24px;pointer-events:none}
 .deco{position:absolute;color:var(--rose);line-height:1;pointer-events:none;user-select:none}
 .deco.a{top:14px;left:20px;font-size:28px}.deco.b{top:22px;left:54px;font-size:14px;opacity:.7}.deco.c{top:18px;right:22px;font-size:22px}.deco.d{bottom:14px;left:22px;font-size:22px}.deco.e{bottom:14px;right:22px;font-size:26px}
@@ -1454,7 +1454,7 @@ html:root{--pp-h:130px}
 /* ---------- linha 1 ---------- */
 #ppHead .pp-bar{
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-  align-items:center;gap:16px;height:var(--pp-r1);max-width:1320px;margin:0 auto;padding:0 var(--pp-pad);
+  align-items:center;gap:16px;height:var(--pp-r1);max-width:1180px;margin:0 auto;padding:0 var(--pp-pad);
 }
 #ppHead .pp-left{display:flex;align-items:center;gap:26px;min-width:0}
 #ppHead .pp-right{display:flex;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
@@ -1551,8 +1551,8 @@ html:root{--pp-h:130px}
 
 /* ---------- linha 2: categorias ---------- */
 #ppHead .pp-cats{
-  position:relative;display:flex;align-items:stretch;justify-content:safe center;gap:clamp(16px,2.5vw,40px);
-  height:var(--pp-r2);max-width:1320px;margin:0 auto;padding:0 var(--pp-pad);
+  position:relative;display:flex;align-items:stretch;justify-content:safe center;gap:clamp(12px,1.6vw,28px);
+  height:var(--pp-r2);max-width:1180px;margin:0 auto;padding:0 var(--pp-pad);
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
 #ppHead::after{
@@ -1562,7 +1562,7 @@ html:root{--pp-h:130px}
 #ppHead .pp-cats::-webkit-scrollbar{display:none}
 #ppHead .pp-cat{
   position:relative;display:inline-flex;align-items:center;flex:none;padding:0 2px;
-  color:var(--pp-ink);font:500 clamp(.66rem,.6rem + .13vw,.74rem)/1 Poppins,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--pp-ink);font:500 clamp(.62rem,.58rem + .1vw,.7rem)/1 Poppins,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;
   text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s;
 }
 #ppHead .pp-cat::after{
@@ -4464,12 +4464,12 @@ footer .insta,.formula-cta .fbtn,.fback,.fov-close,#modal .mx,#zclose,
        título à esquerda, texto e botão à direita --- */
 html body .wrap #combos .formula-cta{
   position:relative;overflow:hidden;isolation:isolate;
-  max-width:none;margin:52px 0 0;padding:44px 44px 44px 108px;
+  max-width:980px;margin:52px auto 0;padding:40px 48px 40px 96px;
   background:#fff9fb;border:1px solid rgba(212,88,137,.2);border-radius:28px;
   box-shadow:none;text-align:left;
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   grid-template-areas:"kicker texto" "titulo botao";
-  column-gap:56px;row-gap:14px;align-items:start;
+  column-gap:40px;row-gap:14px;align-items:start;
 }
 html body .wrap #combos .formula-cta::before{
   content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:58px;
@@ -4481,8 +4481,8 @@ html body .wrap #combos .formula-cta .fc-kicker{
   background:#dd6093;box-shadow:none;
 }
 html body .wrap #combos .formula-cta h3{
-  grid-area:titulo;margin:0;max-width:13ch;
-  font-size:clamp(2rem,4.6vw,3rem)!important;line-height:1.08;
+  grid-area:titulo;margin:0;max-width:16ch;
+  font-size:clamp(2rem,3.4vw,2.6rem)!important;line-height:1.12;
 }
 html body .wrap #combos .formula-cta p{
   grid-area:texto;align-self:end;margin:0;max-width:38ch;font-size:1.02rem;
@@ -4492,6 +4492,7 @@ html body .wrap #combos .formula-cta .fbtn{
   background:#d35486;box-shadow:none!important;animation:none!important;
 }
 html body .wrap #combos .formula-cta .fbtn:hover{background:#c84278;filter:none}
+@media (min-width:721px){html body .wrap #combos .formula-cta .fbtn{background:#262326;color:#fff}html body .wrap #combos .formula-cta .fbtn:hover{background:#262326}}
 
 /* --- Incluído em todos: cabeçalho editorial, itens numerados;
        no PC lado a lado, no celular um embaixo do outro, normal --- */
@@ -4594,7 +4595,7 @@ html body .wrap #combos .todos::after{
 /* dentro da Fórmula: linha fininha entre título e texto/botão */
 html body .wrap #combos .formula-cta::after{
   content:"";position:absolute;top:44px;bottom:44px;
-  left:calc(104px + (100% - 152px)*.575);
+  left:calc(96px + (100% - 144px)*.525);
   border-left:1px solid rgba(212,88,137,.22);pointer-events:none;
 }
 /* dentro do Incluído: linha com coraçãozinho acima dos itens */
